@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="">
+  <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 150 C 72 128 84 116 100 116 C 116 116 128 128 128 150 C 128 170 116 180 100 180 C 84 180 72 170 72 150 Z"
+      fill="#f6e7c8" fill-opacity=".40" stroke="#ffe9b8" stroke-width="5"/>
+<path d="M84 178 C 82 172 84 166 90 166 C 96 166 98 172 96 178" fill="#f6e7c8" fill-opacity=".30" stroke="#ffb98a" stroke-width="4.2"/>
+<path d="M104 178 C 102 172 104 166 110 166 C 116 166 118 172 116 178" fill="#f6e7c8" fill-opacity=".30" stroke="#ffb98a" stroke-width="4.2"/>
+<path d="M128 152 C 146 150 154 136 150 120" fill="none" stroke="#ffe9b8" stroke-width="6"/>
+<circle cx="100" cy="82" r="43" fill="#f6e7c8" fill-opacity=".45" stroke="#ffe9b8" stroke-width="5.4"/>
+<path d="M78 50 C 52 48 36 76 44 104 C 50 124 70 130 78 114 C 68 96 70 70 78 50 Z" fill="#ffb98a" fill-opacity=".40" stroke="#ffb98a" stroke-width="5"/>
+<path d="M122 50 C 148 48 164 76 156 104 C 150 124 130 130 122 114 C 132 96 130 70 122 50 Z" fill="#ffb98a" fill-opacity=".40" stroke="#ffb98a" stroke-width="5"/>
+<ellipse cx="100" cy="96" rx="20" ry="15" fill="#f6e7c8" fill-opacity=".58" stroke="#ffe9b8" stroke-width="4"/>
+<ellipse cx="100" cy="88" rx="9" ry="6.5" fill="#ff8f5e" stroke="none"/>
+<path d="M100 95 L 100 100" fill="none" stroke="#ffe9b8" stroke-width="3.4"/>
+<path d="M100 100 C 95 106 88 104 86 99" fill="none" stroke="#ffe9b8" stroke-width="3.4"/>
+<path d="M100 100 C 105 106 112 104 114 99" fill="none" stroke="#ffe9b8" stroke-width="3.4"/>
+<path d="M94 106 C 94 114 106 114 106 106 C 106 102 94 102 94 106 Z" fill="#ff8f5e" fill-opacity=".75" stroke="none"/>
+<circle cx="84" cy="72" r="5.4" fill="#3a2517" stroke="none"/>
+<circle cx="116" cy="72" r="5.4" fill="#3a2517" stroke="none"/>
+<circle cx="85.6" cy="70.2" r="1.7" fill="#fff8ea" stroke="none"/>
+<circle cx="117.6" cy="70.2" r="1.7" fill="#fff8ea" stroke="none"/>
+<path d="M74 118 C 88 128 112 128 126 118" fill="none" stroke="#3ddc84" stroke-width="5.5"/>
+<circle cx="100" cy="131" r="6" fill="#ffd47a" fill-opacity=".8" stroke="none"/>
+  </g>
+</svg>

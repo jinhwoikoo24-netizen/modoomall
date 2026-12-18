@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="">
+  <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 180 C 56 168 76 146 94 116 C 112 88 132 66 172 44" fill="none" stroke="#3ddc84" stroke-width="7"/>
+<path d="M80 142 C 94 150 110 150 122 142" fill="none" stroke="#3ddc84" stroke-width="5"/>
+<path d="M104 124 C 118 132 132 130 142 120 C 128 112 112 114 104 124 Z" fill="#3ddc84" fill-opacity=".40" stroke="#7ef0b0" stroke-width="4"/>
+<ellipse cx="96.2" cy="140.9" rx="12.3" ry="22.3" transform="rotate(72 96.2 140.9)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.8"/>
+<ellipse cx="73.1" cy="186.2" rx="12.3" ry="22.3" transform="rotate(162 73.1 186.2)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.8"/>
+<ellipse cx="27.8" cy="163.1" rx="12.3" ry="22.3" transform="rotate(252 27.8 163.1)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.8"/>
+<ellipse cx="50.9" cy="117.8" rx="12.3" ry="22.3" transform="rotate(342 50.9 117.8)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.8"/>
+<circle cx="62" cy="152" r="7.9" fill="#ffd47a" stroke="none"/>
+<ellipse cx="159.3" cy="85.1" rx="11.6" ry="21.1" transform="rotate(102 159.3 85.1)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.8"/>
+<ellipse cx="118.9" cy="111.3" rx="11.6" ry="21.1" transform="rotate(192 118.9 111.3)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.8"/>
+<ellipse cx="92.7" cy="70.9" rx="11.6" ry="21.1" transform="rotate(282 92.7 70.9)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.8"/>
+<ellipse cx="133.1" cy="44.7" rx="11.6" ry="21.1" transform="rotate(372 133.1 44.7)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.8"/>
+<circle cx="126" cy="78" r="7.5" fill="#ffd47a" stroke="none"/>
+<ellipse cx="187.9" cy="57.4" rx="8.2" ry="14.9" transform="rotate(124 187.9 57.4)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.4"/>
+<ellipse cx="154.6" cy="63.9" rx="8.2" ry="14.9" transform="rotate(214 154.6 63.9)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.4"/>
+<ellipse cx="148.1" cy="30.6" rx="8.2" ry="14.9" transform="rotate(304 148.1 30.6)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.4"/>
+<ellipse cx="181.4" cy="24.1" rx="8.2" ry="14.9" transform="rotate(394 181.4 24.1)" fill="#7ef0b0" fill-opacity=".42" stroke="#a8ffd0" stroke-width="4.4"/>
+<circle cx="168" cy="44" r="5.3" fill="#ffd47a" stroke="none"/>
+  </g>
+</svg>

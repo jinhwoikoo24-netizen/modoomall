@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="">
+  <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 186 C 62 168 78 146 92 120 C 104 96 118 74 132 52" fill="none" stroke="#7fc4f5" stroke-width="6"/>
+<path d="M92 120 C 108 114 122 100 132 84" fill="none" stroke="#7fc4f5" stroke-width="4.6"/>
+<path d="M104 96 C 88 88 74 74 68 58" fill="none" stroke="#7fc4f5" stroke-width="4.6"/>
+<path d="M132 52 C 148 46 162 32 166 18" fill="none" stroke="#7fc4f5" stroke-width="4.6"/>
+<path d="M76 148 C 94 152 110 148 122 138" fill="none" stroke="#7fc4f5" stroke-width="4.2"/>
+<circle cx="126" cy="44" r="5" fill="#bfe3fb" fill-opacity=".75" stroke="none"/>
+<circle cx="150" cy="66" r="4" fill="#bfe3fb" fill-opacity=".75" stroke="none"/>
+<circle cx="100" cy="122" r="5" fill="#bfe3fb" fill-opacity=".75" stroke="none"/>
+<circle cx="74" cy="156" r="4" fill="#bfe3fb" fill-opacity=".75" stroke="none"/>
+<circle cx="156" cy="104" r="4" fill="#bfe3fb" fill-opacity=".75" stroke="none"/>
+<circle cx="46" cy="182" r="5" fill="#bfe3fb" fill-opacity=".75" stroke="none"/>
+  </g>
+</svg>

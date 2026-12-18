@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="지하도 상가 매장 인테리어 예시 — 밝은 간접조명, 흰 선반과 옷걸이, 낮은 진열대">
+  <defs>
+    <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfbf6"/><stop offset="0.6" stop-color="#f6f1e7"/><stop offset="1" stop-color="#eae3d5"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f2e8"/><stop offset="0.6" stop-color="#ece4d5"/><stop offset="1" stop-color="#dcd2bf"/>
+    </linearGradient>
+    <linearGradient id="leftw" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ded4c2"/><stop offset="0.55" stop-color="#eae2d2"/><stop offset="1" stop-color="#f1ebe0"/>
+    </linearGradient>
+    <linearGradient id="rightw" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#e9e1d1"/><stop offset="0.55" stop-color="#f2ece1"/><stop offset="1" stop-color="#f7f2e9"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2ccc0"/><stop offset="0.3" stop-color="#bdb5a7"/><stop offset="1" stop-color="#968d7f"/>
+    </linearGradient>
+    <linearGradient id="shelf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#f4f1eb"/><stop offset="1" stop-color="#ddd6c8"/>
+    </linearGradient>
+    <linearGradient id="oak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0c8a4"/><stop offset="0.6" stop-color="#d3b78e"/><stop offset="1" stop-color="#bda078"/>
+    </linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9dbe4"/><stop offset="0.4" stop-color="#e8f1f5"/><stop offset="0.55" stop-color="#b9cfda"/><stop offset="1" stop-color="#dfeaf0"/>
+    </linearGradient>
+    <linearGradient id="wallshade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff5df" stop-opacity="0.85"/><stop offset="1" stop-color="#fff5df" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0.06"/><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="#efe8db"/>
+
+  <!-- 천장 -->
+  <polygon points="0,0 1600,0 1300,186 340,186" fill="url(#ceil)"/>
+  <!-- 천장 라인 조명 홈 -->
+  <polygon points="690,20 950,20 966,44 674,44" fill="#d8d0c1"/>
+  <polygon points="700,24 940,24 946,34 694,34" fill="#fffdf6"/>
+  <!-- 천장 매입등 -->
+  <g>
+    <g><ellipse cx="140" cy="40" rx="88" ry="16" fill="#fff8e6" stroke="#cdc4b4" stroke-width="3"/><ellipse cx="140" cy="40" rx="62" ry="8" fill="#fffef9"/></g>
+    <g><ellipse cx="556" cy="38" rx="94" ry="17" fill="#fff8e6" stroke="#cdc4b4" stroke-width="3"/><ellipse cx="556" cy="38" rx="66" ry="9" fill="#fffef9"/></g>
+    <g><ellipse cx="984" cy="36" rx="94" ry="17" fill="#fff8e6" stroke="#cdc4b4" stroke-width="3"/><ellipse cx="984" cy="36" rx="66" ry="9" fill="#fffef9"/></g>
+    <g><ellipse cx="1404" cy="34" rx="88" ry="16" fill="#fff8e6" stroke="#cdc4b4" stroke-width="3"/><ellipse cx="1404" cy="34" rx="62" ry="8" fill="#fffef9"/></g>
+
+    <g><ellipse cx="316" cy="118" rx="66" ry="12" fill="#fff8e6" stroke="#d2c9b9" stroke-width="2.5"/><ellipse cx="316" cy="118" rx="45" ry="6" fill="#fffef9"/></g>
+    <g><ellipse cx="760" cy="116" rx="70" ry="12" fill="#fff8e6" stroke="#d2c9b9" stroke-width="2.5"/><ellipse cx="760" cy="116" rx="48" ry="6" fill="#fffef9"/></g>
+    <g><ellipse cx="1188" cy="114" rx="70" ry="12" fill="#fff8e6" stroke="#d2c9b9" stroke-width="2.5"/><ellipse cx="1188" cy="114" rx="48" ry="6" fill="#fffef9"/></g>
+
+    <g><ellipse cx="524" cy="158" rx="46" ry="8" fill="#fff8e6" stroke="#d6cdbd" stroke-width="2"/></g>
+    <g><ellipse cx="900" cy="157" rx="50" ry="8" fill="#fff8e6" stroke="#d6cdbd" stroke-width="2"/></g>
+    <g><ellipse cx="1192" cy="156" rx="46" ry="8" fill="#fff8e6" stroke="#d6cdbd" stroke-width="2"/></g>
+  </g>
+
+  <!-- 벽 -->
+  <polygon points="340,186 1300,186 1300,620 340,620" fill="url(#back)"/>
+  <polygon points="0,0 340,186 340,620 0,900" fill="url(#leftw)"/>
+  <polygon points="1600,0 1300,186 1300,620 1600,900" fill="url(#rightw)"/>
+  <!-- 벽 하단 그늘 -->
+  <polygon points="340,560 1300,560 1300,620 340,620" fill="url(#wallshade)"/>
+  <polygon points="0,790 340,586 340,620 0,900" fill="url(#wallshade)" opacity="0.7"/>
+
+  <!-- 벽 몰딩·모서리 -->
+  <polygon points="0,18 340,196 340,208 0,30" fill="#ded5c5"/>
+  <polygon points="1600,18 1300,196 1300,208 1600,30" fill="#e0d7c7"/>
+  <rect x="340" y="186" width="960" height="10" fill="#e2d9c9"/>
+  <polygon points="340,186 348,190 348,620 340,620" fill="#ded5c4" opacity="0.7"/>
+  <polygon points="1300,186 1292,190 1292,620 1300,620" fill="#d9d0bf" opacity="0.6"/>
+
+  <!-- 바닥 -->
+  <polygon points="0,900 340,620 1300,620 1600,900" fill="url(#floor)"/>
+  <!-- 바닥 타일 -->
+  <g stroke="#b6ad9f" stroke-width="1.6" opacity="0.55">
+    <line x1="340" y1="620" x2="0" y2="900"/>
+    <line x1="560" y1="620" x2="330" y2="900"/>
+    <line x1="750" y1="620" x2="630" y2="900"/>
+    <line x1="940" y1="620" x2="945" y2="900"/>
+    <line x1="1120" y1="620" x2="1258" y2="900"/>
+    <line x1="1300" y1="620" x2="1600" y2="900"/>
+    <line x1="0" y1="716" x2="1600" y2="716"/>
+    <line x1="0" y1="786" x2="1600" y2="786"/>
+    <line x1="0" y1="848" x2="1600" y2="848"/>
+  </g>
+  <!-- 바닥 빛무리 -->
+  <g opacity="0.85">
+    <ellipse cx="520" cy="760" rx="260" ry="70" fill="url(#pool)"/>
+    <ellipse cx="1060" cy="790" rx="280" ry="72" fill="url(#pool)"/>
+    <ellipse cx="810" cy="672" rx="200" ry="34" fill="url(#pool)"/>
+  </g>
+  <!-- 가구 접지 그늘 -->
+  <rect x="368" y="612" width="350" height="24" fill="#5c554a" opacity="0.18"/>
+  <rect x="744" y="610" width="280" height="26" fill="#5c554a" opacity="0.16"/>
+  <rect x="1046" y="612" width="212" height="22" fill="#5c554a" opacity="0.14"/>
+
+  <!-- 뒷벽 왼쪽: 흰 선반 진열장 -->
+  <g>
+    <rect x="372" y="270" width="344" height="12" fill="#fbf9f5"/>
+    <rect x="372" y="270" width="344" height="12" fill="#ffffff" opacity="0.5"/>
+    <rect x="376" y="282" width="14" height="336" fill="#efece5"/>
+    <rect x="698" y="282" width="14" height="336" fill="#e7e3da"/>
+    <rect x="372" y="318" width="344" height="13" rx="3" fill="url(#shelf)"/>
+    <rect x="372" y="402" width="344" height="13" rx="3" fill="url(#shelf)"/>
+    <rect x="372" y="486" width="344" height="13" rx="3" fill="url(#shelf)"/>
+    <rect x="372" y="570" width="344" height="13" rx="3" fill="url(#shelf)"/>
+    <!-- 선반 앞 그림자 -->
+    <g fill="#000" opacity="0.10">
+      <rect x="372" y="331" width="344" height="7"/><rect x="372" y="415" width="344" height="7"/>
+      <rect x="372" y="499" width="344" height="7"/><rect x="372" y="583" width="344" height="7"/>
+    </g>
+
+    <!-- 1단 -->
+    <g>
+      <rect x="398" y="292" width="62" height="9" rx="3" fill="#9db4cc"/><rect x="398" y="301" width="62" height="8" rx="3" fill="#b6c8db"/><rect x="398" y="309" width="62" height="9" rx="3" fill="#8ba4bf"/>
+      <rect x="474" y="288" width="64" height="10" rx="3" fill="#cf9578"/><rect x="474" y="298" width="64" height="9" rx="3" fill="#e0b096"/><rect x="474" y="307" width="64" height="11" rx="3" fill="#bf8164"/>
+      <rect x="552" y="294" width="58" height="8" rx="3" fill="#9db392"/><rect x="552" y="302" width="58" height="8" rx="3" fill="#b7c9ac"/><rect x="552" y="310" width="58" height="8" rx="3" fill="#8aa280"/>
+      <rect x="624" y="290" width="58" height="10" rx="3" fill="#a895b8"/><rect x="624" y="300" width="58" height="9" rx="3" fill="#c0b0cd"/><rect x="624" y="309" width="58" height="9" rx="3" fill="#9884a9"/>
+    </g>
+    <!-- 2단 -->
+    <g>
+      <rect x="398" y="376" width="60" height="9" rx="3" fill="#d9b98f"/><rect x="398" y="385" width="60" height="8" rx="3" fill="#e8cfab"/><rect x="398" y="393" width="60" height="9" rx="3" fill="#cbab7f"/>
+      <rect x="472" y="372" width="66" height="10" rx="3" fill="#8ba4bf"/><rect x="472" y="382" width="66" height="9" rx="3" fill="#a7bbd1"/><rect x="472" y="391" width="66" height="11" rx="3" fill="#7b95b1"/>
+      <rect x="552" y="378" width="58" height="8" rx="3" fill="#ded6c2"/><rect x="552" y="386" width="58" height="8" rx="3" fill="#efe9d9"/><rect x="552" y="394" width="58" height="8" rx="3" fill="#cec5ae"/>
+      <rect x="624" y="374" width="58" height="10" rx="3" fill="#9db392"/><rect x="624" y="384" width="58" height="9" rx="3" fill="#b9cbae"/><rect x="624" y="393" width="58" height="9" rx="3" fill="#8aa280"/>
+    </g>
+    <!-- 3단 -->
+    <g>
+      <rect x="398" y="460" width="64" height="9" rx="3" fill="#b6c8db"/><rect x="398" y="469" width="64" height="8" rx="3" fill="#cddae7"/><rect x="398" y="477" width="64" height="9" rx="3" fill="#a3b7cd"/>
+      <rect x="476" y="456" width="62" height="10" rx="3" fill="#cf9578"/><rect x="476" y="466" width="62" height="9" rx="3" fill="#e3b69c"/><rect x="476" y="475" width="62" height="11" rx="3" fill="#bd8063"/>
+      <rect x="552" y="462" width="60" height="8" rx="3" fill="#9db392"/><rect x="552" y="470" width="60" height="8" rx="3" fill="#b7c9ac"/><rect x="552" y="478" width="60" height="8" rx="3" fill="#87a07d"/>
+      <rect x="626" y="458" width="56" height="10" rx="3" fill="#a895b8"/><rect x="626" y="468" width="56" height="9" rx="3" fill="#c2b2cf"/><rect x="626" y="477" width="56" height="9" rx="3" fill="#9682a8"/>
+    </g>
+    <!-- 4단: 바구니·가방·상자 -->
+    <g>
+      <rect x="398" y="524" width="78" height="46" rx="5" fill="#d9c3a2"/>
+      <rect x="398" y="524" width="78" height="10" rx="5" fill="#c9b08a"/>
+      <rect x="404" y="536" width="66" height="3" rx="1.5" fill="#c1a67f" opacity="0.7"/>
+      <rect x="492" y="528" width="62" height="42" rx="4" fill="#cbc3b2"/>
+      <rect x="492" y="528" width="62" height="9" rx="4" fill="#b9b0a0"/>
+      <path d="M574 570 v-22 a28 28 0 0 1 56 0 v22 z" fill="#8ba4bf"/>
+      <path d="M586 548 a16 16 0 0 1 32 0" fill="none" stroke="#7a93ae" stroke-width="5"/>
+      <path d="M646 570 v-30 h44 v30 z" fill="#cf9578"/>
+      <path d="M654 540 q14 -22 28 0" fill="none" stroke="#b98162" stroke-width="4"/>
+    </g>
+    <rect x="372" y="590" width="344" height="28" fill="#f2efe8"/>
+    <rect x="372" y="590" width="344" height="8" fill="#e6e1d6"/>
+  </g>
+
+  <!-- 뒷벽 가운데: 옷걸이 진열 -->
+  <g>
+    <rect x="744" y="298" width="276" height="8" rx="4" fill="#b7ae9e"/>
+    <g stroke="#8f8676" stroke-width="3" fill="none">
+      <path d="M778 306 v-12"/><path d="M816 306 v-12"/><path d="M854 306 v-12"/><path d="M892 306 v-12"/><path d="M930 306 v-12"/><path d="M968 306 v-12"/><path d="M1000 306 v-12"/>
+    </g>
+    <path d="M762 318 h32 l10 16 v128 h-52 v-128 z" fill="#8ba4bf"/>
+    <path d="M798 318 h30 l10 16 v140 h-50 v-140 z" fill="#cf9578"/>
+    <path d="M832 318 h32 l10 16 v120 h-52 v-120 z" fill="#9db392"/>
+    <path d="M868 318 h34 l10 16 v146 h-54 v-146 z" fill="#a895b8"/>
+    <path d="M906 318 h30 l10 16 v126 h-50 v-126 z" fill="#d9c3a2"/>
+    <path d="M940 318 h32 l10 16 v138 h-52 v-138 z" fill="#8ba4bf"/>
+    <path d="M976 318 h30 l10 16 v118 h-50 v-118 z" fill="#ded6c2"/>
+    <!-- 옷 주름 -->
+    <g stroke="#000" stroke-opacity="0.10" stroke-width="2">
+      <path d="M772 340 v120"/><path d="M812 344 v128"/><path d="M850 342 v116"/><path d="M888 346 v134"/><path d="M922 344 v120"/><path d="M958 342 v130"/>
+    </g>
+    <!-- 아래 서랍장 -->
+    <rect x="748" y="504" width="268" height="106" rx="5" fill="url(#oak)"/>
+    <rect x="748" y="504" width="268" height="12" rx="5" fill="#c9ad84"/>
+    <g fill="#e6d3b3" stroke="#c2a67e" stroke-width="2">
+      <rect x="760" y="528" width="112" height="34" rx="3"/><rect x="886" y="528" width="112" height="34" rx="3"/>
+      <rect x="760" y="570" width="112" height="34" rx="3"/><rect x="886" y="570" width="112" height="34" rx="3"/>
+    </g>
+    <g fill="#8f7a5c">
+      <rect x="804" y="543" width="26" height="5" rx="2.5"/><rect x="930" y="543" width="26" height="5" rx="2.5"/>
+      <rect x="804" y="585" width="26" height="5" rx="2.5"/><rect x="930" y="585" width="26" height="5" rx="2.5"/>
+    </g>
+  </g>
+
+  <!-- 뒷벽 오른쪽: 전신 거울 -->
+  <g>
+    <rect x="1048" y="266" width="198" height="330" rx="8" fill="#cfc5b2"/>
+    <rect x="1058" y="276" width="178" height="310" rx="5" fill="url(#mirror)"/>
+    <polygon points="1058,514 1236,300 1236,352 1058,566" fill="#fff" opacity="0.42"/>
+    <polygon points="1058,592 1120,530 1152,530 1058,624" fill="#fff" opacity="0.25"/>
+    <rect x="1036" y="586" width="222" height="14" rx="6" fill="#bfb4a0"/>
+  </g>
+
+  <!-- 화분 -->
+  <g>
+    <path d="M1244 620 v-58 h58 v58 z" fill="#cdbfa8"/>
+    <path d="M1238 620 h70 l-7 -14 h-56 z" fill="#bba98e"/>
+    <g stroke="#6f8a6a" stroke-width="7" fill="none" stroke-linecap="round">
+      <path d="M1273 562 v-44"/><path d="M1273 536 q-26 -16 -34 -40"/><path d="M1273 530 q26 -14 34 -42"/><path d="M1273 550 q-30 4 -42 -12"/><path d="M1273 546 q30 2 42 -14"/>
+    </g>
+    <ellipse cx="1238" cy="492" rx="14" ry="9" fill="#7f9a7a" transform="rotate(-24 1238 492)"/>
+    <ellipse cx="1308" cy="484" rx="14" ry="9" fill="#89a583" transform="rotate(22 1308 484)"/>
+    <ellipse cx="1230" cy="538" rx="12" ry="8" fill="#748f70" transform="rotate(-12 1230 538)"/>
+    <ellipse cx="1316" cy="530" rx="12" ry="8" fill="#86a281" transform="rotate(12 1316 530)"/>
+  </g>
+
+  <!-- 왼쪽 벽: 액자 그림 -->
+  <g>
+    <rect x="54" y="300" width="196" height="150" rx="4" fill="#f7f2e8" stroke="#c9bda8" stroke-width="6" transform="skewY(31) translate(0,-286)"/>
+    <g transform="skewY(31) translate(0,-286)" opacity="0.9">
+      <rect x="72" y="322" width="160" height="106" fill="#e7ded0"/>
+      <circle cx="120" cy="360" r="22" fill="#cf9578" opacity="0.85"/>
+      <path d="M72 428 q40 -46 78 -10 q26 24 82 -34 v44 h-160 z" fill="#9db392" opacity="0.9"/>
+    </g>
+  </g>
+
+  <!-- 앞쪽 낮은 진열대 -->
+  <g>
+    <ellipse cx="676" cy="792" rx="290" ry="22" fill="#4a443a" opacity="0.22"/>
+    <rect x="446" y="778" width="16" height="24" fill="#a98d68"/>
+    <rect x="884" y="778" width="16" height="24" fill="#9c8160"/>
+    <polygon points="470,700 884,700 932,740 424,740" fill="url(#oak)"/>
+    <polygon points="470,700 884,700 884,708 470,708" fill="#ecdcc0" opacity="0.7"/>
+    <polygon points="424,740 932,740 932,778 424,778" fill="#c2a67e"/>
+    <polygon points="424,740 932,740 932,747 424,747" fill="#8f7a5c" opacity="0.4"/>
+    <polygon points="424,740 470,700 470,738 424,778" fill="#b79b74"/>
+    <polygon points="470,700 884,700 932,740 424,740" fill="#fff" opacity="0.10"/>
+    <!-- 상판 위 접힌 옷 -->
+    <g>
+      <rect x="500" y="682" width="88" height="10" rx="3" fill="#a3b7cd"/><rect x="500" y="692" width="88" height="9" rx="3" fill="#c3d3e3"/><rect x="500" y="701" width="88" height="10" rx="3" fill="#8ba4bf"/>
+      <rect x="606" y="680" width="82" height="10" rx="3" fill="#e0b096"/><rect x="606" y="690" width="82" height="9" rx="3" fill="#eec9b2"/><rect x="606" y="699" width="82" height="10" rx="3" fill="#cf9578"/>
+      <rect x="704" y="682" width="72" height="9" rx="3" fill="#b9cbae"/><rect x="704" y="691" width="72" height="8" rx="3" fill="#d3e0c9"/><rect x="704" y="699" width="72" height="9" rx="3" fill="#9db392"/>
+    </g>
+    <!-- 가방 -->
+    <g>
+      <path d="M792 664 h58 v30 q-29 8 -58 0 z" fill="#a58a63"/>
+      <path d="M804 664 q17 -26 34 0" fill="none" stroke="#8a724f" stroke-width="5"/>
+      <rect x="792" y="670" width="58" height="4" fill="#8a724f" opacity="0.5"/>
+    </g>
+    <!-- 가격표 꽂이(글자 없음) -->
+    <g>
+      <rect x="862" y="652" width="42" height="32" rx="3" fill="#ffffff" stroke="#cbc3b2"/>
+      <rect x="870" y="660" width="26" height="3" rx="1.5" fill="#c3bcae"/>
+      <rect x="870" y="668" width="20" height="3" rx="1.5" fill="#d3ccc0"/>
+      <rect x="870" y="676" width="24" height="3" rx="1.5" fill="#ded8cd"/>
+    </g>
+  </g>
+
+  <!-- 마무리: 비네트 -->
+  <rect width="1600" height="900" fill="url(#vig)"/>
+</svg>

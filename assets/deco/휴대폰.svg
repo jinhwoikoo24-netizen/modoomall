@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="">
+  <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="62" y="22" width="76" height="156" rx="16" fill="#f6e7c8" fill-opacity=".26" stroke="#ffe9b8" stroke-width="5.4"/>
+<rect x="72" y="40" width="56" height="112" rx="6" fill="#7ef0b0" fill-opacity=".18" stroke="#7ef0b0" stroke-width="3.6"/>
+<rect x="80" y="48" width="16" height="16" rx="3" fill="none" stroke="#3ddc84" stroke-width="4"/>
+<rect x="104" y="48" width="16" height="16" rx="3" fill="none" stroke="#3ddc84" stroke-width="4"/>
+<rect x="80" y="72" width="16" height="16" rx="3" fill="none" stroke="#3ddc84" stroke-width="4"/>
+<rect x="87" y="55" width="3" height="3" fill="#3ddc84" stroke="none"/>
+<rect x="111" y="55" width="3" height="3" fill="#3ddc84" stroke="none"/>
+<rect x="87" y="79" width="3" height="3" fill="#3ddc84" stroke="none"/>
+<rect x="104" y="76" width="6" height="6" rx="1" fill="#3ddc84" stroke="none"/>
+<rect x="80" y="96" width="6" height="6" rx="1" fill="#3ddc84" stroke="none"/>
+<rect x="94" y="96" width="10" height="6" rx="1" fill="#3ddc84" stroke="none"/>
+<rect x="112" y="96" width="8" height="6" rx="1" fill="#3ddc84" stroke="none"/>
+<rect x="80" y="110" width="8" height="6" rx="1" fill="#3ddc84" stroke="none"/>
+<rect x="96" y="110" width="6" height="6" rx="1" fill="#3ddc84" stroke="none"/>
+<rect x="110" y="110" width="10" height="6" rx="1" fill="#3ddc84" stroke="none"/>
+<circle cx="100" cy="164" r="6" fill="none" stroke="#ffe9b8" stroke-width="3.6"/>
+<path d="M90 32 L 110 32" fill="none" stroke="#ffe9b8" stroke-width="4"/>
+  </g>
+</svg>
