@@ -217,6 +217,24 @@
 .rvbox__foot .btn{min-width:120px}
 .rvbox__msg{margin:12px 0 0; font-size:.95rem; color:var(--green-ink); min-height:1.35em; line-height:1.5}
 .rvbox__msg--err{color:var(--coral-ink)}
+
+/* 후기 칸 옆 공유 사무실 카드 · 접어 두는 후기 목록 (2026-12-19) */
+.rvwrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start}
+.rvcol,.rvside{min-width:0}
+.rvbox{max-width:none}
+.rvside .hp{height:auto}
+.rvmore{margin-top:16px; background:var(--card); border:1px solid var(--line-2); border-radius:var(--radius-sm); box-shadow:var(--shadow); overflow:hidden}
+.rvmore__sum{list-style:none; display:flex; align-items:center; gap:8px; min-height:56px; padding:15px 18px; cursor:pointer; font-size:1.15rem; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.3; user-select:none; -webkit-tap-highlight-color:transparent}
+.rvmore__sum::-webkit-details-marker{display:none}
+.rvmore__sum:hover{background:var(--card-2)}
+.rvmore__sum:focus-visible{outline:3px solid var(--green); outline-offset:-3px}
+.rvmore__sum::after{content:"▾"; margin-left:auto; flex:none; color:var(--green); font-size:1.05rem; line-height:1; transition:transform .18s}
+.rvmore[open] .rvmore__sum::after{transform:rotate(180deg)}
+.rvmore__cnt{font-size:.9rem; font-weight:700; color:var(--green-ink); white-space:nowrap}
+.rvmore__list{padding:0 16px 4px; border-top:1px solid var(--line)}
+@media (max-width:860px){
+  .rvwrap{grid-template-columns:minmax(0,1fr); gap:18px}
+}
 @media (max-width:560px){
   .rvbox{padding:18px 16px}
   .rvbox__ta{min-height:120px; font-size:16px}
@@ -225,15 +243,24 @@
 </style>
 <section class="section section--tight" id="guest">
   <div class="wrap">
-    <form class="rvbox" id="reviewform" novalidate>
-      <h2 class="rvbox__h">후기 남기기</h2>
-      <label class="sr-only" for="reviewtext">후기</label>
-      <textarea id="reviewtext" name="review" class="rvbox__ta" rows="4" maxlength="1000" required aria-label="후기"></textarea>
-      <div class="rvbox__foot"><button type="submit" class="btn btn--primary" id="reviewbtn">남기기</button></div>
-      <p class="rvbox__msg" id="reviewmsg" role="status" aria-live="polite"></p>
-    </form>
-    <h2 class="mt-40" style="font-size:1.45rem; margin:28px 0 12px">남겨 주신 후기</h2>
-    <div id="guestlist" aria-live="polite"><p class="small" style="color:var(--muted)">후기를 불러오는 중입니다…</p></div>
+    <div class="rvwrap">
+      <div class="rvcol">
+        <form class="rvbox" id="reviewform" novalidate>
+          <h2 class="rvbox__h">후기 남기기</h2>
+          <label class="sr-only" for="reviewtext">후기</label>
+          <textarea id="reviewtext" name="review" class="rvbox__ta" rows="4" maxlength="1000" required aria-label="후기"></textarea>
+          <div class="rvbox__foot"><button type="submit" class="btn btn--primary" id="reviewbtn">남기기</button></div>
+          <p class="rvbox__msg" id="reviewmsg" role="status" aria-live="polite"></p>
+        </form>
+        <details class="rvmore" id="guestmore">
+          <summary class="rvmore__sum"><span class="rvmore__t">남겨 주신 후기</span><span class="rvmore__cnt" id="guestcount">(불러오는 중)</span></summary>
+          <div id="guestlist" class="rvmore__list" aria-live="polite"><p class="small" style="color:var(--muted); margin:14px 0 0">후기를 불러오는 중입니다…</p></div>
+        </details>
+      </div>
+      <aside class="rvside" aria-label="공유 사무실 소개">
+        <article class="hp" data-share-office><div class="hp__ph hp__ph--photo"><video width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/video/joe-trading-share-office-poster.jpg" aria-label="(주)조에트레이딩 공유 사무실 소개 영상 (32초) — 온라인 사업자를 위한 공유 사무실, 지금 50여 업체가 함께 씁니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다. 전화 010-8448-6201"><source src="assets/video/joe-trading-share-office.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/joe-trading-share-office.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><div class="hp__body"><h3 class="hp__name">(주)조에트레이딩 공유 사무실 · 부평</h3><p class="hp__where">온라인 사업자를 위한 공유 사무실 · 50여 업체</p><p class="hp__desc">전자상거래·온라인 판매하는 분들이 주로 이용합니다. 상가와 같은 부평 생활권에서 장사와 사무를 한 동네에서 할 수 있습니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다.</p><p class="hp__desc hp__desc--contact">상담 10:00~22:00 · 전화 010-8448-6201 · jinkoo6200@naver.com</p><a class="hp__more" href="about.html#share">소개 보기 <i aria-hidden="true">→</i></a></div></article>
+      </aside>
+    </div>
   </div>
 </section>
 <script>
@@ -241,6 +268,8 @@
 (function(){
   var SHEET='1kP7Ox4AzgvY8sETFPNXAQ37IG4adMt3wpE8XxX0L99g', GID='164457596';
   var box=document.getElementById('guestlist'); if(!box) return;
+  var cnt=document.getElementById('guestcount');
+  function setCnt(n){ if(cnt) cnt.textContent = n>0 ? '(총 '+n+'건)' : '(0건)'; }
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function rows(t){var out=[],row=[],cur='',q=false;
     for(var i=0;i<t.length;i++){var ch=t[i];
@@ -251,15 +280,16 @@
   function date(s){var m=String(s||'').match(/(\d{4})\D{1,2}(\d{1,2})\D{1,2}(\d{1,2})/);return m?m[1]+'.'+('0'+m[2]).slice(-2)+'.'+('0'+m[3]).slice(-2):String(s||'');}
   function body(r){var best='';for(var i=1;i<r.length;i++){var v=(r[i]||'').trim();if(!v)continue;if(/^[0-9.]+$/.test(v))continue;if(v.length>best.length)best=v;}return best;}
   function draw(data){
-    var html='';
-    for(var i=data.length-1;i>=0;i--){var r=data[i]||[];var b=body(r);if(!b)continue;
-      html+='<article style="margin:0 0 16px;padding:14px 16px;border:1px solid var(--line,#ddd);border-radius:10px"><p style="margin:0 0 6px;white-space:pre-wrap">'+esc(b)+'</p><p class="small" style="margin:0;color:var(--muted)">'+esc(date(r[0]))+'</p></article>';}
-    box.innerHTML = html || '<p class="small" style="color:var(--muted)">아직 남겨 주신 후기가 없습니다.</p>';
+    var html='', n=0;
+    for(var i=data.length-1;i>=0;i--){var r=data[i]||[];var b=body(r);if(!b)continue; n++;
+      html+='<article style="margin:14px 0 0;padding:14px 16px;border:1px solid var(--line,#ddd);border-radius:10px"><p style="margin:0 0 6px;white-space:pre-wrap">'+esc(b)+'</p><p class="small" style="margin:0;color:var(--muted)">'+esc(date(r[0]))+'</p></article>';}
+    box.innerHTML = html || '<p class="small" style="color:var(--muted); margin:14px 0 0">아직 남겨 주신 후기가 없습니다.</p>';
+    setCnt(n);
   }
   fetch('https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:csv&gid='+GID,{cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('http'); return r.text(); })
     .then(function(t){ if(/^\s*</.test(t)) throw new Error('html'); var d=rows(t); if(!d.length) throw new Error('empty'); draw(d.slice(1)); })
-    .catch(function(){ box.innerHTML='<p class="small" style="color:var(--muted)">후기를 불러오지 못했습니다. 잠시 뒤 새로 고침해 주세요.</p>'; });
+    .catch(function(){ box.innerHTML='<p class="small" style="color:var(--muted); margin:14px 0 0">후기를 불러오지 못했습니다. 잠시 뒤 새로 고침해 주세요.</p>'; if(cnt) cnt.textContent='(불러오지 못함)'; });
 })();
 </script>
 <script>
@@ -278,7 +308,7 @@
     fetch(ENDPOINT, {
       method:'POST', mode:'no-cors',
       headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:ENTRY+'='+encodeURIComponent(t)
+      body:'fvv=1&pageHistory=0&'+ENTRY+'='+encodeURIComponent(t)
     }).then(function(){
       ta.value=''; say('남겨 주셔서 고맙습니다.');
     }).catch(function(){
@@ -448,7 +478,7 @@
       <h2>여기 가 보세요</h2>
       <p>안내도와 현장에서 확인된 곳만 적었습니다. 나머지 자리는 상인 추천을 받아 채웁니다.</p>
     </div>
-    <div class="hpgrid"><article class="hp" data-share-office><div class="hp__ph hp__ph--photo"><video width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/video/joe-trading-share-office-poster.jpg" aria-label="(주)조에트레이딩 공유 사무실 소개 영상 (32초) — 온라인 사업자를 위한 공유 사무실, 지금 50여 업체가 함께 씁니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다. 전화 010-8448-6201"><source src="assets/video/joe-trading-share-office.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/joe-trading-share-office.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><div class="hp__body"><h3 class="hp__name">(주)조에트레이딩 공유 사무실 · 부평</h3><p class="hp__where">온라인 사업자를 위한 공유 사무실 · 50여 업체</p><p class="hp__desc">전자상거래·온라인 판매하는 분들이 주로 이용합니다. 상가와 같은 부평 생활권에서 장사와 사무를 한 동네에서 할 수 있습니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다.</p><p class="hp__desc hp__desc--contact">상담 10:00~22:00 · 전화 010-8448-6201 · jinkoo6200@naver.com</p><a class="hp__more" href="about.html#share">소개 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__body"><h3 class="hp__name">디지털해피스치과의원</h3><img src="assets/guide/해피스치과-약도.png" alt="부평역에서 디지털해피스치과의원까지 가는 약도 — 부평역(인천 1호선)에서 광장로 방면 도보 3분, SR노빌리안 4층" width="900" height="600" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:2px 0 10px"><div class="hp__ph hp__ph--photo hp__video"><video width="1280" height="720" controls playsinline preload="metadata" poster="assets/video/happy-dental-treatment-poster.jpg" aria-label="디지털해피스치과의원 의식하진정법(수면마취) 치과치료 소개 영상 (1분 36초)"><source src="assets/video/happy-dental-treatment.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/happy-dental-treatment.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><p class="hp__video-note">▶ 수면마취(의식하진정법) 치과치료 안내 영상 1분 36초</p><p class="hp__where">협찬 · 부평역 도보 3분</p><p class="hp__desc">광장로 28, SR노빌리안 4층<br><span style="white-space:nowrap">전화 032-362-2896</span><br>진료 월·수·금 10:00~18:30 · 화·목 10:00~20:30 · 토 10:00~14:00 · 일 휴무(점심 13:00~14:00)</p><a class="hp__more" href="http://place.map.kakao.com/18535999" target="_blank" rel="noopener">카카오맵에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#ffab52" aria-hidden="true"><span>🍽</span></div><div class="hp__body"><h3 class="hp__name">민자역사 지하 1층 음식 백화점</h3><p class="hp__where">민자역사 · 지하 1층</p><p class="hp__desc">「음식 백화점」이라 부르는 지하 1층 먹거리 구역입니다. 스낵 코너 매장 121개가 모여 있습니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#d9739e" aria-hidden="true"><span>🎬</span></div><div class="hp__body"><h3 class="hp__name">롯데시네마 부평역사점</h3><p class="hp__where">민자역사 · 7층</p><p class="hp__desc">민자역사 7층에 있습니다. 예매·상영시간은 롯데시네마 홈페이지나 앱에서 확인하세요. 전화 1544-8855.</p><a class="hp__more" href="https://www.lottecinema.co.kr/NLCMW/Cinema/Detail?divisionCode=1&amp;detailDivisionCode=0002&amp;cinemaID=3008" target="_blank" rel="noopener">롯데시네마 홈페이지 <i aria-hidden="true">→</i></a><p class="small" style="margin:0"><a href="zone-minja.html" style="color:var(--muted); text-decoration:underline; text-underline-offset:3px">지도에서 보기 →</a></p></div></article><article class="hp"><div class="hp__ph" style="--hc:#4f8cff" aria-hidden="true"><span>🎟</span></div><div class="hp__body"><h3 class="hp__name">매표소</h3><p class="hp__where">민자역사 · 지하 2층</p><p class="hp__desc">안내도에 표시된 시설입니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#3ecf72" aria-hidden="true"><span>⛲</span></div><div class="hp__body"><h3 class="hp__name">분수대</h3><p class="hp__where">민자역사 · 지하 2층</p><p class="hp__desc">안내도에 표시된 자리입니다. 만나기 좋은 지점입니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#ff7d88" aria-hidden="true"><span>💄</span></div><div class="hp__body"><h3 class="hp__name">화장품</h3><p class="hp__where">민자역사 · 지하 2층</p><p class="hp__desc">안내도에 화장품으로 표시된 구역입니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#c489dd" aria-hidden="true"><span>💅</span></div><div class="hp__body"><h3 class="hp__name">네일숍 거리</h3><p class="hp__where">민자역사 · 지하 2층</p><p class="hp__desc">화장품 구역 옆, 지하 2층에 네일숍이 모여 있습니다. 손보수하며 잠깐 들르기 좋습니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><!-- OK인테리어 협찬 — 채울 값은 data/sponsors.json 의 "ok-interior" 한 곳에 있습니다.
+    <div class="hpgrid"><article class="hp"><div class="hp__body"><h3 class="hp__name">디지털해피스치과의원</h3><img src="assets/guide/해피스치과-약도.png" alt="부평역에서 디지털해피스치과의원까지 가는 약도 — 부평역(인천 1호선)에서 광장로 방면 도보 3분, SR노빌리안 4층" width="900" height="600" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:2px 0 10px"><div class="hp__ph hp__ph--photo hp__video"><video width="1280" height="720" controls playsinline preload="metadata" poster="assets/video/happy-dental-treatment-poster.jpg" aria-label="디지털해피스치과의원 의식하진정법(수면마취) 치과치료 소개 영상 (1분 36초)"><source src="assets/video/happy-dental-treatment.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/happy-dental-treatment.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><p class="hp__video-note">▶ 수면마취(의식하진정법) 치과치료 안내 영상 1분 36초</p><p class="hp__where">협찬 · 부평역 도보 3분</p><p class="hp__desc">광장로 28, SR노빌리안 4층<br><span style="white-space:nowrap">전화 032-362-2896</span><br>진료 월·수·금 10:00~18:30 · 화·목 10:00~20:30 · 토 10:00~14:00 · 일 휴무(점심 13:00~14:00)</p><a class="hp__more" href="http://place.map.kakao.com/18535999" target="_blank" rel="noopener">카카오맵에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#ffab52" aria-hidden="true"><span>🍽</span></div><div class="hp__body"><h3 class="hp__name">민자역사 지하 1층 음식 백화점</h3><p class="hp__where">민자역사 · 지하 1층</p><p class="hp__desc">「음식 백화점」이라 부르는 지하 1층 먹거리 구역입니다. 스낵 코너 매장 121개가 모여 있습니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#d9739e" aria-hidden="true"><span>🎬</span></div><div class="hp__body"><h3 class="hp__name">롯데시네마 부평역사점</h3><p class="hp__where">민자역사 · 7층</p><p class="hp__desc">민자역사 7층에 있습니다. 예매·상영시간은 롯데시네마 홈페이지나 앱에서 확인하세요. 전화 1544-8855.</p><a class="hp__more" href="https://www.lottecinema.co.kr/NLCMW/Cinema/Detail?divisionCode=1&amp;detailDivisionCode=0002&amp;cinemaID=3008" target="_blank" rel="noopener">롯데시네마 홈페이지 <i aria-hidden="true">→</i></a><p class="small" style="margin:0"><a href="zone-minja.html" style="color:var(--muted); text-decoration:underline; text-underline-offset:3px">지도에서 보기 →</a></p></div></article><article class="hp"><div class="hp__ph" style="--hc:#4f8cff" aria-hidden="true"><span>🎟</span></div><div class="hp__body"><h3 class="hp__name">매표소</h3><p class="hp__where">민자역사 · 지하 2층</p><p class="hp__desc">안내도에 표시된 시설입니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#3ecf72" aria-hidden="true"><span>⛲</span></div><div class="hp__body"><h3 class="hp__name">분수대</h3><p class="hp__where">민자역사 · 지하 2층</p><p class="hp__desc">안내도에 표시된 자리입니다. 만나기 좋은 지점입니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#ff7d88" aria-hidden="true"><span>💄</span></div><div class="hp__body"><h3 class="hp__name">화장품</h3><p class="hp__where">민자역사 · 지하 2층</p><p class="hp__desc">안내도에 화장품으로 표시된 구역입니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><article class="hp"><div class="hp__ph" style="--hc:#c489dd" aria-hidden="true"><span>💅</span></div><div class="hp__body"><h3 class="hp__name">네일숍 거리</h3><p class="hp__where">민자역사 · 지하 2층</p><p class="hp__desc">화장품 구역 옆, 지하 2층에 네일숍이 모여 있습니다. 손보수하며 잠깐 들르기 좋습니다.</p><a class="hp__more" href="zone-minja.html">지도에서 보기 <i aria-hidden="true">→</i></a></div></article><!-- OK인테리어 협찬 — 채울 값은 data/sponsors.json 의 "ok-interior" 한 곳에 있습니다.
      전화·주소·대표·사업자등록번호·사진 경로를 그 파일에서 고치면 이 카드와
      광고·입점 페이지, 소개 페이지의 같은 내용이 함께 바뀝니다.
      첫 화면 카드에는 작업 장면을 보여 주는 15초 예시 영상(assets/video/ok-interior-work.mp4)이 돌고,
