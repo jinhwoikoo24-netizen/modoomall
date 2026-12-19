@@ -218,11 +218,11 @@
 .ttcard{width:100%; max-width:100%; border-collapse:collapse; font-size:.8rem; margin:6px 0 0; table-layout:fixed}
 .ttcard caption{text-align:left; font-size:.9rem; font-weight:800; color:var(--ink); padding:0 0 4px}
 .ttcard caption small{font-weight:600; font-size:.72rem; color:var(--muted); margin-left:4px}
-.ttcard th,.ttcard td{padding:5px 2px; border-top:1px solid var(--line); text-align:left; font-variant-numeric:tabular-nums; vertical-align:baseline}
+.ttcard th,.ttcard td{word-break:keep-all; padding:5px 2px; border-top:1px solid var(--line); text-align:left; font-variant-numeric:tabular-nums; vertical-align:baseline}
 .ttcard thead th{font-size:.7rem; color:var(--muted); font-weight:700; border-top:0; padding-bottom:2px; white-space:normal; line-height:1.25}
 .ttcard thead th:first-child{color:var(--ink-2); font-size:.76rem}
-.ttcard tbody th{font-weight:700; color:var(--ink-2); font-size:.78rem; white-space:nowrap}
-.ttcard td{color:var(--ink); white-space:nowrap}
+.ttcard tbody th{font-weight:700; color:var(--ink-2); font-size:.78rem; white-space:normal; word-break:keep-all}
+.ttcard td{color:var(--ink); white-space:normal; word-break:keep-all}
 .ttcard__note{font-size:.72rem; color:var(--muted-2); margin:8px 0 2px; line-height:1.55; word-break:keep-all}
 @media (max-width:420px){ .ttcard{font-size:.76rem} .ttcard tbody th{font-size:.72rem} .ttcard td{font-size:.76rem} }
 </style>
