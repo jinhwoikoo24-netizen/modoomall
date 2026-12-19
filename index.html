@@ -232,6 +232,20 @@
 .rvmore[open] .rvmore__sum::after{transform:rotate(180deg)}
 .rvmore__cnt{font-size:.9rem; font-weight:700; color:var(--green-ink); white-space:nowrap}
 .rvmore__list{padding:0 16px 4px; border-top:1px solid var(--line)}
+/* 2026-12-19 — 목록에 운영자 한마디 합치기: 배지·방금 남긴 글·총 건수 줄바꿈·더 보기 */
+.rvmore__sum{flex-wrap:wrap}
+.rvmore__cnt{white-space:normal; line-height:1.4; text-align:left}
+.rvmore__sub{font-weight:600; font-size:.8rem; color:var(--muted)}
+.rvcard__new{margin:0 0 6px}
+.rvcard__newb{display:inline-block; padding:2px 9px; border-radius:999px; background:var(--coral-soft); color:var(--coral-ink); border:1px solid rgba(255,125,136,.4); font-size:.76rem; font-weight:800}
+.rvop{margin:14px 0 0; padding:14px 16px; border:1px solid rgba(47,224,127,.42); border-left:4px solid var(--green); border-radius:10px; background:linear-gradient(180deg, rgba(47,224,127,.10), rgba(47,224,127,.03))}
+.rvop__b{margin:0 0 7px}
+.rvop__badge{display:inline-block; padding:2px 9px; border-radius:999px; background:var(--green-soft); color:var(--green-ink); border:1px solid rgba(47,224,127,.42); font-size:.76rem; font-weight:800; letter-spacing:-.01em}
+.rvop__t{margin:0 0 6px; white-space:pre-wrap; color:var(--ink)}
+.rvop__d{margin:0; color:var(--muted); font-size:.86rem}
+.rvfail{margin:12px 0 0; color:var(--coral-ink)}
+.rvmore__btn{display:block; width:100%; margin:14px 0 12px; padding:12px 14px; border:1px solid var(--line-2); border-radius:10px; background:var(--card-2); color:var(--ink); font-family:inherit; font-size:.95rem; font-weight:700; cursor:pointer}
+.rvmore__btn:hover{background:var(--card-3)}
 @media (max-width:860px){
   .rvwrap{grid-template-columns:minmax(0,1fr); gap:18px}
 }
@@ -264,12 +278,19 @@
   </div>
 </section>
 <script>
-/* 손님 후기 — 구글 시트(응답)를 읽어 글만 보여 준다. 2026-12-19 */
+/* 손님 후기 + 모두몰 운영자 한마디 — 구글 시트(응답)와 data/notes.json을 한 목록으로 보여 준다.
+   2026-12-19: 방금 쓴 글은 누르는 즉시 그 자리(목록 맨 위)에 보이게 하고(대기 저장으로 새로 고침에도 유지),
+   새 글은 60초마다 다시 읽어 목록을 새로 그린다. 운영자 한마디 카드에는 「모두몰 운영자」 배지가 붙는다. */
 (function(){
   var SHEET='1kP7Ox4AzgvY8sETFPNXAQ37IG4adMt3wpE8XxX0L99g', GID='164457596';
+  var NOTES_URL='data/notes.json';
+  var PEND_KEY='modoomall_guest_pending_v1', PEND_KEEP=36*3600*1000, PAGE=30;
   var box=document.getElementById('guestlist'); if(!box) return;
   var cnt=document.getElementById('guestcount');
-  function setCnt(n){ if(cnt) cnt.textContent = n>0 ? '(총 '+n+'건)' : '(0건)'; }
+  var more=document.getElementById('guestmore');
+  var sheetRows=null, notes=null, guestDone=false, notesDone=false, guestFail=false, notesFail=false;
+  var limit=PAGE, ticks=0, lastSig='';
+
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function rows(t){var out=[],row=[],cur='',q=false;
     for(var i=0;i<t.length;i++){var ch=t[i];
@@ -277,19 +298,111 @@
       else { if(ch==='"') q=true; else if(ch===','){row.push(cur);cur='';} else if(ch==='\n'){row.push(cur);cur='';out.push(row);row=[];} else if(ch!=='\r') cur+=ch; } }
     if(cur!==''||row.length){row.push(cur);out.push(row);}
     return out;}
-  function date(s){var m=String(s||'').match(/(\d{4})\D{1,2}(\d{1,2})\D{1,2}(\d{1,2})/);return m?m[1]+'.'+('0'+m[2]).slice(-2)+'.'+('0'+m[3]).slice(-2):String(s||'');}
-  function body(r){var best='';for(var i=1;i<r.length;i++){var v=(r[i]||'').trim();if(!v)continue;if(/^[0-9.]+$/.test(v))continue;if(v.length>best.length)best=v;}return best;}
-  function draw(data){
-    var html='', n=0;
-    for(var i=data.length-1;i>=0;i--){var r=data[i]||[];var b=body(r);if(!b)continue; n++;
-      html+='<article style="margin:14px 0 0;padding:14px 16px;border:1px solid var(--line,#ddd);border-radius:10px"><p style="margin:0 0 6px;white-space:pre-wrap">'+esc(b)+'</p><p class="small" style="margin:0;color:var(--muted)">'+esc(date(r[0]))+'</p></article>';}
-    box.innerHTML = html || '<p class="small" style="color:var(--muted); margin:14px 0 0">아직 남겨 주신 후기가 없습니다.</p>';
-    setCnt(n);
+  function pad(n){return ('0'+n).slice(-2);}
+  function fmtDate(v){
+    if(v instanceof Date) return v.getFullYear()+'.'+pad(v.getMonth()+1)+'.'+pad(v.getDate());
+    var m=String(v||'').match(/(\d{4})\D{1,2}(\d{1,2})\D{1,2}(\d{1,2})/);
+    return m ? m[1]+'.'+pad(m[2])+'.'+pad(m[3]) : String(v||'');
   }
-  fetch('https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:csv&gid='+GID,{cache:'no-store'})
-    .then(function(r){ if(!r.ok) throw new Error('http'); return r.text(); })
-    .then(function(t){ if(/^\s*</.test(t)) throw new Error('html'); var d=rows(t); if(!d.length) throw new Error('empty'); draw(d.slice(1)); })
-    .catch(function(){ box.innerHTML='<p class="small" style="color:var(--muted); margin:14px 0 0">후기를 불러오지 못했습니다. 잠시 뒤 새로 고침해 주세요.</p>'; if(cnt) cnt.textContent='(불러오지 못함)'; });
+  function norm(s){return String(s||'').replace(/\s+/g,'');}
+  function body(r){var best='';for(var i=1;i<r.length;i++){var v=(r[i]||'').trim();if(!v)continue;if(/^[0-9.]+$/.test(v))continue;if(v.length>best.length)best=v;}return best;}
+
+  function loadPending(){ try{ var a=JSON.parse(localStorage.getItem(PEND_KEY)||'[]'); var now=Date.now();
+      if(!Array.isArray(a)) return [];
+      return a.filter(function(p){return p && p.text && (now-(p.ts||0)) < PEND_KEEP;}); }catch(e){ return []; } }
+  function savePending(a){ try{ if(a && a.length) localStorage.setItem(PEND_KEY, JSON.stringify(a)); else localStorage.removeItem(PEND_KEY); }catch(e){} }
+
+  function collect(){
+    var items=[], seen={}, i;
+    if(sheetRows){
+      for(i=0;i<sheetRows.length;i++){ var r=sheetRows[i]||[]; var b=body(r); if(!b) continue;
+        var k=norm(b); if(seen[k]) continue; seen[k]=1;
+        var d=fmtDate(r[0]); items.push({type:'guest', text:b, d:d, k:d.replace(/\./g,''), seq:i}); }
+    }
+    var pend=loadPending(), keep=[], changed=false;
+    for(i=0;i<pend.length;i++){ var p=pend[i]; var pk=norm(p.text); if(!pk) continue;
+      if(guestDone && !guestFail && sheetRows && seen[pk]){ changed=true; continue; }   // 시트에 들어온 것을 확인 → 대기에서 지움
+      if(seen['p:'+pk]) continue;
+      seen['p:'+pk]=1; keep.push(p);
+      var pd=fmtDate(new Date(p.ts||Date.now()));
+      items.push({type:'guest', text:p.text, d:pd, k:pd.replace(/\./g,''), seq:1e9+keep.length, pending:true}); }
+    if(changed) savePending(keep);
+    if(notes){
+      for(i=0;i<notes.length;i++){ var n=notes[i]; if(!n||!n.text) continue;
+        var nd=fmtDate(n.date); items.push({type:'op', text:n.text, d:nd, k:nd.replace(/\./g,''), seq:(+n.order)||0}); }
+    }
+    items.sort(function(a,b){
+      if(a.k!==b.k) return a.k<b.k?1:-1;
+      if(a.type!==b.type) return a.type==='guest' ? -1 : 1;
+      return (b.seq||0)-(a.seq||0);
+    });
+    return items;
+  }
+
+  function draw(force){
+    if(!guestDone && !notesDone && !loadPending().length) return;
+    var items=collect();
+    var g=0,o=0,i; for(i=0;i<items.length;i++){ if(items[i].type==='op') o++; else g++; }
+    var n=g+o;
+    var show=items.slice(0, limit);
+    var html='';
+    for(i=0;i<show.length;i++){ var it=show[i];
+      if(it.type==='op'){
+        html+='<article class="rvop"><p class="rvop__b"><span class="rvop__badge">모두몰 운영자</span></p><p class="rvop__t">'+esc(it.text)+'</p><p class="rvop__d">'+esc(it.d)+'</p></article>';
+      } else {
+        html+='<article style="margin:14px 0 0;padding:14px 16px;border:1px solid '+(it.pending?'rgba(255,125,136,.45)':'var(--line,#ddd)')+';border-radius:10px'+(it.pending?';background:rgba(255,125,136,.05)':'')+'"><p style="margin:0 0 6px;white-space:pre-wrap">'+esc(it.text)+'</p>'
+          +(it.pending?'<p class="rvcard__new"><span class="rvcard__newb">방금 남기신 글</span></p>':'')
+          +'<p class="small" style="margin:0;color:var(--muted)">'+esc(it.d)+'</p></article>';
+      }
+    }
+    if(!n) html='<p class="small" style="color:var(--muted); margin:14px 0 0">아직 남겨 주신 후기가 없습니다.</p>';
+    if(items.length > show.length){
+      html+='<button type="button" class="rvmore__btn" id="guestmorebtn">이전 글 더 보기 (남은 '+(items.length-show.length)+'개)</button>';
+    }
+    if(guestFail) html+='<p class="small rvfail" style="margin:12px 0 0">손님 후기를 불러오지 못했습니다. 잠시 뒤 새로 고침해 주세요.</p>';
+    if(notesFail) html+='<p class="small rvfail" style="margin:12px 0 0">운영자 한마디를 불러오지 못했습니다.</p>';
+
+    if(cnt){
+      if(n>0) cnt.innerHTML='(총 '+n+'건) <span class="rvmore__sub">손님 후기 '+g+' · 운영자 한마디 '+o+'</span>';
+      else if(guestFail && notesFail) cnt.textContent='(불러오지 못함)';
+      else cnt.textContent='(0건)';
+    }
+    if(!force && html===lastSig) return;
+    lastSig=html;
+    box.innerHTML=html;
+    var btn=document.getElementById('guestmorebtn');
+    if(btn) btn.addEventListener('click', function(){ limit+=PAGE; draw(true); });
+  }
+
+  function loadGuest(){
+    var url='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:csv&gid='+GID+'&_='+Date.now();
+    fetch(url,{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.text(); })
+      .then(function(t){ if(/^\s*</.test(t)) throw new Error('html'); var d=rows(t); if(!d.length) throw new Error('empty');
+        sheetRows=d.slice(1); guestFail=false; guestDone=true; draw(); })
+      .catch(function(){ guestFail=true; guestDone=true; draw(); });
+  }
+  function loadNotes(){
+    fetch(NOTES_URL+'?_='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(j){ notes=(j&&j.items)?j.items:(Array.isArray(j)?j:[]); notesFail=false; notesDone=true; draw(); })
+      .catch(function(){ notesFail=true; notesDone=true; draw(); });
+  }
+
+  window.modoomallReviews={
+    addPending: function(text){
+      text=String(text||'').trim(); if(!text) return;
+      var pend=loadPending(); pend.push({text:text, ts:Date.now()}); savePending(pend);
+      if(more) more.open=true;
+      draw(true);
+      try{ if(box.scrollIntoView) box.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){}
+    },
+    refresh: function(){ loadGuest(); loadNotes(); }
+  };
+
+  loadGuest(); loadNotes();
+  setInterval(function(){ ticks++; loadGuest(); if(ticks%5===0) loadNotes(); }, 60000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ loadGuest(); loadNotes(); } });
 })();
 </script>
 <script>
@@ -311,6 +424,7 @@
       body:'fvv=1&pageHistory=0&'+ENTRY+'='+encodeURIComponent(t)
     }).then(function(){
       ta.value=''; say('남겨 주셔서 고맙습니다.');
+      if(window.modoomallReviews) window.modoomallReviews.addPending(t);
     }).catch(function(){
       say('남기지 못했습니다. 잠시 뒤 다시 눌러 주세요.', true);
     }).then(function(){ btn.disabled=false; btn.textContent='남기기'; });
