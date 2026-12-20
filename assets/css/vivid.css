@@ -325,13 +325,35 @@
   border-radius:50%; background:var(--v-yellow); color:#221000; font-size:.78rem; padding-left:3px;
 }
 
-/* 6색 순환 — 카드 순서대로 테두리·배지·장소 글자에 권역 5색 + 주황 */
-.vivid-home .hpgrid > .hp:nth-child(6n+1){--vc:var(--v-coral);  --vd:var(--v-coral-d);  --vg:rgba(255,111,133,.55)}
-.vivid-home .hpgrid > .hp:nth-child(6n+2){--vc:var(--v-yellow); --vd:var(--v-yellow-d); --vg:rgba(255,210,63,.50)}
-.vivid-home .hpgrid > .hp:nth-child(6n+3){--vc:var(--v-mint);   --vd:var(--v-mint-d);   --vg:rgba(47,227,165,.50)}
-.vivid-home .hpgrid > .hp:nth-child(6n+4){--vc:var(--v-sky);    --vd:var(--v-sky-d);    --vg:rgba(88,182,255,.52)}
-.vivid-home .hpgrid > .hp:nth-child(6n+5){--vc:var(--v-lav);    --vd:var(--v-lav-d);    --vg:rgba(181,140,255,.52)}
-.vivid-home .hpgrid > .hp:nth-child(6n+6){--vc:var(--v-orange); --vd:var(--v-orange-d); --vg:rgba(255,171,82,.50)}
+/* 6색 순환 — 카드 순서대로 테두리·배지·장소 글자에 권역 5색 + 주황
+   ※ 업종 묶음 제목(h4.hpgroup)이 카드 사이에 끼므로 nth-child 대신 nth-of-type(article) 로 센다 */
+.vivid-home .hpgrid > .hp:nth-of-type(6n+1){--vc:var(--v-coral);  --vd:var(--v-coral-d);  --vg:rgba(255,111,133,.55)}
+.vivid-home .hpgrid > .hp:nth-of-type(6n+2){--vc:var(--v-yellow); --vd:var(--v-yellow-d); --vg:rgba(255,210,63,.50)}
+.vivid-home .hpgrid > .hp:nth-of-type(6n+3){--vc:var(--v-mint);   --vd:var(--v-mint-d);   --vg:rgba(47,227,165,.50)}
+.vivid-home .hpgrid > .hp:nth-of-type(6n+4){--vc:var(--v-sky);    --vd:var(--v-sky-d);    --vg:rgba(88,182,255,.52)}
+.vivid-home .hpgrid > .hp:nth-of-type(6n+5){--vc:var(--v-lav);    --vd:var(--v-lav-d);    --vg:rgba(181,140,255,.52)}
+.vivid-home .hpgrid > .hp:nth-of-type(6n+6){--vc:var(--v-orange); --vd:var(--v-orange-d); --vg:rgba(255,171,82,.50)}
+
+/* 업종별 묶음 제목 — 카드가 아니라 얇은 라벨(점 + 넓은 자간 + 가는 선). 2026-12-20 */
+.vivid-home .hpgrid > .hpgroup{
+  grid-column:1/-1;
+  display:flex; align-items:center; gap:10px;
+  margin:14px 0 -6px;
+  font-size:.9rem; font-weight:800; letter-spacing:.16em; line-height:1.4;
+  color:#eaf2ff; text-shadow:0 1px 0 rgba(0,0,0,.35);
+}
+.vivid-home .hpgrid > .hpgroup:first-child{margin-top:0}
+.vivid-home .hpgrid > .hpgroup::before{
+  content:""; flex:none; width:9px; height:9px; border-radius:50%;
+  background:var(--v-mint); box-shadow:0 0 10px rgba(47,227,165,.65);
+}
+.vivid-home .hpgrid > .hpgroup::after{
+  content:""; flex:1; height:1px; min-width:24px;
+  background:linear-gradient(90deg, rgba(246,249,253,.36), rgba(246,249,253,.10) 55%, rgba(246,249,253,0));
+}
+@media (max-width:640px){
+  .vivid-home .hpgrid > .hpgroup{margin:12px 0 -4px; font-size:.9rem; letter-spacing:.14em}
+}
 
 /* 영상 있는 가게 카드 — 밝은 크림 카드 + 굵은 권역색 테두리 */
 .vivid-home .hp--video{
@@ -526,12 +548,12 @@
 .vivid-home.vivid-b .banner--vivid{background:linear-gradient(112deg,#f7e7a6 0%,#f6cfa3 46%,#f3a9b1 100%); box-shadow:0 20px 44px rgba(200,140,120,.20)}
 .vivid-home.vivid-b .bigtitle__vidbtn{background:linear-gradient(100deg,#f2cf6a 0%,#f1b07f 48%,#f2838f 100%); box-shadow:0 12px 26px rgba(220,130,110,.26)}
 .vivid-home.vivid-b .vpanel::before,.vivid-home.vivid-b .vteaser::before{opacity:.72}
-.vivid-home.vivid-b .hpgrid > .hp:nth-child(6n+1){--vg:rgba(242,131,143,.40)}
-.vivid-home.vivid-b .hpgrid > .hp:nth-child(6n+2){--vg:rgba(242,207,106,.36)}
-.vivid-home.vivid-b .hpgrid > .hp:nth-child(6n+3){--vg:rgba(111,217,179,.38)}
-.vivid-home.vivid-b .hpgrid > .hp:nth-child(6n+4){--vg:rgba(127,184,238,.40)}
-.vivid-home.vivid-b .hpgrid > .hp:nth-child(6n+5){--vg:rgba(185,163,230,.40)}
-.vivid-home.vivid-b .hpgrid > .hp:nth-child(6n+6){--vg:rgba(242,178,127,.38)}
+.vivid-home.vivid-b .hpgrid > .hp:nth-of-type(6n+1){--vg:rgba(242,131,143,.40)}
+.vivid-home.vivid-b .hpgrid > .hp:nth-of-type(6n+2){--vg:rgba(242,207,106,.36)}
+.vivid-home.vivid-b .hpgrid > .hp:nth-of-type(6n+3){--vg:rgba(111,217,179,.38)}
+.vivid-home.vivid-b .hpgrid > .hp:nth-of-type(6n+4){--vg:rgba(127,184,238,.40)}
+.vivid-home.vivid-b .hpgrid > .hp:nth-of-type(6n+5){--vg:rgba(185,163,230,.40)}
+.vivid-home.vivid-b .hpgrid > .hp:nth-of-type(6n+6){--vg:rgba(242,178,127,.38)}
 .vivid-home.vivid-b .hp--video{
   box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 16px 36px rgba(0,0,0,.48), 0 0 24px -10px var(--vg,rgba(111,217,179,.4));
 }
@@ -577,4 +599,6 @@
   .vivid-home .vmarquee-sec, .vivid-home .bigtitle__vid{display:none !important}
   .vivid-home .vpanel, .vivid-home .vpanel--cream .qcard, .vivid-home .hp--video{background:#fff !important; color:#111 !important}
   .vivid-home .vpanel::before{display:none !important}
+  .vivid-home .hpgrid > .hpgroup{color:#111 !important; text-shadow:none}
+  .vivid-home .hpgrid > .hpgroup::before{box-shadow:none}
 }
