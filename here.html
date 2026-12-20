@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지금 계신 곳 — 분수대 광장 | 부평 지하 상가 모두몰</title>
+<meta name="description" content="부평 민자역사 지하 2층 분수대 광장에 계신 분을 위한 안내 페이지입니다. 약도에서 현재 위치를 확인하고 가게 이름으로 찾기, 5권역 지도, 출입구 33개 안내, 부평역 전철 시간표로 바로 이동하세요.">
+<meta name="keywords" content="부평 지하 상가, 부평 분수대, 부평 민자역사 지하 2층, 부평역 지하상가 약도, 모두몰">
+<link rel="canonical" href="https://modoomall.kr/here.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="부평 지하 상가 모두몰">
+<meta property="og:title" content="지금 계신 곳 — 분수대 광장 | 부평 지하 상가 모두몰">
+<meta property="og:description" content="부평 민자역사 지하 2층 분수대 광장에서 지금 계신 자리를 확인하고, 가게 찾기·5권역 지도·출입구 안내·전철 시간표로 바로 이동하세요.">
+<meta property="og:image" content="https://modoomall.kr/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="부평역 지하도상가 모두몰">
+<meta property="og:url" content="https://modoomall.kr/here.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="지금 계신 곳 — 분수대 광장 | 부평 지하 상가 모두몰">
+<meta name="twitter:description" content="부평 민자역사 지하 2층 분수대 광장에서 지금 계신 자리를 확인하고, 가게 찾기·5권역 지도·출입구 안내·전철 시간표로 바로 이동하세요.">
+<meta name="twitter:image" content="https://modoomall.kr/assets/og-cover.png">
+<meta name="theme-color" content="#3f8b4a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css?v=20261215subdeco">
+<style>
+/* 「지금 계신 곳 — 분수대 광장」 키오스크(16:9)·폰 겸용 페이지 (2026-12-20) */
+.herepage .wrap{max-width:1440px}
+.herepage{--here-red:#ff3348}
+.herehero{position:relative; overflow:hidden; padding:26px 0 24px; border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(1000px 420px at 82% -30%, rgba(47,224,127,.22), transparent 70%),
+    radial-gradient(760px 320px at 4% 130%, rgba(255,210,74,.14), transparent 70%),
+    linear-gradient(180deg,#0a1219 0%,#070a0f 100%)}
+.herehero__deco{position:absolute; right:max(10px, calc(50% - 640px)); bottom:-58px; width:clamp(140px,15vw,240px); height:auto; opacity:.30; pointer-events:none}
+.herehero .wrap{position:relative; z-index:1}
+.herehero__top{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:10px}
+.herehero__crumb{display:inline-flex; align-items:center; gap:8px; font-size:clamp(.86rem,1vw,1rem); font-weight:700; color:var(--muted)}
+.herehero__crumb b{color:var(--green-ink); font-weight:800}
+.herehero h1{margin:0; font-size:clamp(2.5rem,5vw,5.4rem); line-height:1.02; letter-spacing:-.035em; font-weight:900; color:var(--ink)}
+.herehero__place{margin:8px 0 0; font-size:clamp(1.5rem,3.05vw,3.05rem); line-height:1.18; font-weight:900; letter-spacing:-.025em; color:var(--yellow); word-break:keep-all}
+.herehero__lead{margin:12px 0 0; color:var(--ink-2); font-size:clamp(1.02rem,1.5vw,1.55rem); font-weight:700; line-height:1.45; word-break:keep-all}
+
+/* 약도 + QR */
+.heremap{padding:22px 0 8px}
+.heremap__grid{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:18px; align-items:stretch}
+.heremap__scroll{min-width:0; display:flex}
+.heremap__box{position:relative; width:100%; align-self:center; border-radius:20px; line-height:0; background:#e9da4d;
+  box-shadow:0 0 0 2px rgba(255,210,74,.6), 0 22px 54px rgba(0,0,0,.55)}
+.heremap__img{display:block; width:100%; height:auto; border-radius:20px}
+.heremap__swipe{display:none}
+.herepin{position:absolute; left:16.84%; top:56.1%; width:0; height:0; z-index:3; line-height:1; --pinw:clamp(40px,4vw,64px)}
+.herepin__pulse{position:absolute; left:0; top:0; width:clamp(54px,5.4vw,92px); aspect-ratio:1; border-radius:50%;
+  transform:translate(-50%,-50%); background:rgba(255,51,72,.30); box-shadow:0 0 0 3px rgba(255,51,72,.85); animation:herepulse 1.9s ease-out infinite}
+@keyframes herepulse{0%{transform:translate(-50%,-50%) scale(.5); opacity:.95} 100%{transform:translate(-50%,-50%) scale(2.2); opacity:0}}
+.herepin__ico{position:absolute; left:0; bottom:0; width:var(--pinw); height:auto; transform:translateX(-50%); filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.herepin__tag{position:absolute; left:0; bottom:calc(var(--pinw) * 1.33 + 3px); transform:translateX(-50%); white-space:nowrap;
+  background:var(--here-red); color:#fff; font-size:clamp(1rem,1.35vw,1.45rem); font-weight:900; letter-spacing:-.01em; line-height:1.2;
+  padding:.22em .85em; border-radius:999px; border:2px solid #fff; box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.heremap__note{margin:12px 0 0; font-size:clamp(.82rem,.95vw,.98rem); color:var(--muted-2); line-height:1.6; word-break:keep-all}
+.heremap__note a{color:var(--green-ink); text-decoration:underline; text-underline-offset:3px}
+
+.hereqr{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:16px 14px; border-radius:20px;
+  background:linear-gradient(180deg,#0d1a14 0%,#0b1119 100%); border:1px solid rgba(47,224,127,.45); box-shadow:var(--shadow)}
+.hereqr__img{width:min(190px,72%); height:auto; aspect-ratio:1; background:#fff; border-radius:14px; padding:6px}
+.hereqr__txt{display:flex; flex-direction:column; gap:2px; min-width:0}
+.hereqr h2{margin:6px 0 0; font-size:clamp(1.05rem,1.35vw,1.4rem); line-height:1.25; letter-spacing:-.02em; color:var(--ink)}
+.hereqr p{margin:0; font-size:clamp(.82rem,.95vw,.98rem); color:var(--muted); line-height:1.45}
+.hereqr__url{font-size:clamp(.88rem,1.05vw,1.1rem); font-weight:800; color:var(--green-ink); text-decoration:underline; text-underline-offset:3px; word-break:break-all}
+
+/* 큰 버튼 4개 */
+.herego{padding:8px 0 22px}
+.herego__grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.herebtn{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-height:clamp(118px,11.6vw,164px);
+  padding:clamp(14px,1.5vw,22px); border-radius:20px; border:2px solid var(--line-2); background:var(--card); color:var(--ink);
+  text-decoration:none; transition:transform .15s, border-color .15s, background .15s, box-shadow .15s}
+.herebtn:hover,.herebtn:focus-visible{transform:translateY(-3px)}
+.herebtn__ico{display:grid; place-items:center; width:clamp(44px,3.5vw,58px); aspect-ratio:1; border-radius:14px; font-size:clamp(1.5rem,2.1vw,2.1rem); line-height:1;
+  background:var(--hic,rgba(47,224,127,.16)); border:1px solid var(--hicb,rgba(47,224,127,.4))}
+.herebtn__body{display:flex; flex-direction:column; gap:4px; min-width:0}
+.herebtn__t{display:block; font-size:clamp(1.25rem,1.72vw,1.72rem); font-weight:900; letter-spacing:-.025em; line-height:1.2; word-break:keep-all}
+.herebtn__s{display:block; font-size:clamp(.82rem,.95vw,.98rem); color:var(--muted); font-weight:600; line-height:1.45; word-break:keep-all}
+.herebtn__arrow{position:absolute; right:clamp(12px,1.4vw,20px); top:clamp(12px,1.4vw,20px); font-size:clamp(1.2rem,1.7vw,1.7rem); font-weight:900; color:var(--muted-2); line-height:1}
+.herebtn--hot{background:var(--green); border-color:var(--green); color:var(--ink-on-accent); box-shadow:0 14px 34px rgba(47,224,127,.30)}
+.herebtn--hot .herebtn__ico{background:rgba(5,19,10,.14); border-color:rgba(5,19,10,.25)}
+.herebtn--hot .herebtn__s{color:#0b3a20}
+.herebtn--hot .herebtn__arrow{color:#0b3a20}
+.herebtn:not(.herebtn--hot):hover,.herebtn:not(.herebtn--hot):focus-visible{border-color:var(--green); background:var(--card-2); box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.herebtn--hot:hover,.herebtn--hot:focus-visible{background:#57f3a1; box-shadow:0 18px 40px rgba(47,224,127,.42)}
+
+/* 첫 화면으로 */
+.hereback{padding:2px 0 30px}
+.hereback__card{display:flex; align-items:center; justify-content:space-between; gap:16px 24px; flex-wrap:wrap; padding:18px 22px; border-radius:20px; border:1px solid var(--line); background:var(--bg-soft)}
+.hereback__card h2{margin:0; font-size:clamp(1.15rem,1.5vw,1.5rem); letter-spacing:-.02em}
+.hereback__card p{margin:4px 0 0; color:var(--muted); font-size:clamp(.86rem,1vw,1rem); word-break:keep-all}
+.hereback .btn{font-size:clamp(1rem,1.25vw,1.25rem); padding:14px 24px; min-height:54px}
+
+@media (max-width:1000px){
+  .heremap__grid{grid-template-columns:minmax(0,1fr)}
+  .hereqr{flex-direction:row; text-align:left; justify-content:flex-start; gap:14px; padding:14px 16px}
+  .hereqr__img{width:clamp(110px,20vw,150px); flex:none}
+  .herego__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .herehero{padding:20px 0 18px}
+  .herehero__deco{display:none}
+  .heremap__scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:20px; padding-bottom:4px}
+  .heremap__box{width:760px; flex:none; align-self:flex-start}
+  .heremap__swipe{display:block; margin:8px 0 0; font-size:.86rem; color:var(--green-ink); font-weight:700}
+  .hereqr{flex-direction:column; text-align:center}
+  .hereqr__img{width:min(180px,56%)}
+  .herego__grid{grid-template-columns:1fr}
+  .herebtn{flex-direction:row; align-items:center; min-height:84px; gap:12px; padding:14px 16px}
+  .herebtn__arrow{position:static; margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){ .herepin__pulse{animation:none; opacity:.55} }
+</style>
+</head>
+<body class="herepage">
+<a href="#main" class="sr-only">본문 바로가기</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar__org"><span class="topbar__dot"></span>소상공인연합회 부평구지회 부평역 지소<span class="topbar__suffix"> · 부평 생활 안내</span></div>
+    <div class="topbar__tools">
+      <div class="fs-toggle" role="group" aria-label="글씨 크기">
+        <span>글씨</span>
+        <button type="button" data-fs="normal" aria-pressed="true">가</button>
+        <button type="button" data-fs="large">가+</button>
+        <button type="button" data-fs="xlarge">가++</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="모두몰 홈으로">
+      <img class="brand__img" src="assets/logo-modo-mall-white.png" alt="modoomall · 부평 모두몰">
+    </a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="contents.html">모두몰 이야기</a><a href="zones.html">5권역 안내</a><a href="shops.html">점포 찾기</a><a href="items.html">품목 안내</a><a href="map.html">지도로 찾기</a><a href="around.html">부평역 주변</a><a href="support.html">상인 지원</a><a href="office.html">지소 소개</a><a href="ads.html">광고·입점</a><a href="videos.html">영상</a><a href="music.html">노래</a></nav>
+    <form class="hsearch" action="shops.html" method="get" role="search">
+      <label class="sr-only" for="hq">점포 검색</label>
+      <input id="hq" type="search" name="q" placeholder="점포·업종 검색" autocomplete="off">
+      <button type="submit" aria-label="검색"><span aria-hidden="true">⌕</span></button>
+    </form>
+    <div class="header__cta">
+      <a class="btn btn--ghost btn--sm" href="contact.html">문의하기</a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기"><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴"><ul><li><a href="contents.html">모두몰 이야기</a></li><li><a href="zones.html">5권역 안내</a></li><li><a href="shops.html">점포 찾기</a></li><li><a href="items.html">품목 안내</a></li><li><a href="map.html">지도로 찾기</a></li><li><a href="around.html">부평역 주변</a></li><li><a href="support.html">상인 지원</a></li><li><a href="office.html">지소 소개</a></li><li><a href="ads.html">광고·입점</a></li><li><a href="videos.html">영상으로 보기</a></li><li><a href="music.html">노래 듣기</a></li><li><a href="contact.html">문의하기</a></li></ul></nav>
+<main id="main">
+
+<section class="herehero">
+  <img class="herehero__deco" src="assets/deco/지도핀.svg" alt="" width="200" height="200" aria-hidden="true">
+  <div class="wrap">
+    <div class="herehero__top">
+      <span class="herehero__crumb"><b>모두몰</b> · 부평역 지하도상가 안내</span>
+      <a class="btn btn--ghost btn--sm" href="index.html">← 모두몰 첫 화면으로</a>
+    </div>
+    <h1>지금 계신 곳</h1>
+    <p class="herehero__place">민자역사 지하 2층 · 분수대 광장</p>
+    <p class="herehero__lead">폰으로 이 페이지를 열고 원하는 가게를 찾아가세요</p>
+  </div>
+</section>
+
+<section class="heremap" aria-labelledby="heremaph">
+  <div class="wrap">
+    <h2 id="heremaph" class="sr-only">현재 위치 약도와 이 페이지 QR 코드</h2>
+    <div class="heremap__grid">
+      <div class="heremap__scroll">
+        <div class="heremap__box">
+          <img class="heremap__img" src="assets/img/here-minja-map.jpg" width="950" height="280" alt="부평 민자역사 지하 2층 안내도. 왼쪽 위 매표소 아래에 분수대가 있고, 그 자리에 붉은 핀과 ‘현재 위치’ 표시가 있습니다. 아래쪽에 1번 출입구와 2번 출입구, 인천1호선 환승통로가 있습니다.">
+          <div class="herepin" role="img" aria-label="현재 위치 — 분수대">
+            <span class="herepin__pulse" aria-hidden="true"></span>
+            <svg class="herepin__ico" viewBox="0 0 48 64" aria-hidden="true" focusable="false"><path d="M24 2.5C12.7 2.5 3.5 11.7 3.5 23c0 14.9 18.3 36.4 19.5 37.9a1.3 1.3 0 0 0 2 0C26.2 59.4 44.5 37.9 44.5 23 44.5 11.7 35.3 2.5 24 2.5Z" fill="#ff3348" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="23" r="7.5" fill="#fff"/></svg>
+            <span class="herepin__tag" aria-hidden="true">현재 위치</span>
+          </div>
+        </div>
+      </div>
+      <aside class="hereqr" aria-labelledby="hereqrh">
+        <img class="hereqr__img" src="assets/img/here-qr.png" width="518" height="518" alt="이 페이지(https://modoomall.kr/here.html)를 여는 QR 코드" loading="lazy">
+        <div class="hereqr__txt">
+          <h2 id="hereqrh">이 페이지를 폰으로 열기</h2>
+          <p>폰 카메라로 QR을 찍어 보세요.</p>
+          <a class="hereqr__url" href="https://modoomall.kr/here.html">https://modoomall.kr/here.html</a>
+        </div>
+      </aside>
+    </div>
+    <p class="heremap__swipe">← 약도를 좌우로 밀어서 크게 보세요 →</p>
+    <p class="heremap__note">부평지하상가도(인쇄 안내도)에서 민자역사 지하 2층(부평역지하2층) 부분을 오려 왔습니다. 붉은 핀 자리가 분수대입니다. 약도는 실제 배치와 조금 다를 수 있습니다. · <a href="zone-minja.html">민자역사 권역 안내 보기</a></p>
+  </div>
+</section>
+
+<section class="herego" aria-label="바로 가기">
+  <div class="wrap">
+    <div class="herego__grid">
+      <a class="herebtn herebtn--hot" href="shops.html">
+        <span class="herebtn__ico" aria-hidden="true">🔎</span>
+        <span class="herebtn__body"><span class="herebtn__t">가게 이름으로 찾기</span><span class="herebtn__s">점포 이름·업종·호수로 검색</span></span>
+        <span class="herebtn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="herebtn" href="zones.html" style="--hic:rgba(79,140,255,.16); --hicb:rgba(79,140,255,.45)">
+        <span class="herebtn__ico" aria-hidden="true">🗺️</span>
+        <span class="herebtn__body"><span class="herebtn__t">5권역 지도로 찾기</span><span class="herebtn__s">민자역사·부평대아·부평중앙·부평역·신부평</span></span>
+        <span class="herebtn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="herebtn" href="story-bupyeong-33-entrances.html" style="--hic:rgba(255,210,74,.15); --hicb:rgba(255,210,74,.5)">
+        <span class="herebtn__ico" aria-hidden="true">🚪</span>
+        <span class="herebtn__body"><span class="herebtn__t">출입구 33개 안내</span><span class="herebtn__s">어느 출입구로 나가면 어디인지</span></span>
+        <span class="herebtn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="herebtn" href="bupyeong-timetable.html" style="--hic:rgba(255,171,82,.16); --hicb:rgba(255,171,82,.5)">
+        <span class="herebtn__ico" aria-hidden="true">🚆</span>
+        <span class="herebtn__body"><span class="herebtn__t">부평역 전철 시간표</span><span class="herebtn__s">경인선·인천1호선 첫차·막차</span></span>
+        <span class="herebtn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="hereback" aria-label="첫 화면으로">
+  <div class="wrap">
+    <div class="hereback__card">
+      <div>
+        <h2>모두몰 첫 화면으로</h2>
+        <p>부평 지하 상가 다섯 권역, 1,518개 가게 안내로 돌아갑니다.</p>
+      </div>
+      <a class="btn btn--primary" href="index.html">모두몰 첫 화면으로 →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img class="footer__logo" src="assets/logo-modo-mall-white.png" alt="modoomall · 부평 모두몰">
+        <p class="footer__tagline">부평 생활 안내 · 부평 지하도상가 모두몰</p>
+        <p class="footer__desc">부평역 지하 5개 권역, 1,518개 가게.<br>아이 옷부터 수선집까지, 살아가는 데 필요한 것이 다 있습니다.</p>
+        <p class="footer__desc">소상공인연합회 부평구지회 부평역 지소</p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="map.html">지도로 찾기</a></li>
+          <li><a href="zones.html">5권역 안내</a></li>
+          <li><a href="shops.html">점포 찾기</a></li>
+          <li><a href="shops.html#guide">지하상가 안내도</a></li>
+          <li><a href="directions.html">오시는 길</a></li>
+          <li><a href="contents.html">모두몰 이야기</a></li><li><a href="videos.html">영상으로 보기</a></li><li><a href="music.html">노래 듣기</a></li><li><a href="qr.html">QR·알리기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>권역</h4>
+        <ul>
+          <li><a href="zone-minja.html">1. 민자역사 상점가</a></li>
+          <li><a href="zone-daeah.html">2. 부평대아지하도상가</a></li>
+          <li><a href="zone-jungang.html">3. 부평중앙지하도상가</a></li>
+          <li><a href="zone-bupyeongyeok.html">4. 부평역지하도상가</a></li>
+          <li><a href="zone-sinbupyeong.html">5. 신부평지하도상가</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <ul>
+          <li>소상공인연합회 부평구지회 부평역 지소</li>
+          <li>지소장 구진회</li>
+          <li><a href="tel:+821084486201">010-8448-6201</a></li>
+          <li><a href="mailto:jinkoo6200@naver.com">jinkoo6200@naver.com</a></li>
+        </ul>
+        <p class="footer__src">인천광역시 부평구 광장로 16, 부평 민자역사 지하 1층 특3호</p>
+        <p class="footer__src">상가 관리: 인천시설공단 상가관리팀 032-456-2767</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> 모두몰 · 소상공인연합회 부평구지회 부평역 지소 · <a href="https://modoomall.kr/" style="color:inherit;text-decoration:none">modoomall.kr</a></span>
+      <span>자료 출처: 인천시설공단 · 부평지하상가도 안내물 · 인천투어</span>
+    </div>
+    <p class="footer__src">점포 수·면적은 부평지하상가도 안내물과 상인 현장 확인값(2026년 12월)입니다. 전화번호는 인천시설공단·부평상권르네상스센터 공개 자료 기준입니다.</p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="index.html"><span class="tabbar__i" aria-hidden="true">⌂</span><span>홈</span></a><a href="zones.html"><span class="tabbar__i" aria-hidden="true">▦</span><span>권역</span></a><a href="items.html"><span class="tabbar__i" aria-hidden="true">▤</span><span>품목</span></a><a href="shops.html"><span class="tabbar__i" aria-hidden="true">⌕</span><span>찾기</span></a><a href="ads.html"><span class="tabbar__i" aria-hidden="true">▣</span><span>광고</span></a><a href="contact.html"><span class="tabbar__i" aria-hidden="true">✉</span><span>문의</span></a>
+</nav>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
