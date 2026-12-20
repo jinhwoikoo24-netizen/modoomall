@@ -8,21 +8,24 @@
 한 목록에 날짜 역순으로 합쳐 보이며, 운영자 글 카드에는 「모두몰 운영자」 배지가 붙는다.
 
 data/notes-reserve.json  (미리 검토해 둔 재고: topic·text·basis)
-        ↓  python3 tools/publish_notes.py --pull 10
+        ↓  python3 tools/publish_notes.py --pull 5
 data/notes.json          (발행 대장 — 날짜·순번·주제·글·근거)
 
-원칙(2026-12-19 형제님 지시):
+원칙(2026-12-19 형제님 지시, 2026-12-20 하루 다섯 개로 변경):
 - 손님 후기인 척하지 않는다. 글쓴이는 언제나 모두몰 운영자다.
 - 확인된 사실만 1~3문장으로 쓴다. 확인 안 된 가게 이름·가격·추정은 쓰지 않는다.
 - 「후기」「별점」「리뷰」 같은 표현을 운영자 글에 쓰지 않는다.
-- 하루 열 개, 같은 날 열 개의 주제는 서로 달라야 한다.
+- 하루 다섯 개, 같은 날 다섯 개의 주제는 서로 달라야 한다.
+  (2026-12-20 형제님 지시 "10개씩 올리니까 너무 많아. 하루에 한 5개 정도만 올려".
+   2026-12-19·12-20에 이미 열 개씩 발행한 날은 그대로 두고, 그다음 날부터 다섯 개다.)
 - 날이 지나 낡는 값(첫차 시각 등)은 글이나 근거에 기준일을 적는다.
 
 쓰는 법:
   python3 tools/publish_notes.py --check                 # 발행 없이 검사만
-  python3 tools/publish_notes.py --pull 10               # 오늘(KST) 날짜로 10개 발행
-  python3 tools/publish_notes.py --pull 10 --date 2026-12-20
-  python3 tools/publish_notes.py --pull 10 --dry-run     # 고르기만 해 보고 쓰지 않음
+  python3 tools/publish_notes.py --pull                  # 오늘(KST) 날짜로 5개 발행
+  python3 tools/publish_notes.py --pull 5                # 숫자를 적어도 같음
+  python3 tools/publish_notes.py --pull 5 --date 2026-12-21
+  python3 tools/publish_notes.py --pull --dry-run        # 고르기만 해 보고 쓰지 않음
   python3 tools/publish_notes.py --status                # 대장·재고 현황
 """
 import datetime
@@ -36,7 +39,9 @@ DATA = os.path.join(ROOT, "data")
 LEDGER = os.path.join(DATA, "notes.json")
 RESERVE = os.path.join(DATA, "notes-reserve.json")
 KST = datetime.timezone(datetime.timedelta(hours=9))
-MAX_PER_DAY = 10
+MAX_PER_DAY = 5
+# 하루 열 개 시절(2026-12-19·12-20)에 이미 발행한 날 — 검사에서만 그날의 열 개를 허용한다.
+LEGACY_LIMIT = {"2026-12-19": 10, "2026-12-20": 10}
 MIN_LEN = 12
 MAX_LEN = 220
 FORBIDDEN = ["후기", "별점", "리뷰", "★", "☆", "조회수"]
@@ -140,8 +145,9 @@ def validate(ledger, reserve_items, verbose=True):
         check_item(it, "대장 " + d)
 
     for d, rows in by_date.items():
-        if len(rows) > MAX_PER_DAY:
-            problems.append("대장 %s: %d개 (하루 최대 %d개)" % (d, len(rows), MAX_PER_DAY))
+        day_limit = LEGACY_LIMIT.get(d, MAX_PER_DAY)
+        if len(rows) > day_limit:
+            problems.append("대장 %s: %d개 (하루 최대 %d개)" % (d, len(rows), day_limit))
         orders = [o for o, _ in rows]
         if len(set(orders)) != len(orders):
             problems.append("대장 %s: order 중복" % d)
