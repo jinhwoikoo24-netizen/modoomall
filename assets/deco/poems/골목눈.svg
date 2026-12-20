@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="">
+  <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 170 L150 96 L166 112 L150 170 Z" fill="#a9dcff" fill-opacity=".22" stroke="#7fc4f5" stroke-width="4.6"/>
+    <path d="M100 170 L50 96 L34 112 L50 170 Z" fill="#ffe9b8" fill-opacity=".18" stroke="#ffe9b8" stroke-width="4.6"/>
+    <path d="M28 96 L28 62 L60 52 L74 70 L74 96" fill="#7fc4f5" fill-opacity=".16" stroke="#7fc4f5" stroke-width="4.6"/>
+    <path d="M172 96 L172 58 L140 48 L126 66 L126 96" fill="#7fc4f5" fill-opacity=".16" stroke="#7fc4f5" stroke-width="4.6"/>
+    <circle cx="100" cy="58" r="18" fill="#ffd47a" fill-opacity=".6" stroke="#ffb648" stroke-width="4.8"/>
+    <path d="M96 122 C 100 114 108 114 112 122 M94 136 C 100 128 110 128 116 136" fill="none" stroke="#a9dcff" stroke-width="3.8"/>
+    <circle cx="82" cy="44" r="3.2" fill="#ffe9b8" stroke="none"/>
+    <circle cx="122" cy="28" r="3" fill="#ffe9b8" stroke="none"/>
+    <circle cx="44" cy="30" r="3.2" fill="#ffe9b8" stroke="none"/>
+    <circle cx="160" cy="24" r="3" fill="#ffe9b8" stroke="none"/>
+    <path d="M96 170 L118 170" fill="none" stroke="#7fc4f5" stroke-width="4.4"/>
+  </g>
+</svg>

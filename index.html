@@ -321,12 +321,41 @@
 .today__pastitem.is-on{font-weight:900; color:#4a1fa0}
 .today__pastdate{flex:none; font-size:.82rem; font-weight:800; color:#7c6a45; font-variant-numeric:tabular-nums}
 .today__pasttitle{min-width:0}
+/* 2026-12-20 — 「오늘의 시 한 자락」: 「오늘의 글」 바로 아래에 붙는 하루 한 편의 시 (청록·물빛 계열) */
+.todaywrap{display:contents}
+.today--poem{background:linear-gradient(180deg,#f6feff 0%,#e6f8f9 100%); border-color:#3fc9c4; box-shadow:0 0 0 1px rgba(255,255,255,.10), 0 18px 40px rgba(0,0,0,.52), 0 0 30px -8px rgba(63,201,196,.55)}
+.today--poem::before{background:linear-gradient(90deg,#2bb8b3 0%,#58b6ff 35%,#b58cff 70%,#2fe3a5 100%)}
+.today--poem .today__badge{background:#2fc7c1; color:#04282a; border-color:rgba(4,60,60,.35)}
+.today--poem.is-past .today__badge{background:#3b4a59; color:#fff; border-color:#3b4a59}
+.today--poem .today__date{color:#28555a}
+.today--poem .today__art{border-color:#bfe6e4; box-shadow:0 8px 18px rgba(0,90,90,.12)}
+.today--poem .today__h{color:#082a2e}
+.today--poem .today__by{color:#0a6b68}
+.today__verse{margin:12px 20px 0; padding:4px 0 4px 14px; border-left:3px solid #35bfba; font-family:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Batang,"\BC14\D0D5",serif; font-size:1.02rem; font-weight:600; color:#143b40; line-height:1.72; letter-spacing:.01em; white-space:pre-line; word-break:keep-all}
+.today__verse[hidden]{display:none}
+.today__verse.is-quote{font-size:1.14rem; color:#0b3d42}
+.today__verse.is-quote::before{content:"\201C"}
+.today__verse.is-quote::after{content:"\201D"}
+.today--poem .today__text{color:#25464b}
+.today--poem .today__note{background:#d8f4f2; border-color:#a9e0dc; color:#0b4543}
+.today--poem .today__notelabel{background:#0a5c59; color:#e9fffd}
+.today--poem .today__btn{border-color:#a9d8d5; color:#1d4447}
+.today--poem .today__btn:hover{background:#d8f4f2}
+.today--poem .today__btn--back{border-color:var(--v-lav,#b58cff); color:#4a1fa0}
+.today--poem .today__past{border-top-color:#a9d8d5}
+.today--poem .today__pastitem{border-bottom-color:#d4ecea; color:#1d4447}
+.today--poem .today__pastitem:hover{background:#d8f4f2}
+.today--poem .today__pastdate{color:#2a6a68}
+.today__credit{margin:0 20px 10px; font-size:.74rem; color:#4d7376; line-height:1.5; word-break:keep-all}
+.today__credit[hidden]{display:none}
+.today--poem .today__foot{padding-top:0; color:#4d7376}
 @media (min-width:861px){
-  /* 넓은 화면: 오른쪽 열을 후기 목록 높이에 맞춰 늘리고, 「오늘의 글」은 머리말 아래에 붙여 둔다.
-     후기 목록이 길게 펼쳐져도 오른쪽이 비지 않게. 지난 글 목록을 펼쳤을 때는 붙이지 않는다. */
+  /* 넓은 화면: 오른쪽 열을 후기 목록 높이에 맞춰 늘리고, 「오늘의 시 한 자락」 카드는 「오늘의 글」 아래에 붙어
+     후기 목록을 길게 펼쳐 스크롤해도 머리말(94px) 아래를 채운다. 지난 목록을 펼쳤을 때나
+     시 카드가 화면보다 길면(.todaywrap.is-tall) 붙이지 않는다. */
   .rvside{align-self:stretch}
-  .today{position:sticky; top:94px}
-  .today.is-listopen{position:relative}
+  .today--poem{position:sticky; top:94px}
+  .today--poem.is-listopen, .todaywrap.is-tall .today--poem{position:relative}
 }
 @media (max-width:860px){
   .rvwrap{grid-template-columns:minmax(0,1fr); gap:18px}
@@ -343,6 +372,8 @@
   .today__h{font-size:1.1rem}
   .today__orig{font-size:.96rem}
   .today__text, .today__note{margin-left:16px; margin-right:16px}
+  .today__verse{margin-left:16px; margin-right:16px; font-size:.97rem}
+  .today__credit{margin-left:16px; margin-right:16px}
   .today__bar{padding:14px 16px 16px}
 }
 </style>
@@ -362,8 +393,9 @@
           <div id="guestlist" class="rvmore__list" aria-live="polite"><p class="small" style="color:var(--muted); margin:14px 0 0">후기를 불러오는 중입니다…</p></div>
         </details>
       </div>
-      <aside class="rvside" aria-label="공유 사무실 소개와 오늘의 글">
+      <aside class="rvside" aria-label="공유 사무실 소개와 오늘의 글, 오늘의 시 한 자락">
         <article class="hp hp--video" id="hp-share-office" data-share-office><div class="hp__ph hp__ph--photo"><video width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/video/joe-trading-share-office-poster.jpg" aria-label="(주)조에트레이딩 공유 사무실 소개 영상 (32초) — 온라인 사업자를 위한 공유 사무실, 지금 50여 업체가 함께 씁니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다. 전화 010-8448-6201"><source src="assets/video/joe-trading-share-office.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/joe-trading-share-office.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><div class="hp__body"><h3 class="hp__name">(주)조에트레이딩 공유 사무실 · 부평</h3><p class="hp__where">온라인 사업자를 위한 공유 사무실 · 50여 업체</p><p class="hp__desc">전자상거래·온라인 판매하는 분들이 주로 이용합니다. 상가와 같은 부평 생활권에서 장사와 사무를 한 동네에서 할 수 있습니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다.</p><p class="hp__desc hp__desc--contact">상담 10:00~22:00 · 전화 010-8448-6201 · jinkoo6200@naver.com</p><a class="hp__more" href="about.html#share">소개 보기 <i aria-hidden="true">→</i></a></div></article>
+        <div class="todaywrap" id="todaywrap">
         <!-- 2026-12-20 — 「오늘의 글」: 날짜(KST) 기준 하루 한 편. data/essays.json에서 읽고,
              지난 글은 단추를 누를 때만 최근 10편 목록을 펼친다. 날짜가 바뀌면 새 편이 자동으로 보인다. -->
         <article class="today" id="todayessay" aria-labelledby="today-h">
@@ -388,6 +420,32 @@
           <ol class="today__past" id="today-past" hidden></ol>
           <p class="today__foot">공유 전연(公版) 고전과 오래된 격언에서 하루 한 편씩 골라 싣습니다.</p>
         </article>
+        <!-- 2026-12-20 — 「오늘의 시 한 자락」: 「오늘의 글」 바로 아래. data/poems.json에서 날짜(KST) 기준 하루 한 편.
+             자유이용허락(CC BY, 공유마당)으로 공개된 시 · 공유 전연 시(전문 또는 한 연) · 살아 있는 시인의 시는 한 행만 인용. -->
+        <article class="today today--poem" id="todaypoem" aria-labelledby="poem-h">
+          <div class="today__top">
+            <span class="today__badge" id="poem-badge">오늘의 시 한 자락</span>
+            <span class="today__date" id="poem-date">불러오는 중</span>
+          </div>
+          <div class="today__hero">
+            <span class="today__art" id="poem-art" hidden><img id="poem-img" src="" alt="" width="200" height="200" decoding="async"></span>
+            <div class="today__lead">
+              <h3 class="today__h" id="poem-h">오늘의 시 한 자락을 불러오는 중입니다…</h3>
+              <p class="today__by" id="poem-by"></p>
+            </div>
+          </div>
+          <blockquote class="today__verse" id="poem-verse" hidden></blockquote>
+          <p class="today__text" id="poem-text"></p>
+          <p class="today__note" id="poem-note" hidden></p>
+          <div class="today__bar">
+            <button type="button" class="today__btn" id="poem-pastbtn" aria-expanded="false" aria-controls="poem-past" hidden>지난 시 한 자락 보기</button>
+            <button type="button" class="today__btn today__btn--back" id="poem-back" hidden>오늘의 시로 돌아가기</button>
+          </div>
+          <ol class="today__past" id="poem-past" hidden></ol>
+          <p class="today__credit" id="poem-credit" hidden></p>
+          <p class="today__foot">자유롭게 공개된 시와 짧게 인용한 시구를 싣습니다.</p>
+        </article>
+        </div>
       </aside>
     </div>
   </div>
@@ -592,6 +650,7 @@
     var isToday=(viewIdx===todayIdx);
     card.classList.toggle('is-past', !isToday);
     card.classList.toggle('is-listopen', pastOpen);
+    if(window.modoomallTodayOpen) window.modoomallTodayOpen();
     elBadge.textContent=isToday?'오늘의 글':'지난 글';
     elDate.textContent=dot(it.date);
     if(it.img){ elImg.src=encodeURI(it.img); elImg.alt=''; elArt.hidden=false; } else { elArt.hidden=true; elImg.removeAttribute('src'); }
@@ -633,6 +692,125 @@
 
   elPastBtn.addEventListener('click', function(){ pastOpen=!pastOpen; draw(); });
   elBack.addEventListener('click', function(){ viewIdx=todayIdx; draw(); try{ card.scrollIntoView({block:'nearest'}); }catch(e){} });
+
+  load(true);
+  function checkDay(){ if(loaded && kstDate()!==dayKey) load(true); }
+  setInterval(checkDay, 30000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkDay(); });
+})();
+</script>
+<script>
+/* 「오늘의 시 한 자락」 — data/poems.json에서 오늘(KST) 날짜까지의 최신 한 편을 날짜 기준으로 보여 준다. 2026-12-20.
+   · 하루 한 편: 날짜가 바뀌면 새 시가 30초 안에(또는 탭으로 돌아오면) 자동으로 보인다.
+   · 지난 시 한 자락: 단추를 누를 때만 최근 10편 목록을 펼치고, 골라서 볼 수 있다.
+   · 「오늘의 글」과 한 덩어리(.todaywrap)로 묶여 넓은 화면에서 붙임(sticky)이 되며, 두 카드가 화면보다 길면 붙임을 푼다. */
+(function(){
+  var POEM_URL='data/poems.json';
+  var card=document.getElementById('todaypoem'); if(!card) return;
+  var wrap=(card.parentNode && card.parentNode.classList && card.parentNode.classList.contains('todaywrap'))?card.parentNode:null;
+  var elBadge=document.getElementById('poem-badge'), elDate=document.getElementById('poem-date');
+  var elArt=document.getElementById('poem-art'), elImg=document.getElementById('poem-img');
+  var elTitle=document.getElementById('poem-h'), elBy=document.getElementById('poem-by'), elVerse=document.getElementById('poem-verse');
+  var elText=document.getElementById('poem-text'), elNote=document.getElementById('poem-note'), elCredit=document.getElementById('poem-credit');
+  var elPastBtn=document.getElementById('poem-pastbtn'), elBack=document.getElementById('poem-back'), elPast=document.getElementById('poem-past');
+  var items=null, todayIdx=0, viewIdx=0, dayKey='', loaded=false, pastOpen=false;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function kstDate(){ var t=new Date(Date.now()+9*3600*1000); return t.getUTCFullYear()+'-'+('0'+(t.getUTCMonth()+1)).slice(-2)+'-'+('0'+t.getUTCDate()).slice(-2); }
+  function dot(s){return String(s||'').replace(/-/g,'.');}
+
+  function fit(){
+    if(!wrap) return;
+    var h=card.offsetHeight||0;
+    wrap.classList.toggle('is-tall', h > (window.innerHeight - 110));
+  }
+  function syncOpen(){
+    if(wrap){
+      var e=document.getElementById('todayessay');
+      var open=(card.classList.contains('is-listopen'))||(e && e.classList.contains('is-listopen'));
+      wrap.classList.toggle('is-listopen', !!open);
+    }
+    fit();
+  }
+  window.modoomallTodayOpen=syncOpen;
+  window.modoomallTodayFit=fit;
+
+  function computeToday(){
+    var today=kstDate(), idx=-1, i;
+    for(i=0;i<items.length;i++){ if(items[i].date<=today) idx=i; else break; }
+    return idx<0?0:idx;
+  }
+
+  function buildPast(){
+    var n=Math.min(10, todayIdx), start=todayIdx-n, html='', i;
+    for(i=todayIdx-1;i>=start;i--){ var p=items[i];
+      html+='<li><button type="button" class="today__pastitem'+(i===viewIdx?' is-on':'')+'" data-i="'+i+'"'+(i===viewIdx?' aria-current="true"':'')+'><span class="today__pastdate">'+esc(dot(p.date))+'</span><span class="today__pasttitle">'+esc(p.title||'')+' · '+esc(p.poet||'')+'</span></button></li>';
+    }
+    elPast.innerHTML=html;
+    elPast.hidden=!pastOpen;
+    var btns=elPast.querySelectorAll('button[data-i]');
+    for(i=0;i<btns.length;i++){ btns[i].addEventListener('click', function(){
+      viewIdx=parseInt(this.getAttribute('data-i'),10)||0;
+      draw();
+      try{ card.scrollIntoView({block:'nearest'}); }catch(e){}
+    }); }
+  }
+
+  function draw(){
+    if(!items || !items.length) return;
+    var it=items[viewIdx] || items[todayIdx] || items[0];
+    var isToday=(viewIdx===todayIdx);
+    card.classList.toggle('is-past', !isToday);
+    card.classList.toggle('is-listopen', pastOpen);
+    elBadge.textContent=isToday?'오늘의 시 한 자락':'지난 시 한 자락';
+    elDate.textContent=dot(it.date);
+    if(it.img){ elImg.src=encodeURI(it.img); elImg.alt=''; elArt.hidden=false; } else { elArt.hidden=true; elImg.removeAttribute('src'); }
+    elTitle.textContent=it.title||'';
+    var by=(it.poet||'');
+    if(it.period==='license') by+=' · 한국저작권위원회 공유마당 CC BY';
+    if(it.period==='public' && it.death_year) by+=' · '+it.death_year+'년 별세'; 
+    elBy.textContent=by;
+    var vs=it.line||'';
+    elVerse.textContent=vs; elVerse.hidden=!vs;
+    elVerse.classList.toggle('is-quote', it.period==='quote');
+    elText.textContent=it.text||'';
+    if(it.note){ elNote.innerHTML='<span class="today__notelabel">한 줄</span>'+esc(it.note); elNote.hidden=false; } else { elNote.hidden=true; }
+    if(it.credit){ elCredit.textContent='출처 · '+it.credit; elCredit.hidden=false; } else { elCredit.hidden=true; }
+    elBack.hidden=isToday;
+    elPastBtn.hidden=(todayIdx<1);
+    elPastBtn.textContent=pastOpen?'지난 시 한 자락 접기':'지난 시 한 자락 보기 (최근 '+Math.min(10,todayIdx)+'편)';
+    elPastBtn.setAttribute('aria-expanded', pastOpen?'true':'false');
+    if(pastOpen){ buildPast(); } else { elPast.hidden=true; }
+    syncOpen();
+    setTimeout(fit, 80);
+  }
+
+  function load(followToday){
+    fetch(POEM_URL+'?_='+Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(j){
+        var arr=(j&&j.items)?j.items:(Array.isArray(j)?j:[]);
+        arr=arr.filter(function(x){return x && x.date && x.title && x.line;});
+        arr.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+        if(!arr.length) throw new Error('empty');
+        items=arr;
+        todayIdx=computeToday();
+        if(!loaded || followToday) viewIdx=todayIdx;
+        loaded=true; dayKey=kstDate();
+        draw();
+      })
+      .catch(function(){
+        if(!loaded){
+          elDate.textContent='';
+          elTitle.textContent='오늘의 시 한 자락을 불러오지 못했습니다. 잠시 뒤 새로 고침해 주세요.';
+        }
+      });
+  }
+
+  elPastBtn.addEventListener('click', function(){ pastOpen=!pastOpen; draw(); });
+  elBack.addEventListener('click', function(){ viewIdx=todayIdx; draw(); try{ card.scrollIntoView({block:'nearest'}); }catch(e){} });
+  if(elImg) elImg.addEventListener('load', function(){ setTimeout(fit, 60); });
+  window.addEventListener('resize', fit);
 
   load(true);
   function checkDay(){ if(loaded && kstDate()!==dayKey) load(true); }

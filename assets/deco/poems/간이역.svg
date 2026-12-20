@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="">
+  <g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 104 L100 62 L166 104" fill="#a9dcff" fill-opacity=".3" stroke="#7fc4f5" stroke-width="5.2"/>
+    <path d="M54 102 L54 154 L146 154 L146 102" fill="#ffe9b8" fill-opacity=".32" stroke="#ffb648" stroke-width="4.8"/>
+    <rect x="72" y="114" width="26" height="24" rx="4" fill="#ffd47a" fill-opacity=".65" stroke="#ffb648" stroke-width="4"/>
+    <path d="M112 154 L112 122 L136 122 L136 154" fill="none" stroke="#ffb648" stroke-width="4.4"/>
+    <path d="M126 72 L126 54 M118 62 C 112 52 118 42 126 40" fill="none" stroke="#a9dcff" stroke-width="4"/>
+    <path d="M22 164 L178 164 M34 176 L166 176" fill="none" stroke="#7fc4f5" stroke-width="4.6"/>
+    <path d="M50 176 L66 164 M74 176 L90 164 M98 176 L114 164 M122 176 L138 164" fill="none" stroke="#7fc4f5" stroke-width="3.4"/>
+    <circle cx="44" cy="44" r="3.6" fill="#ffe9b8" stroke="none"/>
+    <circle cx="164" cy="38" r="3.2" fill="#ffe9b8" stroke="none"/>
+    <circle cx="152" cy="66" r="2.8" fill="#a9dcff" stroke="none"/>
+    <circle cx="38" cy="70" r="2.8" fill="#a9dcff" stroke="none"/>
+  </g>
+</svg>
