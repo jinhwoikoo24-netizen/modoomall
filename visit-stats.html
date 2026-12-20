@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두몰 방문 기록 | 부평 지하 상가 모두몰</title>
+<meta name="description" content="모두몰(modoomall.kr) 첫 화면의 날짜별 방문 수 최근 30일과 지금까지의 누적 방문 수를 보여 주는 기록 페이지입니다.">
+<meta name="keywords" content="부평 지하 상가, 부평 지하도상가, 모두몰 방문 기록, modoomall">
+<link rel="canonical" href="https://modoomall.kr/visit-stats.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="부평 지하 상가 모두몰">
+<meta property="og:title" content="모두몰 방문 기록 | 부평 지하 상가 모두몰">
+<meta property="og:description" content="모두몰 첫 화면의 날짜별 방문 수 최근 30일과 누적 방문 수입니다.">
+<meta property="og:image" content="https://modoomall.kr/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="부평역 지하도상가 모두몰">
+<meta property="og:url" content="https://modoomall.kr/visit-stats.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="모두몰 방문 기록 | 부평 지하 상가 모두몰">
+<meta name="twitter:description" content="모두몰 첫 화면의 날짜별 방문 수 최근 30일과 누적 방문 수입니다.">
+<meta name="twitter:image" content="https://modoomall.kr/assets/og-cover.png">
+<meta name="theme-color" content="#3f8b4a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css?v=20261220visit">
+<style>
+/* 「모두몰 방문 기록」 — 날짜별 방문 수 표와 막대 그래프 (2026-12-20) */
+.vssec{padding:40px 0 64px}
+.vs-sum{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:22px}
+.vs-card{display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--line); min-width:0}
+.vs-card__k{font-size:.86rem; font-weight:700; color:var(--muted); line-height:1.3}
+.vs-card__v{font-size:1.9rem; font-weight:900; letter-spacing:-.02em; color:var(--green-ink); line-height:1.1; font-variant-numeric:tabular-nums; word-break:break-all}
+.vs-card__v small{font-size:.5em; font-weight:700; color:var(--muted); margin-left:3px; letter-spacing:0}
+.vs-card--total .vs-card__v{color:var(--yellow)}
+.vs-status{margin:0 0 22px; padding:26px 18px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--line); color:var(--muted); font-size:15px; text-align:center; line-height:1.6}
+.vs-status--err{color:var(--coral-ink); border-color:rgba(255,125,136,.45)}
+.vs-tablewrap{border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--bg-soft)}
+.vstable{width:100%; min-width:0; border-collapse:collapse; table-layout:fixed}
+.vstable th,.vstable td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:middle; font-size:14px; line-height:1.4}
+.vstable thead th{font-size:.82rem; color:var(--muted); font-weight:800; background:var(--card); letter-spacing:.01em}
+.vstable tbody tr:last-child td{border-bottom:0}
+.vstable col.vsc-date{width:160px}
+.vstable col.vsc-num{width:112px}
+.vs-date{font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+.vs-wd{color:var(--muted); font-size:.86em; margin-left:3px}
+.vs-now{display:inline-block; margin-left:5px; font-size:.72em; font-weight:800; color:var(--ink-on-accent); background:var(--green); border-radius:999px; padding:1px 6px; vertical-align:middle; letter-spacing:0}
+.vs-bar{position:relative; height:12px; border-radius:999px; background:rgba(255,255,255,.07); overflow:hidden}
+.vs-bar__fill{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--green),var(--yellow))}
+.vs-miss-bar{color:var(--muted-2); font-size:13px; line-height:1}
+.vs-num{font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+.vs-num--miss{font-weight:700; color:var(--muted-2); white-space:nowrap}
+.vs-note{margin:18px 0 0; padding:16px 18px; border-radius:14px; background:var(--card); border:1px solid var(--line); color:var(--muted); font-size:.9rem; line-height:1.75; word-break:keep-all}
+.vs-note b{color:var(--ink-2)}
+.vs-back{margin-top:22px}
+@media (max-width:640px){
+  .vssec{padding:26px 0 44px}
+  .vs-sum{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .vs-card{padding:12px 13px; gap:4px}
+  .vs-card__k{font-size:.78rem}
+  .vs-card__v{font-size:1.4rem}
+  .vstable th,.vstable td{padding:9px 8px; font-size:13px}
+  .vstable thead th{font-size:.76rem}
+  .vstable col.vsc-date{width:92px}
+  .vstable col.vsc-num{width:82px}
+  .vs-wd{display:none}
+  .vs-now{margin-left:3px; padding:0 4px}
+  .vs-bar{height:10px}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="sr-only">본문 바로가기</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar__org"><span class="topbar__dot"></span>소상공인연합회 부평구지회 부평역 지소<span class="topbar__suffix"> · 부평 생활 안내</span></div>
+    <div class="topbar__tools">
+      <div class="fs-toggle" role="group" aria-label="글씨 크기">
+        <span>글씨</span>
+        <button type="button" data-fs="normal" aria-pressed="true">가</button>
+        <button type="button" data-fs="large">가+</button>
+        <button type="button" data-fs="xlarge">가++</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="모두몰 홈으로">
+      <img class="brand__img" src="assets/logo-modo-mall-white.png" alt="modoomall · 부평 모두몰">
+    </a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="contents.html">모두몰 이야기</a><a href="zones.html">5권역 안내</a><a href="shops.html">점포 찾기</a><a href="items.html">품목 안내</a><a href="map.html">지도로 찾기</a><a href="around.html">부평역 주변</a><a href="support.html">상인 지원</a><a href="office.html">지소 소개</a><a href="ads.html">광고·입점</a><a href="videos.html">영상</a><a href="music.html">노래</a></nav>
+    <form class="hsearch" action="shops.html" method="get" role="search">
+      <label class="sr-only" for="hq">점포 검색</label>
+      <input id="hq" type="search" name="q" placeholder="점포·업종 검색" autocomplete="off">
+      <button type="submit" aria-label="검색"><span aria-hidden="true">⌕</span></button>
+    </form>
+    <div class="header__cta">
+      <a class="btn btn--ghost btn--sm" href="contact.html">문의하기</a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기"><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴"><ul><li><a href="contents.html">모두몰 이야기</a></li><li><a href="zones.html">5권역 안내</a></li><li><a href="shops.html">점포 찾기</a></li><li><a href="items.html">품목 안내</a></li><li><a href="map.html">지도로 찾기</a></li><li><a href="around.html">부평역 주변</a></li><li><a href="support.html">상인 지원</a></li><li><a href="office.html">지소 소개</a></li><li><a href="ads.html">광고·입점</a></li><li><a href="videos.html">영상으로 보기</a></li><li><a href="music.html">노래 듣기</a></li><li><a href="contact.html">문의하기</a></li></ul></nav>
+<main id="main">
+
+<section class="pagehead">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">홈</a><span>/</span>방문 기록</div>
+    <h1>모두몰 방문 기록</h1>
+    <p class="pagehead__lead">모두몰 첫 화면에 들어오신 횟수를 날짜별로 모아 둔 기록입니다. 최근 30일과 지금까지의 누적 방문 수를 보여 줍니다.</p>
+  </div>
+</section>
+
+<section class="vssec" aria-labelledby="vsh">
+  <div class="wrap">
+    <h2 id="vsh" class="sr-only">최근 30일 날짜별 방문 수와 누적 방문 수</h2>
+
+    <div class="vs-sum" id="vssum" hidden>
+      <div class="vs-card vs-card--total">
+        <span class="vs-card__k">지금까지 누적 방문</span>
+        <strong class="vs-card__v" id="vstotal">–</strong>
+      </div>
+      <div class="vs-card">
+        <span class="vs-card__k">오늘 방문</span>
+        <strong class="vs-card__v" id="vstoday">–</strong>
+      </div>
+      <div class="vs-card">
+        <span class="vs-card__k">최근 30일 합계</span>
+        <strong class="vs-card__v" id="vssum30">–</strong>
+      </div>
+      <div class="vs-card">
+        <span class="vs-card__k">기록이 있는 날</span>
+        <strong class="vs-card__v" id="vsdays">–</strong>
+      </div>
+    </div>
+
+    <p class="vs-status" id="vsloading">방문 기록을 불러오는 중… (하루씩 차례로 읽느라 조금 걸립니다)</p>
+    <p class="vs-status vs-status--err" id="vserror" hidden>기록을 불러오지 못했습니다</p>
+
+    <div id="vsdata" hidden>
+      <div class="vs-tablewrap">
+        <table class="vstable">
+          <caption class="sr-only">최근 30일 날짜별 방문 수 — 날짜, 막대 그래프, 방문 수</caption>
+          <colgroup><col class="vsc-date"><col><col class="vsc-num"></colgroup>
+          <thead>
+            <tr><th scope="col">날짜</th><th scope="col">방문 수 막대</th><th scope="col">방문 수</th></tr>
+          </thead>
+          <tbody id="vsrows"></tbody>
+        </table>
+      </div>
+      <p class="vs-note">방문 수는 사람 수(고유 방문자)가 아니라 <b>모두몰 첫 화면을 연 횟수</b>입니다. 같은 방문 세션 안에서 새로고침을 해도 한 번으로 셉니다. 날짜는 한국 시간 기준이며, 하루하루의 숫자는 무료 방문 집계 서비스(abacus)에 남아 지워지지 않습니다. 아직 기록이 없는 날은 0이 아니라 <b>「기록 없음」</b>으로 표시합니다.</p>
+    </div>
+
+    <p class="vs-back"><a class="btn btn--ghost btn--sm" href="index.html">← 모두몰 첫 화면으로</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img class="footer__logo" src="assets/logo-modo-mall-white.png" alt="modoomall · 부평 모두몰">
+        <p class="footer__tagline">부평 생활 안내 · 부평 지하도상가 모두몰</p>
+        <p class="footer__desc">부평역 지하 5개 권역, 1,518개 가게.<br>아이 옷부터 수선집까지, 살아가는 데 필요한 것이 다 있습니다.</p>
+        <p class="footer__desc">소상공인연합회 부평구지회 부평역 지소</p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="map.html">지도로 찾기</a></li>
+          <li><a href="zones.html">5권역 안내</a></li>
+          <li><a href="shops.html">점포 찾기</a></li>
+          <li><a href="shops.html#guide">지하상가 안내도</a></li>
+          <li><a href="directions.html">오시는 길</a></li>
+          <li><a href="contents.html">모두몰 이야기</a></li><li><a href="videos.html">영상으로 보기</a></li><li><a href="music.html">노래 듣기</a></li><li><a href="qr.html">QR·알리기</a></li><li><a href="visit-stats.html">방문 기록</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>권역</h4>
+        <ul>
+          <li><a href="zone-minja.html">1. 민자역사 상점가</a></li>
+          <li><a href="zone-daeah.html">2. 부평대아지하도상가</a></li>
+          <li><a href="zone-jungang.html">3. 부평중앙지하도상가</a></li>
+          <li><a href="zone-bupyeongyeok.html">4. 부평역지하도상가</a></li>
+          <li><a href="zone-sinbupyeong.html">5. 신부평지하도상가</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <ul>
+          <li>소상공인연합회 부평구지회 부평역 지소</li>
+          <li>지소장 구진회</li>
+          <li><a href="tel:+821084486201">010-8448-6201</a></li>
+          <li><a href="mailto:jinkoo6200@naver.com">jinkoo6200@naver.com</a></li>
+        </ul>
+        <p class="footer__src">인천광역시 부평구 광장로 16, 부평 민자역사 지하 1층 특3호</p>
+        <p class="footer__src">상가 관리: 인천시설공단 상가관리팀 032-456-2767</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> 모두몰 · 소상공인연합회 부평구지회 부평역 지소 · <a href="https://modoomall.kr/" style="color:inherit;text-decoration:none">modoomall.kr</a></span>
+      <span>자료 출처: 인천시설공단 · 부평지하상가도 안내물 · 인천투어</span>
+    </div>
+    <p class="footer__src">점포 수·면적은 부평지하상가도 안내물과 상인 현장 확인값(2026년 12월)입니다. 전화번호는 인천시설공단·부평상권르네상스센터 공개 자료 기준입니다.</p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="index.html"><span class="tabbar__i" aria-hidden="true">⌂</span><span>홈</span></a><a href="zones.html"><span class="tabbar__i" aria-hidden="true">▦</span><span>권역</span></a><a href="items.html"><span class="tabbar__i" aria-hidden="true">▤</span><span>품목</span></a><a href="shops.html"><span class="tabbar__i" aria-hidden="true">⌕</span><span>찾기</span></a><a href="ads.html"><span class="tabbar__i" aria-hidden="true">▣</span><span>광고</span></a><a href="contact.html"><span class="tabbar__i" aria-hidden="true">✉</span><span>문의</span></a>
+</nav>
+<script src="assets/js/main.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  var BASE = 'https://abacus.jasoncameron.dev';
+  var NS = 'modoomall';
+  var TIMEOUT = 4000;
+  var DAYS = 30;
+  var WEEKS = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var loadingEl = document.getElementById('vsloading');
+  var errorEl = document.getElementById('vserror');
+  var sumEl = document.getElementById('vssum');
+  var dataEl = document.getElementById('vsdata');
+  var rowsEl = document.getElementById('vsrows');
+  if (!loadingEl || !errorEl || !sumEl || !dataEl || !rowsEl) return;
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  /* 한국 날짜(Asia/Seoul) 기준 오늘 YYYY-MM-DD */
+  function kstToday() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      var y = '', m = '', d = '';
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === 'year') y = parts[i].value;
+        else if (parts[i].type === 'month') m = parts[i].value;
+        else if (parts[i].type === 'day') d = parts[i].value;
+      }
+      if (y && m && d) return y + '-' + m + '-' + d;
+    } catch (e) {}
+    var t = new Date(Date.now() + 9 * 3600 * 1000);
+    return t.getUTCFullYear() + '-' + pad2(t.getUTCMonth() + 1) + '-' + pad2(t.getUTCDate());
+  }
+
+  function fmt(n) {
+    try { return Math.floor(n).toLocaleString('ko-KR'); } catch (e) { return String(Math.floor(n)); }
+  }
+
+  /* 값 하나 조회(세지 않음). 실패하면 reject */
+  function getValue(key) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, TIMEOUT) : null;
+    var opts = { method: 'GET', cache: 'no-store', credentials: 'omit' };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(BASE + '/get/' + NS + '/' + encodeURIComponent(key), opts).then(function (res) {
+      if (!res || !res.ok) throw new Error('status');
+      return res.json();
+    }).then(function (data) {
+      var v = data && typeof data.value === 'number' ? data.value : NaN;
+      if (timer) clearTimeout(timer);
+      if (!isFinite(v) || v < 0) throw new Error('body');
+      return v;
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* abacus 무료 한도(10초에 30번)를 넘지 않게 요청을 gap 간격으로 하나씩 시작하고,
+     각 결과는 값 또는 null 로 받습니다. */
+  var GAP = 350;
+  function runPaced(tasks, gap) {
+    return new Promise(function (resolve) {
+      var results = new Array(tasks.length);
+      var done = 0;
+      if (!tasks.length) { resolve(results); return; }
+      tasks.forEach(function (task, i) {
+        setTimeout(function () {
+          var pr;
+          try { pr = Promise.resolve(task()); } catch (e) { pr = Promise.reject(e); }
+          pr.then(function (v) { results[i] = v; }, function () { results[i] = null; })
+            .then(function () {
+              done++;
+              if (done === tasks.length) resolve(results);
+            });
+        }, i * gap);
+      });
+    });
+  }
+
+  /* 최근 30일 날짜 목록 (오늘 → 29일 전, 한국 날짜) */
+  var today = kstToday();
+  var tp = today.split('-');
+  var base = Date.UTC(+tp[0], +tp[1] - 1, +tp[2]);
+  var days = [];
+  for (var i = 0; i < DAYS; i++) {
+    var dt = new Date(base - i * 86400000);
+    var iso = dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+    days.push({
+      key: 'd-' + iso,
+      label: pad2(dt.getUTCMonth() + 1) + '.' + pad2(dt.getUTCDate()),
+      wd: WEEKS[dt.getUTCDay()],
+      today: i === 0
+    });
+  }
+
+  var tasks = [function () { return getValue('total'); }];
+  days.forEach(function (d) { tasks.push(function () { return getValue(d.key); }); });
+
+  runPaced(tasks, GAP).then(function (res) {
+    var total = res[0];
+    loadingEl.hidden = true;
+
+    /* 누적 값도, 날짜 값도 하나도 못 읽었으면 한 줄만 알린다 */
+    var anyDay = false;
+    for (var j = 1; j < res.length; j++) { if (res[j] !== null) { anyDay = true; break; } }
+    if (total === null && !anyDay) {
+      errorEl.hidden = false;
+      return;
+    }
+    if (total === null) {
+      errorEl.hidden = false;
+      return;
+    }
+
+    var max = 0, sum30 = 0, measured = 0;
+    days.forEach(function (d, k) {
+      var v = res[k + 1];
+      d.v = (v === null ? null : v);
+      if (d.v !== null) {
+        measured++;
+        sum30 += d.v;
+        if (d.v > max) max = d.v;
+      }
+    });
+    if (max < 1) max = 1;
+
+    /* 요약 카드 */
+    document.getElementById('vstotal').innerHTML = fmt(total) + '<small>번</small>';
+    var todayVal = days[0].v;
+    document.getElementById('vstoday').innerHTML = (todayVal === null ? '기록 없음' : fmt(todayVal) + '<small>번</small>');
+    if (todayVal === null) document.getElementById('vstoday').style.fontSize = '1.1rem';
+    document.getElementById('vssum30').innerHTML = fmt(sum30) + '<small>번</small>';
+    document.getElementById('vsdays').innerHTML = fmt(measured) + '<small>/ 30일</small>';
+    sumEl.hidden = false;
+
+    /* 표 + 막대 그래프 */
+    var frag = document.createDocumentFragment();
+    days.forEach(function (d) {
+      var tr = document.createElement('tr');
+
+      var tdDate = document.createElement('td');
+      var sDate = document.createElement('span');
+      sDate.className = 'vs-date';
+      sDate.textContent = d.label;
+      tdDate.appendChild(sDate);
+      var sWd = document.createElement('span');
+      sWd.className = 'vs-wd';
+      sWd.textContent = '(' + d.wd + ')';
+      tdDate.appendChild(sWd);
+      if (d.today) {
+        var sNow = document.createElement('span');
+        sNow.className = 'vs-now';
+        sNow.textContent = '오늘';
+        tdDate.appendChild(sNow);
+      }
+      tr.appendChild(tdDate);
+
+      var tdBar = document.createElement('td');
+      if (d.v === null) {
+        var missBar = document.createElement('span');
+        missBar.className = 'vs-miss-bar';
+        missBar.textContent = '—';
+        tdBar.appendChild(missBar);
+      } else {
+        var bar = document.createElement('div');
+        bar.className = 'vs-bar';
+        var fill = document.createElement('span');
+        fill.className = 'vs-bar__fill';
+        var pct = d.v > 0 ? Math.max(3, Math.round(d.v / max * 100)) : 0;
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+        tdBar.appendChild(bar);
+      }
+      tr.appendChild(tdBar);
+
+      var tdNum = document.createElement('td');
+      if (d.v === null) {
+        var miss = document.createElement('span');
+        miss.className = 'vs-num--miss';
+        miss.textContent = '기록 없음';
+        tdNum.appendChild(miss);
+      } else {
+        var num = document.createElement('span');
+        num.className = 'vs-num';
+        num.textContent = fmt(d.v) + '회';
+        tdNum.appendChild(num);
+      }
+      tr.appendChild(tdNum);
+
+      frag.appendChild(tr);
+    });
+    rowsEl.appendChild(frag);
+    dataEl.hidden = false;
+  }).catch(function () {
+    loadingEl.hidden = true;
+    errorEl.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
