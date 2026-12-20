@@ -283,13 +283,67 @@
 .rvfail{margin:12px 0 0; color:var(--coral-ink)}
 .rvmore__btn{display:block; width:100%; margin:14px 0 12px; padding:12px 14px; border:1px solid var(--line-2); border-radius:10px; background:var(--card-2); color:var(--ink); font-family:inherit; font-size:.95rem; font-weight:700; cursor:pointer}
 .rvmore__btn:hover{background:var(--card-3)}
+/* 2026-12-20 — 「오늘의 글」: 후기 목록 옆 빈 공간을 채우는 하루 한 편 (고전·격언 · 삽화) */
+.rvside{display:flex; flex-direction:column; gap:22px}
+.today{position:relative; background:linear-gradient(180deg,#fffef9 0%,#fff8e8 100%); border:3px solid var(--v-yellow,#ffd23f); border-radius:var(--radius); overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.10), 0 18px 40px rgba(0,0,0,.52), 0 0 30px -8px rgba(255,210,63,.5); color:var(--v-ink,#13202c)}
+.today::before{content:""; position:absolute; inset:0 0 auto 0; height:8px; background:linear-gradient(90deg,var(--v-coral,#ff6f85) 0%,var(--v-yellow,#ffd23f) 25%,var(--v-mint,#2fe3a5) 50%,var(--v-sky,#58b6ff) 75%,var(--v-lav,#b58cff) 100%); pointer-events:none}
+.today__top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:22px 20px 0}
+.today__badge{display:inline-block; padding:3px 12px; border-radius:999px; background:var(--v-yellow,#ffd23f); color:#221000; border:1px solid rgba(122,83,0,.35); font-size:.84rem; font-weight:900; letter-spacing:-.01em; line-height:1.5}
+.today.is-past .today__badge{background:#3b4a59; color:#fff; border-color:#3b4a59}
+.today__date{font-size:.9rem; font-weight:800; color:var(--v-muted-d,#3b4a59); font-variant-numeric:tabular-nums; white-space:nowrap}
+.today__hero{display:flex; align-items:center; gap:14px; padding:14px 20px 0}
+.today__art{flex:none; width:124px; height:124px; display:grid; place-items:center; border-radius:16px; background:#fff; border:1px solid #efd8a6; box-shadow:0 8px 18px rgba(120,80,0,.12)}
+.today__art[hidden]{display:none}
+.today__art img{width:104px; height:104px; object-fit:contain}
+.today__lead{min-width:0; flex:1}
+.today__h{margin:0; font-size:1.28rem; font-weight:900; color:var(--v-ink,#13202c); letter-spacing:-.02em; line-height:1.35}
+.today__by{margin:5px 0 0; font-size:.88rem; font-weight:800; color:#7a5300; line-height:1.5}
+.today__orig{margin:9px 0 0; padding:2px 0 2px 11px; border-left:3px solid var(--v-yellow,#ffd23f); font-family:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Batang,"\BC14\D0D5",serif; font-size:1.02rem; font-weight:600; color:#233445; line-height:1.65; letter-spacing:.01em; word-break:keep-all}
+.today__orig[hidden]{display:none}
+.today__text{margin:14px 20px 0; font-size:.99rem; color:var(--v-ink-2,#33424f); line-height:1.78}
+.today__note{margin:12px 20px 0; padding:9px 13px; border-radius:12px; background:#fff1cf; border:1px solid #f0d597; color:#5a3b00; font-size:.92rem; font-weight:700; line-height:1.6}
+.today__note[hidden]{display:none}
+.today__notelabel{display:inline-block; margin-right:7px; padding:1px 8px; border-radius:999px; background:#7a5300; color:#fff6dc; font-size:.76rem; font-weight:900; vertical-align:1px}
+.today__bar{display:flex; flex-wrap:wrap; gap:8px; padding:14px 20px 10px}
+.today__foot{margin:0; padding:0 20px 18px; font-size:.8rem; color:#7c6a45; line-height:1.5}
+.today__btn{flex:1 1 auto; min-height:44px; padding:10px 14px; border:1px solid #d9c79c; border-radius:10px; background:#fff; color:#28363f; font-family:inherit; font-size:.93rem; font-weight:800; line-height:1.4; cursor:pointer; transition:background .15s}
+.today__btn[hidden]{display:none}
+.today__btn:hover{background:#fff1cf}
+.today__btn:focus-visible{outline:3px solid var(--v-lav,#b58cff); outline-offset:2px}
+.today__btn--back{border-color:var(--v-lav,#b58cff); color:#4a1fa0}
+.today__past{list-style:none; margin:0; padding:0 14px 8px; border-top:1px dashed #d9c79c}
+.today__past[hidden]{display:none}
+.today__past li{margin:0}
+.today__pastitem{display:flex; align-items:baseline; gap:10px; width:100%; padding:10px 6px; border:0; border-bottom:1px solid #efe2c4; background:none; text-align:left; font-family:inherit; font-size:.93rem; color:#28363f; line-height:1.5; cursor:pointer}
+.today__past li:last-child .today__pastitem{border-bottom:0}
+.today__pastitem:hover{background:#fff1cf}
+.today__pastitem:focus-visible{outline:3px solid var(--v-lav,#b58cff); outline-offset:-3px}
+.today__pastitem.is-on{font-weight:900; color:#4a1fa0}
+.today__pastdate{flex:none; font-size:.82rem; font-weight:800; color:#7c6a45; font-variant-numeric:tabular-nums}
+.today__pasttitle{min-width:0}
+@media (min-width:861px){
+  /* 넓은 화면: 오른쪽 열을 후기 목록 높이에 맞춰 늘리고, 「오늘의 글」은 머리말 아래에 붙여 둔다.
+     후기 목록이 길게 펼쳐져도 오른쪽이 비지 않게. 지난 글 목록을 펼쳤을 때는 붙이지 않는다. */
+  .rvside{align-self:stretch}
+  .today{position:sticky; top:94px}
+  .today.is-listopen{position:relative}
+}
 @media (max-width:860px){
   .rvwrap{grid-template-columns:minmax(0,1fr); gap:18px}
+  .rvside{gap:18px}
 }
 @media (max-width:560px){
   .rvbox{padding:18px 16px}
   .rvbox__ta{min-height:120px; font-size:16px}
   .rvbox__foot .btn{width:100%}
+  .today__top{padding:20px 16px 0}
+  .today__hero{padding:12px 16px 0; gap:12px}
+  .today__art{width:92px; height:92px; border-radius:14px}
+  .today__art img{width:78px; height:78px}
+  .today__h{font-size:1.1rem}
+  .today__orig{font-size:.96rem}
+  .today__text, .today__note{margin-left:16px; margin-right:16px}
+  .today__bar{padding:14px 16px 16px}
 }
 </style>
 <section class="section section--tight" id="guest">
@@ -308,8 +362,32 @@
           <div id="guestlist" class="rvmore__list" aria-live="polite"><p class="small" style="color:var(--muted); margin:14px 0 0">후기를 불러오는 중입니다…</p></div>
         </details>
       </div>
-      <aside class="rvside" aria-label="공유 사무실 소개">
+      <aside class="rvside" aria-label="공유 사무실 소개와 오늘의 글">
         <article class="hp hp--video" id="hp-share-office" data-share-office><div class="hp__ph hp__ph--photo"><video width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/video/joe-trading-share-office-poster.jpg" aria-label="(주)조에트레이딩 공유 사무실 소개 영상 (32초) — 온라인 사업자를 위한 공유 사무실, 지금 50여 업체가 함께 씁니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다. 전화 010-8448-6201"><source src="assets/video/joe-trading-share-office.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/joe-trading-share-office.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><div class="hp__body"><h3 class="hp__name">(주)조에트레이딩 공유 사무실 · 부평</h3><p class="hp__where">온라인 사업자를 위한 공유 사무실 · 50여 업체</p><p class="hp__desc">전자상거래·온라인 판매하는 분들이 주로 이용합니다. 상가와 같은 부평 생활권에서 장사와 사무를 한 동네에서 할 수 있습니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다.</p><p class="hp__desc hp__desc--contact">상담 10:00~22:00 · 전화 010-8448-6201 · jinkoo6200@naver.com</p><a class="hp__more" href="about.html#share">소개 보기 <i aria-hidden="true">→</i></a></div></article>
+        <!-- 2026-12-20 — 「오늘의 글」: 날짜(KST) 기준 하루 한 편. data/essays.json에서 읽고,
+             지난 글은 단추를 누를 때만 최근 10편 목록을 펼친다. 날짜가 바뀌면 새 편이 자동으로 보인다. -->
+        <article class="today" id="todayessay" aria-labelledby="today-h">
+          <div class="today__top">
+            <span class="today__badge" id="today-badge">오늘의 글</span>
+            <span class="today__date" id="today-date">불러오는 중</span>
+          </div>
+          <div class="today__hero">
+            <span class="today__art" id="today-art" hidden><img id="today-img" src="" alt="" width="200" height="200" decoding="async"></span>
+            <div class="today__lead">
+              <h3 class="today__h" id="today-h">오늘의 글을 불러오는 중입니다…</h3>
+              <p class="today__by" id="today-by"></p>
+              <blockquote class="today__orig" id="today-orig" hidden></blockquote>
+            </div>
+          </div>
+          <p class="today__text" id="today-text"></p>
+          <p class="today__note" id="today-note" hidden></p>
+          <div class="today__bar">
+            <button type="button" class="today__btn" id="today-pastbtn" aria-expanded="false" aria-controls="today-past" hidden>지난 글 보기</button>
+            <button type="button" class="today__btn today__btn--back" id="today-back" hidden>오늘의 글로 돌아가기</button>
+          </div>
+          <ol class="today__past" id="today-past" hidden></ol>
+          <p class="today__foot">공유 전연(公版) 고전과 오래된 격언에서 하루 한 편씩 골라 싣습니다.</p>
+        </article>
       </aside>
     </div>
   </div>
@@ -321,7 +399,7 @@
 (function(){
   var SHEET='1kP7Ox4AzgvY8sETFPNXAQ37IG4adMt3wpE8XxX0L99g', GID='164457596';
   var NOTES_URL='data/notes.json';
-  var PEND_KEY='modoomall_guest_pending_v1', PEND_KEEP=36*3600*1000, PAGE=30;
+  var PEND_KEY='modoomall_guest_pending_v1', PEND_KEEP=36*3600*1000, PAGE=10;
   var box=document.getElementById('guestlist'); if(!box) return;
   var cnt=document.getElementById('guestcount');
   var more=document.getElementById('guestmore');
@@ -467,6 +545,99 @@
     }).then(function(){ btn.disabled=false; btn.textContent='남기기'; });
   });
   ta.addEventListener('input', function(){ if(msg.textContent) say(''); });
+})();
+</script>
+<script>
+/* 「오늘의 글」 — data/essays.json에서 오늘(KST) 날짜까지의 최신 한 편을 날짜 기준으로 보여 준다. 2026-12-20.
+   · 하루 한 편: 오늘(KST) 날짜에 맞는 글을 띄우고, 날짜가 바뀌면 새 편이 자동으로 보인다.
+   · 지난 글: 단추를 누를 때만 최근 10편 목록을 펼치고, 골라서 볼 수 있다. */
+(function(){
+  var ESSAY_URL='data/essays.json';
+  var card=document.getElementById('todayessay'); if(!card) return;
+  var elBadge=document.getElementById('today-badge'), elDate=document.getElementById('today-date');
+  var elArt=document.getElementById('today-art'), elImg=document.getElementById('today-img');
+  var elTitle=document.getElementById('today-h'), elBy=document.getElementById('today-by'), elOrig=document.getElementById('today-orig');
+  var elText=document.getElementById('today-text'), elNote=document.getElementById('today-note');
+  var elPastBtn=document.getElementById('today-pastbtn'), elBack=document.getElementById('today-back'), elPast=document.getElementById('today-past');
+  var items=null, todayIdx=0, viewIdx=0, dayKey='', loaded=false, pastOpen=false;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function kstDate(){ var t=new Date(Date.now()+9*3600*1000); return t.getUTCFullYear()+'-'+('0'+(t.getUTCMonth()+1)).slice(-2)+'-'+('0'+t.getUTCDate()).slice(-2); }
+  function dot(s){return String(s||'').replace(/-/g,'.');}
+
+  function computeToday(){
+    var today=kstDate(), idx=-1, i;
+    for(i=0;i<items.length;i++){ if(items[i].date<=today) idx=i; else break; }
+    return idx<0?0:idx;
+  }
+
+  function buildPast(){
+    var n=Math.min(10, todayIdx), start=todayIdx-n, html='', i;
+    for(i=todayIdx-1;i>=start;i--){ var p=items[i];
+      html+='<li><button type="button" class="today__pastitem'+(i===viewIdx?' is-on':'')+'" data-i="'+i+'"'+(i===viewIdx?' aria-current="true"':'')+'><span class="today__pastdate">'+esc(dot(p.date))+'</span><span class="today__pasttitle">'+esc(p.title||'')+'</span></button></li>';
+    }
+    elPast.innerHTML=html;
+    elPast.hidden=!pastOpen;
+    var btns=elPast.querySelectorAll('button[data-i]');
+    for(i=0;i<btns.length;i++){ btns[i].addEventListener('click', function(){
+      viewIdx=parseInt(this.getAttribute('data-i'),10)||0;
+      draw();
+      try{ card.scrollIntoView({block:'nearest'}); }catch(e){}
+    }); }
+  }
+
+  function draw(){
+    if(!items || !items.length) return;
+    var it=items[viewIdx] || items[todayIdx] || items[0];
+    var isToday=(viewIdx===todayIdx);
+    card.classList.toggle('is-past', !isToday);
+    card.classList.toggle('is-listopen', pastOpen);
+    elBadge.textContent=isToday?'오늘의 글':'지난 글';
+    elDate.textContent=dot(it.date);
+    if(it.img){ elImg.src=encodeURI(it.img); elImg.alt=''; elArt.hidden=false; } else { elArt.hidden=true; elImg.removeAttribute('src'); }
+    elTitle.textContent=it.title||'';
+    elBy.textContent=(it.author||'')+(it.work?(it.author?' · ':'')+it.work:'');
+    var orig=it.original||'';
+    elOrig.textContent=orig; elOrig.hidden=!orig;
+    if(orig) elOrig.lang=/[\u3000-\u9fff]/.test(orig)?'zh-Hant':'en';
+    elText.textContent=it.text||'';
+    if(it.note){ elNote.innerHTML='<span class="today__notelabel">한 줄</span>'+esc(it.note); elNote.hidden=false; } else { elNote.hidden=true; }
+    elBack.hidden=isToday;
+    elPastBtn.hidden=(todayIdx<1);
+    elPastBtn.textContent=pastOpen?'지난 글 접기':'지난 글 보기 (최근 '+Math.min(10,todayIdx)+'편)';
+    elPastBtn.setAttribute('aria-expanded', pastOpen?'true':'false');
+    if(pastOpen){ buildPast(); } else { elPast.hidden=true; }
+  }
+
+  function load(followToday){
+    fetch(ESSAY_URL+'?_='+Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(j){
+        var arr=(j&&j.items)?j.items:(Array.isArray(j)?j:[]);
+        arr=arr.filter(function(x){return x && x.date && x.title;});
+        arr.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+        if(!arr.length) throw new Error('empty');
+        items=arr;
+        todayIdx=computeToday();
+        if(!loaded || followToday) viewIdx=todayIdx;
+        loaded=true; dayKey=kstDate();
+        draw();
+      })
+      .catch(function(){
+        if(!loaded){
+          elDate.textContent='';
+          elTitle.textContent='오늘의 글을 불러오지 못했습니다. 잠시 뒤 새로 고침해 주세요.';
+        }
+      });
+  }
+
+  elPastBtn.addEventListener('click', function(){ pastOpen=!pastOpen; draw(); });
+  elBack.addEventListener('click', function(){ viewIdx=todayIdx; draw(); try{ card.scrollIntoView({block:'nearest'}); }catch(e){} });
+
+  load(true);
+  function checkDay(){ if(loaded && kstDate()!==dayKey) load(true); }
+  setInterval(checkDay, 30000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkDay(); });
 })();
 </script>
 
