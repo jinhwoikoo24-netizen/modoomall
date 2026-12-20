@@ -226,6 +226,7 @@
   var TIMEOUT = 4000;
   var DAYS = 30;
   var WEEKS = ['일', '월', '화', '수', '목', '금', '토'];
+  var CACHE_KEY = 'modoomall_visit_history_v1';
 
   var loadingEl = document.getElementById('vsloading');
   var errorEl = document.getElementById('vserror');
@@ -258,7 +259,19 @@
     try { return Math.floor(n).toLocaleString('ko-KR'); } catch (e) { return String(Math.floor(n)); }
   }
 
-  /* 값 하나 조회(세지 않음). 실패하면 reject */
+  /* 지난 날의 기록은 바뀌지 않으므로, 한 번 읽은 값(기록 없음 포함)을 브라우저에 두고
+     다음 방문부터는 다시 읽지 않습니다. (abacus 무료 한도도 아끼고, 페이지도 빨라집니다) */
+  var cache = (function () {
+    try {
+      var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      return (c && typeof c === 'object') ? c : {};
+    } catch (e) { return {}; }
+  })();
+  function saveCache() {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
+  }
+
+  /* 값 하나 조회(세지 않음). 429(무료 한도)는 rate, 404(기록 없음)는 none 표시 */
   function getOnce(key) {
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, TIMEOUT) : null;
@@ -266,19 +279,19 @@
     if (ctrl) opts.signal = ctrl.signal;
     function clear() { if (timer) clearTimeout(timer); }
     return fetch(BASE + '/get/' + NS + '/' + encodeURIComponent(key), opts).then(function (res) {
-      if (res && res.status === 429) { clear(); var er = new Error('rate'); er.rate = true; throw er; }
+      if (res && res.status === 429) { var er = new Error('rate'); er.rate = true; throw er; }
+      if (res && res.status === 404) { var nf = new Error('none'); nf.none = true; throw nf; }
       if (!res || !res.ok) throw new Error('status');
       return res.json();
     }).then(function (data) {
       var v = data && typeof data.value === 'number' ? data.value : NaN;
-      clear();
       if (!isFinite(v) || v < 0) throw new Error('body');
       return v;
     }).catch(function (err) { clear(); throw err; });
   }
 
-  /* abacus 무료 한도(10초에 30번)에 걸리면(429) 잠시 기다렸다 다시 읽습니다 */
-  function getValue(key) {
+  /* 429(10초에 30번 한도)면 잠시 기다렸다 다시 읽습니다 */
+  function getWithRetry(key) {
     var attempt = 0;
     var waits = [1200, 2000, 3000, 4000];
     function go() {
@@ -293,24 +306,21 @@
     return go();
   }
 
-  /* abacus 무료 한도(10초에 30번)를 넘지 않게 요청을 gap 간격으로 하나씩 시작하고,
-     각 결과는 값 또는 null 로 받습니다. */
-  var GAP = 380;
-  function runPaced(tasks, gap) {
+  /* abacus 한도(10초에 30번) 안에서 요청 시각을 정합니다.
+     처음 24번은 300ms 간격(0~6.9초), 나머지는 10.3초 뒤부터 다시 300ms 간격. */
+  var GAP = 300, BURST = 24, WINDOW = 10300;
+  function startAt(i) { return i < BURST ? i * GAP : WINDOW + (i - BURST) * GAP; }
+  function runScheduled(tasks) {
     return new Promise(function (resolve) {
-      var results = new Array(tasks.length);
-      var done = 0;
-      if (!tasks.length) { resolve(results); return; }
+      var out = new Array(tasks.length), done = 0;
+      if (!tasks.length) { resolve(out); return; }
       tasks.forEach(function (task, i) {
         setTimeout(function () {
           var pr;
           try { pr = Promise.resolve(task()); } catch (e) { pr = Promise.reject(e); }
-          pr.then(function (v) { results[i] = v; }, function () { results[i] = null; })
-            .then(function () {
-              done++;
-              if (done === tasks.length) resolve(results);
-            });
-        }, i * gap);
+          pr.then(function (v) { out[i] = v; }, function () { out[i] = null; })
+            .then(function () { done++; if (done === tasks.length) resolve(out); });
+        }, startAt(i));
       });
     });
   }
@@ -324,6 +334,7 @@
     var dt = new Date(base - i * 86400000);
     var iso = dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
     days.push({
+      iso: iso,
       key: 'd-' + iso,
       label: pad2(dt.getUTCMonth() + 1) + '.' + pad2(dt.getUTCDate()),
       wd: WEEKS[dt.getUTCDay()],
@@ -331,29 +342,55 @@
     });
   }
 
-  var tasks = [function () { return getValue('total'); }];
-  days.forEach(function (d) { tasks.push(function () { return getValue(d.key); }); });
-
-  runPaced(tasks, GAP).then(function (res) {
-    var total = res[0];
-    loadingEl.hidden = true;
-
-    /* 누적 값도, 날짜 값도 하나도 못 읽었으면 한 줄만 알린다 */
-    var anyDay = false;
-    for (var j = 1; j < res.length; j++) { if (res[j] !== null) { anyDay = true; break; } }
-    if (total === null && !anyDay) {
-      errorEl.hidden = false;
-      return;
+  /* 지난 날은 캐시가 있으면 그것을 쓰고, 없는 날 + 오늘 + 누적만 새로 읽습니다 */
+  var known = days.map(function (d) {
+    if (!d.today && Object.prototype.hasOwnProperty.call(cache, d.iso)) {
+      var cv = cache[d.iso];
+      return { ok: true, v: (typeof cv === 'number' ? cv : null) };
     }
-    if (total === null) {
+    return null;
+  });
+
+  var tasks = [function () { return getWithRetry('total'); }];
+  var slots = [-1];
+  days.forEach(function (d, k) {
+    if (known[k]) return;
+    tasks.push(function () {
+      return getWithRetry(d.key).then(
+        function (v) { return { ok: true, v: v }; },
+        function (err) { if (err && err.none) return { ok: true, v: null }; throw err; }
+      );
+    });
+    slots.push(k);
+  });
+
+  runScheduled(tasks).then(function (out) {
+    loadingEl.hidden = true;
+    var total = null;
+    var dirty = false;
+
+    out.forEach(function (r, idx) {
+      if (r === null || r === undefined) return; /* 읽기 실패 */
+      var k = slots[idx];
+      if (k === -1) { total = r; return; }
+      known[k] = r;
+      if (r.ok && !days[k].today) { cache[days[k].iso] = r.v; dirty = true; }
+    });
+
+    /* 30일 밖으로 밀린 지난 기록은 캐시에서 지움 */
+    var oldest = days[days.length - 1].iso;
+    Object.keys(cache).forEach(function (iso) { if (iso < oldest) { delete cache[iso]; dirty = true; } });
+    if (dirty) saveCache();
+
+    var anyDay = known.some(function (x) { return x && x.ok; });
+    if (total === null || !anyDay) {
       errorEl.hidden = false;
       return;
     }
 
     var max = 0, sum30 = 0, measured = 0;
     days.forEach(function (d, k) {
-      var v = res[k + 1];
-      d.v = (v === null ? null : v);
+      d.v = (known[k] && known[k].ok) ? known[k].v : null;
       if (d.v !== null) {
         measured++;
         sum30 += d.v;
