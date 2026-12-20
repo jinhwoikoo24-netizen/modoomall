@@ -140,7 +140,7 @@
       </div>
     </div>
 
-    <p class="vs-status" id="vsloading">방문 기록을 불러오는 중… (하루씩 차례로 읽느라 조금 걸립니다)</p>
+    <p class="vs-status" id="vsloading">방문 기록을 불러오는 중…</p>
     <p class="vs-status vs-status--err" id="vserror" hidden>기록을 불러오지 못했습니다</p>
 
     <div id="vsdata" hidden>
@@ -154,7 +154,7 @@
           <tbody id="vsrows"></tbody>
         </table>
       </div>
-      <p class="vs-note">방문 수는 사람 수(고유 방문자)가 아니라 <b>모두몰 첫 화면을 연 횟수</b>입니다. 같은 방문 세션 안에서 새로고침을 해도 한 번으로 셉니다. 날짜는 한국 시간 기준이며, 하루하루의 숫자는 무료 방문 집계 서비스(abacus)에 남아 지워지지 않습니다. 아직 기록이 없는 날은 0이 아니라 <b>「기록 없음」</b>으로 표시합니다.</p>
+      <p class="vs-note">방문 수는 사람 수(고유 방문자)가 아니라 <b>모두몰 첫 화면을 연 횟수</b>입니다. 같은 방문 세션 안에서 새로고침을 해도 한 번으로 셉니다. 날짜는 한국 시간 기준이며, 하루하루의 숫자는 무료 방문 집계 서비스(abacus)에 남아 지워지지 않습니다. 집계는 2026년 12월 20일부터 시작했고, 아직 기록이 없는 날은 0이 아니라 <b>「기록 없음」</b>으로 표시합니다.</p>
     </div>
 
     <p class="vs-back"><a class="btn btn--ghost btn--sm" href="index.html">← 모두몰 첫 화면으로</a></p>
@@ -227,6 +227,7 @@
   var DAYS = 30;
   var WEEKS = ['일', '월', '화', '수', '목', '금', '토'];
   var CACHE_KEY = 'modoomall_visit_history_v1';
+  var START_ISO = '2026-12-20'; /* 방문 집계를 시작한 날 — 그 전날들은 기록 자체가 없음 */
 
   var loadingEl = document.getElementById('vsloading');
   var errorEl = document.getElementById('vserror');
@@ -342,8 +343,10 @@
     });
   }
 
-  /* 지난 날은 캐시가 있으면 그것을 쓰고, 없는 날 + 오늘 + 누적만 새로 읽습니다 */
+  /* 지난 날은 캐시가 있으면 그것을 쓰고, 없는 날 + 오늘 + 누적만 새로 읽습니다.
+     집계 시작일(2026-12-20) 전의 날은 묻지 않고 곧바로 「기록 없음」으로 둡니다. */
   var known = days.map(function (d) {
+    if (d.iso < START_ISO) return { ok: true, v: null };
     if (!d.today && Object.prototype.hasOwnProperty.call(cache, d.iso)) {
       var cv = cache[d.iso];
       return { ok: true, v: (typeof cv === 'number' ? cv : null) };
