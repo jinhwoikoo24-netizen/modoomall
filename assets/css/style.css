@@ -1445,6 +1445,24 @@ h2{font-weight:900}
 @media (max-width:820px){
   .visitcounter.bigtitle__visit{margin-top:12px; padding:7px 14px; font-size:1rem}
 }
+/* 2026-12-21 — 맨 위 머리띠(topbar)에 붙인 방문자 수 알약: 스크롤을 내려도 화면 맨 위에 늘 보인다 */
+.visitcounter.topbar__visit{
+  display:inline-flex; align-items:center; gap:6px; margin:0;
+  padding:4px 12px; border-radius:999px;
+  background:var(--green-soft); border:1px solid var(--line-hot);
+  color:var(--ink); font-size:.92rem; font-weight:800; letter-spacing:-.01em; line-height:1.4; white-space:nowrap;
+}
+.visitcounter.topbar__visit .visitcounter__icon{font-size:.9rem; line-height:1; flex:none}
+.visitcounter.topbar__visit .visitcounter__text{display:inline-flex; align-items:center; gap:5px}
+.visitcounter.topbar__visit .visitcounter__today,.visitcounter.topbar__visit .visitcounter__all{white-space:nowrap; color:var(--green-ink)}
+.visitcounter.topbar__visit .visitcounter__dot{flex:none; color:var(--muted)}
+.visitcounter.topbar__visit .visitcounter__dot[hidden]{display:none}
+.visitcounter.topbar__visit .visitcounter__fallback{color:var(--muted); font-weight:700}
+.visitcounter.topbar__visit .visitcounter__fallback[hidden]{display:none}
+@media (max-width:680px){
+  .visitcounter.topbar__visit{padding:3px 9px; font-size:.76rem}
+  .visitcounter.topbar__visit .visitcounter__icon{display:none}
+}
 @media (max-width:820px){
   /* 폰에서는 하단 탭바 바로 위에 두 줄(오늘 / 전체)로 작게 */
   #visitcounter{right:8px; bottom:calc(72px + env(safe-area-inset-bottom))}
