@@ -1412,6 +1412,8 @@ h2{font-weight:900}
   transition:border-color .15s ease, background .15s ease;
 }
 #visitcounter[hidden]{display:none}
+#visitcounter .visitcounter__fallback{white-space:nowrap}
+#visitcounter[data-loaded="1"] .visitcounter__fallback{display:none}
 #visitcounter:hover{border-color:var(--green); background:rgba(7,10,15,.93)}
 #visitcounter .visitcounter__link{
   display:inline-flex; align-items:center; gap:5px;
