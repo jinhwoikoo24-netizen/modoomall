@@ -29,8 +29,10 @@ DATA = os.path.join(ROOT, "data")
 STORY_DATA = os.path.join(DATA, "stories.json")
 VIDEO_DATA = os.path.join(DATA, "videos.json")
 SKIP_HTML = ("modoomall-미리보기.html",)
-SCRIPT_SRC = "assets/js/nav-new.js"
+SCRIPT_SRC = "assets/js/nav-new.js?v=20261221b"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+NAV_NEW_SCRIPT_RE = re.compile(
+    r'[ \t]*<script\b[^>]*src="[^"]*assets/js/nav-new\.js[^"]*"[^>]*></script>\n?')
 
 # (링크 href 끝말, 날짜 열쇠, 메뉴 이름)
 MENUS = (
@@ -118,13 +120,12 @@ def process_nav(body, dates):
 
 def process_page(s, dates):
     s = NAV_RE.sub(lambda m: m.group(1) + process_nav(m.group(2), dates) + m.group(3), s)
-    src = SCRIPT_SRC
-    if src not in s:
-        tag = '<script src="%s" defer></script>\n' % src
-        if "</body>" in s:
-            s = s.replace("</body>", tag + "</body>", 1)
-        else:
-            s = s + "\n" + tag
+    s = NAV_NEW_SCRIPT_RE.sub("", s)
+    tag = '<script src="%s" defer></script>\n' % SCRIPT_SRC
+    if "</body>" in s:
+        s = s.replace("</body>", tag + "</body>", 1)
+    else:
+        s = s + "\n" + tag
     return s
 
 

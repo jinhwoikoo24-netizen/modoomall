@@ -34,9 +34,12 @@
       + '.nav-new[hidden]{display:none !important}'
       + '.nav-new .sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px;'
       + '  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}'
-      + '.mobile-nav .nav-new{margin-left:auto; margin-right:6px; padding:2px 7px 1px; font-size:11px}'
-      + '@media (min-width:1081px) and (max-width:1440px){'
-      + '  .nav .nav-new{margin-left:3px; padding:2px 4px 1px; font-size:9px}}';
+      /* 데스크톱 상단 메뉴(.nav): 배지는 너비를 차지하지 않게 메뉴 글자 위 모서리에 띄운다 — 좁은 화면에서 옆 메뉴를 밀지 않는다 */
+      + '.nav a{position:relative}'
+      + '.nav .nav-new{position:absolute; top:-5px; right:0; margin:0; padding:2px 5px 1px;'
+      + '  font-size:9px; pointer-events:none}'
+      /* 모바일 메뉴(.mobile-nav): 글과 오른쪽 화살표 사이에 들어간다 */
+      + '.mobile-nav .nav-new{margin-left:auto; margin-right:6px; padding:2px 7px 1px; font-size:11px}';
     var s = document.createElement('style');
     s.id = 'nav-new-css';
     s.appendChild(document.createTextNode(css));
