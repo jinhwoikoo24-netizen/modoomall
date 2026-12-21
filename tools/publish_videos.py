@@ -447,6 +447,18 @@ def update_sitemap():
     write(p, s)
 
 
+def update_nav_badges():
+    """상단 메뉴 'NEW' 배지 날짜를 데이터에서 다시 계산해 모든 쪽에 반영한다 (tools/update_nav_new.py)."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import update_nav_new
+        dates, changed = update_nav_new.run(quiet=True)
+        print("메뉴 NEW 배지: 모두몰 이야기 %s · 영상 %s — %d쪽 갱신" % (
+            dates.get("contents") or "없음", dates.get("videos") or "없음", len(changed)))
+    except Exception as e:
+        print("메뉴 NEW 배지 갱신 실패:", type(e).__name__, str(e)[:120])
+
+
 def main():
     args = set(sys.argv[1:])
     data = json.loads(read(DATA))
@@ -491,6 +503,7 @@ def main():
     print("발행: videos.html (%d편)" % len(kept))
     print("메뉴·꼬리말 링크 넣은 쪽: %d개 %s" % (len(changed), ", ".join(changed[:6])))
     print("사이트맵: videos.html 반영")
+    update_nav_badges()
     return 0
 
 

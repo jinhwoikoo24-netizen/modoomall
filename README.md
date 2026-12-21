@@ -211,6 +211,8 @@ git add -A && git commit -m "내용 수정" && git push
 | `content/{슬러그}.html` | 그 글의 본문 조각(표·문답·목록) |
 | `data/stories.json` | 발행 대장(슬러그·제목·주소·글자수). 같은 슬러그·제목은 두 번 발행되지 않음 |
 | `tools/publish_stories.py` | 발행기. 아래 명령으로 실행 |
+| `tools/update_nav_new.py` | 상단 메뉴 'NEW' 배지 날짜(`data-new`)를 데이터에서 다시 계산해 모든 쪽에 반영. 발행기들이 마지막에 자동으로 부름 |
+| `assets/js/nav-new.js` | 배지는 오늘(KST) 날짜와 `data-new` 가 같은 메뉴에만 보이게 하는 스크립트(다음 날 저절로 사라짐) |
 
 ```bash
 cd modoomall
@@ -222,4 +224,5 @@ python3 tools/publish_stories.py            # 발행 + 목록·첫화면 자리�
 - 주제는 `/workspace/documents/2026-12-13-모두몰-콘텐츠-캘린더/캘린더.json`에서 고릅니다(하루 세 편, 서로 다른 주제 묶음).
 - **주의**: `documents/2026-12-11-모두몰-홈페이지/build.py`(이 저장소에는 없음)를 다시 돌리면 이야기 페이지·`contents.html`·사이트맵에 더한 줄이 지워집니다. 새 글은 위 `publish_stories.py`로만 올립니다.
 - 영상 페이지는 `tools/publish_videos.py`로만 고칩니다(발행 전에 유튜브 oEmbed로 영상 존재·임베드 여부를 확인하고, 없는 영상은 카드에서 뺍니다). 영상 파일은 내려받아 올리지 않고 임베드·링크만 씁니다.
+- 상단 메뉴 'NEW' 배지: `모두몰 이야기` 는 `data/stories.json` 의 가장 최근 날짜, `영상` 은 `data/videos.json` 의 `added` 중 가장 최근 날짜가 오늘(KST)일 때만 보입니다. 발행기(`publish_stories.py`·`publish_videos.py`)가 마지막에 `tools/update_nav_new.py` 를 불러 모든 쪽의 `data-new` 를 맞추므로, 커밋할 때 메뉴 날짜가 바뀐 모든 HTML 쪽을 함께 올립니다(직접 확인만 할 때는 `python3 tools/update_nav_new.py --check`).
 - 글 원칙: 확인된 사실만(출처는 인천시설공단·인천교통공사·인천투어·행정안전부 공개 자료 등), 600자 이상, 가짜 리뷰·조작 금지, 의료기관은 사실 정보만.

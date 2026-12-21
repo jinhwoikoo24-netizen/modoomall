@@ -344,6 +344,18 @@ def update_sitemap(ledger):
     return added
 
 
+def update_nav_badges():
+    """상단 메뉴 'NEW' 배지 날짜를 데이터에서 다시 계산해 모든 쪽에 반영한다 (tools/update_nav_new.py)."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import update_nav_new
+        dates, changed = update_nav_new.run(quiet=True)
+        print("메뉴 NEW 배지: 모두몰 이야기 %s · 영상 %s — %d쪽 갱신" % (
+            dates.get("contents") or "없음", dates.get("videos") or "없음", len(changed)))
+    except Exception as e:
+        print("메뉴 NEW 배지 갱신 실패:", type(e).__name__, str(e)[:120])
+
+
 def main():
     args = set(sys.argv[1:])
     check_only = "--check" in args
@@ -401,6 +413,7 @@ def main():
     print("목록: contents.html (%d편)" % len(ledger))
     print("꼬리말 링크 추가: %d쪽 %s" % (len(changed), ", ".join(changed[:5])))
     print("사이트맵 추가: %d개" % len(added))
+    update_nav_badges()
     return 0
 
 
