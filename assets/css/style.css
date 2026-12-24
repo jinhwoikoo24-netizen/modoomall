@@ -1490,3 +1490,123 @@ h2{font-weight:900}
   #visitcounter .visitcounter__text{flex-direction:column; align-items:flex-start; gap:0; line-height:1.3; overflow:visible}
   #visitcounter .visitcounter__dot{display:none}
 }
+
+/* ============================================================
+   2026-12-24 모두몰 개편 1차
+   - 두 갈래 길잡이 (손님 / 상인·광고주) · 모바일 메뉴 묶음 제목
+   - 「광고」 표시 · 「지금 영업 중」 표시
+   - 첫 화면 업종 한 줄 띠 배너 · 「여기 가 보세요」 업종 거르기 탭
+   - 광고 자리 모집 중 한 칸
+   ============================================================ */
+
+/* ---------- 두 갈래 길잡이 띠 (머리글 위) ---------- */
+.branchbar{background:#0a1017; border-bottom:1px solid var(--line); font-size:.86rem; line-height:1.4}
+.branchbar__wrap{display:flex; align-items:stretch; gap:10px; padding-top:8px; padding-bottom:8px; flex-wrap:wrap}
+.branchbar__a{flex:1 1 260px; display:flex; align-items:center; gap:10px; min-height:44px; padding:7px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); transition:border-color .18s, background .18s}
+.branchbar__a:hover{border-color:var(--line-hot); background:var(--card-2); color:var(--ink)}
+.branchbar__a.is-here{border-color:rgba(255,210,74,.65); background:var(--card-2)}
+.branchbar__k{flex:none; display:inline-flex; align-items:center; padding:3px 11px; border-radius:999px; font-weight:900; font-size:.84rem; letter-spacing:-.01em; white-space:nowrap}
+.branchbar__a--guest .branchbar__k{background:var(--green); color:var(--ink-on-accent)}
+.branchbar__a--owner .branchbar__k{background:var(--yellow); color:#221000}
+.branchbar__d{font-weight:600; color:var(--muted); font-size:.84rem}
+.branchbar__a:hover .branchbar__d{color:var(--ink-2)}
+@media (max-width:640px){
+  .branchbar__wrap{gap:6px; padding-top:6px; padding-bottom:6px}
+  .branchbar__a{flex:1 1 100%; padding:6px 10px; gap:8px; min-height:42px}
+  .branchbar__d{font-size:.8rem}
+}
+
+/* ---------- 모바일 메뉴 묶음 제목 ---------- */
+.mobile-nav li.mnhead{padding:14px 4px 5px; font-size:.8rem; font-weight:900; letter-spacing:.04em; color:var(--green-ink); border-top:1px solid var(--gray-100)}
+.mobile-nav li.mnhead:first-child{border-top:0; padding-top:6px}
+.mobile-nav li.mnhead + li{border-top:0}
+.mobile-nav li.mnhead--owner{color:#ffe9a8}
+
+/* ---------- 「광고」 표시 ---------- */
+.adlab{display:inline-block; margin-left:6px; padding:1px 8px; border-radius:6px; background:var(--yellow); color:#221000; font-size:.74rem; font-weight:900; letter-spacing:0; line-height:1.6; vertical-align:middle; white-space:nowrap}
+
+/* ---------- 「지금 영업 중」 표시 ---------- */
+.nowbadge{display:inline-flex; align-items:center; gap:6px; padding:2px 10px; border-radius:999px; font-size:.8rem; font-weight:800; line-height:1.6; letter-spacing:0; white-space:nowrap; border:1px solid transparent; vertical-align:middle}
+.nowbadge::before{content:""; width:8px; height:8px; border-radius:50%; background:currentColor; flex:none}
+.nowbadge--open{background:rgba(47,224,127,.16); color:var(--green-ink); border-color:rgba(47,224,127,.45)}
+.nowbadge--open::before{box-shadow:0 0 8px var(--green-glow)}
+.nowbadge--closed{background:var(--coral-soft); color:var(--coral-ink); border-color:rgba(255,125,136,.45)}
+.nowbadge--wait{background:var(--yellow-soft); color:#ffe9a8; border-color:rgba(255,210,74,.45)}
+.nowbadge--unknown{background:var(--navy-soft); color:var(--navy-ink); border-color:rgba(96,150,255,.45)}
+.dircard .nowbadge{margin-top:6px}
+.nowline{display:block; margin-top:6px; font-size:.84rem; color:var(--muted-2); line-height:1.6; max-width:70ch}
+.zone__now{display:block; margin-top:6px; font-size:.86rem}
+.pagehead__now{display:block; margin-top:12px; font-size:1rem}
+.dirsec__nownote{display:block; margin-top:6px; font-size:.84rem; color:var(--muted-2)}
+
+/* ---------- 광고 자리 모집 중 한 칸 · 광고 페이지 ---------- */
+.adgrid--one{grid-template-columns:minmax(0,420px)}
+.adstrip--one{grid-template-columns:minmax(0,420px)}
+.adslot--open{border-style:solid; border-color:rgba(255,210,74,.6); background:linear-gradient(135deg,#1d1706,#231d0a 55%,#1a1405)}
+.adslot--open .adslot__k{color:#ffe9a8}
+.adslot--open:hover{border-color:var(--yellow); box-shadow:0 0 0 2px rgba(255,210,74,.35)}
+.adcatlist{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 0}
+.adcatlist__i{display:inline-block; padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); font-size:.88rem; font-weight:700}
+.admore{margin:14px 0 0; color:var(--muted); font-size:.95rem; line-height:1.8}
+.admore b{color:var(--ink)}
+
+/* ---------- 첫 화면: 업종 한 줄 띠 배너 ---------- */
+.hpstrips-sec{position:relative; background:linear-gradient(180deg,#070b10 0%,#0a0f16 100%); border-bottom:1px solid var(--line); padding:18px 0 20px}
+.hpstrips__lead{margin:0 0 10px; font-size:.9rem; color:var(--muted); line-height:1.6}
+.hpstrips__lead b{color:var(--ink)}
+.hpstrips{display:flex; flex-direction:column; gap:6px}
+.hpstrip{display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:40px; padding:0 18px; border-radius:2px; background:var(--sc,#1c58c9); color:#fff; font-weight:900; letter-spacing:-.02em; line-height:1.2; text-decoration:none; box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 2px 8px rgba(0,0,0,.35); transition:filter .15s, transform .15s}
+.hpstrip:hover{filter:brightness(1.14); transform:translateY(-1px)}
+.hpstrip:focus-visible{outline:3px solid #fff; outline-offset:2px}
+.hpstrip__t{font-size:1.12rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hpstrip__n{flex:none; display:inline-flex; align-items:center; gap:6px; font-size:.96rem; font-weight:800; white-space:nowrap}
+.hpstrip__n i{font-style:normal}
+.hpstrip[aria-pressed="true"]{box-shadow:inset 0 0 0 3px #fff, 0 2px 8px rgba(0,0,0,.35)}
+@media (max-width:640px){
+  .hpstrip{min-height:44px; padding:0 14px}
+  .hpstrip__t{font-size:1.04rem}
+  .hpstrip__n{font-size:.88rem}
+}
+
+/* ---------- 첫 화면: 두 갈래 길 (손님 / 상인·광고주) ---------- */
+.branchsec{position:relative; background:linear-gradient(180deg,#0a0f16 0%,#080c12 100%); border-bottom:1px solid var(--line); padding:34px 0 38px}
+.branchsec__head{max-width:800px; margin-bottom:20px}
+.branchsec__head h2{margin:6px 0 8px; font-size:1.8rem; letter-spacing:-.03em; line-height:1.3}
+.branchsec__head p{margin:0; color:var(--muted)}
+.branchgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+.branchcard{display:flex; flex-direction:column; gap:8px; padding:22px 22px 20px; border-radius:var(--radius); border:2px solid var(--line); background:var(--card); box-shadow:var(--shadow)}
+.branchcard--guest{border-color:rgba(47,224,127,.55)}
+.branchcard--owner{border-color:rgba(255,210,74,.55)}
+.branchcard__k{align-self:flex-start; padding:4px 14px; border-radius:999px; font-size:.86rem; font-weight:900; line-height:1.7}
+.branchcard--guest .branchcard__k{background:var(--green); color:var(--ink-on-accent)}
+.branchcard--owner .branchcard__k{background:var(--yellow); color:#221000}
+.branchcard__h{margin:4px 0 0; font-size:1.3rem; line-height:1.4; letter-spacing:-.02em}
+.branchcard__d{margin:0; color:var(--muted); font-size:.95rem}
+.branchcard__link{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:6px}
+.branchcard__link a{display:flex; align-items:center; gap:8px; min-height:44px; padding:6px 12px; border-radius:10px; color:var(--ink-2); font-weight:700; border:1px solid var(--line); background:var(--card-2); line-height:1.4; font-size:.96rem}
+.branchcard__link a::before{content:"→"; color:var(--green); font-weight:900; flex:none}
+.branchcard--owner .branchcard__link a::before{color:var(--yellow)}
+.branchcard__link a:hover{border-color:var(--line-hot); color:var(--ink)}
+.branchcard .btn{align-self:flex-start; margin-top:10px}
+@media (max-width:760px){
+  .branchgrid{grid-template-columns:1fr}
+  .branchsec__head h2{font-size:1.5rem}
+  .branchcard{padding:18px 16px 16px}
+}
+
+/* ---------- 상인·광고주 안내 바로가기 (support.html) ---------- */
+.ownernav{background:#0a1017; border-bottom:1px solid var(--line); padding:12px 0}
+.ownernav__wrap{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.ownernav__k{flex:none; padding:3px 11px; border-radius:999px; background:var(--yellow); color:#221000; font-size:.82rem; font-weight:900}
+.ownernav a{display:inline-flex; align-items:center; min-height:40px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); font-size:.9rem; font-weight:700}
+.ownernav a:hover{border-color:var(--line-hot); color:var(--ink)}
+
+/* ---------- 「여기 가 보세요」 업종 거르기 탭 ---------- */
+.hpfilter{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px}
+.hpfilter__b{display:inline-flex; align-items:center; min-height:44px; padding:6px 14px; border-radius:999px; border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); font-family:inherit; font-size:.9rem; font-weight:800; cursor:pointer; line-height:1.3}
+.hpfilter__b:hover{border-color:var(--line-hot); color:var(--ink)}
+.hpfilter__b[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:var(--ink-on-accent); font-weight:900}
+.hpfilter__b small{font-weight:700; opacity:.8; margin-left:4px}
+.hpfilter__all[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#0b1118}
+.hpfilter__note{margin:-12px 0 20px; font-size:.86rem; color:var(--muted-2)}
+.hpgrid > [hidden], .hpfilter__b[hidden]{display:none !important}

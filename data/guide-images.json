@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-14",
   "source": "부평지하상가도 안내물",
-  "note": "권역별 안내도 사진 경로입니다. assets/guide/ 에 사진을 넣고 아래 src·large 를 채우면 점포 찾기 화면에 안내도가 뜹니다. 비워 두면 '안내도 준비 중'으로 나옵니다.",
+  "note": "권역별 안내도 사진 경로입니다. assets/guide/ 에 사진을 넣고 아래 src·large 를 채우면 점포 찾기 화면에 안내도가 뜹니다. 비워 두면 shops.html에 적어 둔 전체 안내도 그림이 그대로 보입니다.",
   "map": {
     "src": "assets/guide/부평지하상가도.jpg",
     "large": "assets/guide/부평지하상가도-원본.jpg",
