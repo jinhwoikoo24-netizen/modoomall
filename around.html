@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261215subdeco">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224split">
 </head>
 <body>
 <a href="#main" class="sr-only">본문 바로가기</a>
@@ -45,12 +45,19 @@
   </div>
 </div>
 
+<!-- 2026-12-24 개편 1차 — 두 갈래 길잡이: 손님 / 상인·광고주 (모든 페이지 맨 위) -->
+<nav class="branchbar" aria-label="손님 · 상인·광고주 갈래">
+  <div class="wrap branchbar__wrap">
+    <a class="branchbar__a branchbar__a--guest is-here" href="shops.html"><span class="branchbar__k">손님</span><span class="branchbar__d">점포 찾기 · 품목 · 지도 · 소식</span><span class="sr-only"> (지금 계신 갈래)</span></a>
+    <a class="branchbar__a branchbar__a--owner" href="support.html"><span class="branchbar__k">상인 · 광고주</span><span class="branchbar__d">지원 공고 · 광고 자리 · 지소 안내</span></a>
+  </div>
+</nav>
 <header class="header">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="모두몰 홈으로">
       <img class="brand__img" src="assets/logo-modo-mall-white.png" alt="modoomall · 부평 모두몰">
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="contents.html">모두몰 이야기<span class="nav-new" data-new="2026-12-24" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a><a href="zones.html">5권역 안내</a><a href="shops.html">점포 찾기</a><a href="items.html">품목 안내</a><a href="map.html">지도로 찾기</a><a href="around.html" aria-current="page">부평역 주변</a><a href="support.html">상인 지원</a><a href="office.html">지소 소개</a><a href="ads.html">광고·입점</a><a href="videos.html">영상<span class="nav-new" data-new="2026-12-24" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a><a href="music.html">노래</a></nav>
+    <nav class="nav" aria-label="주요 메뉴"><a href="contents.html">모두몰 이야기<span class="nav-new" data-new="2026-12-24" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a><a href="zones.html">5권역 안내</a><a href="shops.html">점포 찾기</a><a href="items.html">품목 안내</a><a href="map.html">지도로 찾기</a><a href="around.html" aria-current="page">부평역 주변</a><a href="videos.html">영상<span class="nav-new" data-new="2026-12-24" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a><a href="music.html">노래</a><a href="support.html">상인 지원</a><a href="office.html">지소 소개</a><a href="ads.html">광고·입점</a></nav>
     <form class="hsearch" action="shops.html" method="get" role="search">
       <label class="sr-only" for="hq">점포 검색</label>
       <input id="hq" type="search" name="q" placeholder="점포·업종 검색" autocomplete="off">
@@ -62,7 +69,7 @@
     </div>
   </div>
 </header>
-<nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴"><ul><li><a href="contents.html">모두몰 이야기<span class="nav-new" data-new="2026-12-24" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a></li><li><a href="zones.html">5권역 안내</a></li><li><a href="shops.html">점포 찾기</a></li><li><a href="items.html">품목 안내</a></li><li><a href="map.html">지도로 찾기</a></li><li><a href="around.html">부평역 주변</a></li><li><a href="support.html">상인 지원</a></li><li><a href="office.html">지소 소개</a></li><li><a href="ads.html">광고·입점</a></li><li><a href="videos.html">영상으로 보기<span class="nav-new" data-new="2026-12-24" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a></li><li><a href="music.html">노래 듣기</a></li><li><a href="contact.html">문의하기</a></li></ul></nav>
+<nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴"><ul><li class="mnhead">손님</li><li><a href="contents.html">모두몰 이야기<span class="nav-new" data-new="2026-12-24" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a></li><li><a href="zones.html">5권역 안내</a></li><li><a href="shops.html">점포 찾기</a></li><li><a href="items.html">품목 안내</a></li><li><a href="map.html">지도로 찾기</a></li><li><a href="around.html">부평역 주변</a></li><li><a href="videos.html">영상으로 보기<span class="nav-new" data-new="2026-12-24" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a></li><li><a href="music.html">노래 듣기</a></li><li class="mnhead mnhead--owner">상인 · 광고주</li><li><a href="support.html">상인 지원</a></li><li><a href="office.html">지소 소개</a></li><li><a href="ads.html">광고·입점</a></li><li><a href="contact.html">문의하기</a></li></ul></nav>
 <main id="main">
 
 <div class="qrmini">
@@ -281,7 +288,7 @@
 <nav class="tabbar" aria-label="빠른 메뉴">
   <a href="index.html"><span class="tabbar__i" aria-hidden="true">⌂</span><span>홈</span></a><a href="zones.html"><span class="tabbar__i" aria-hidden="true">▦</span><span>권역</span></a><a href="items.html"><span class="tabbar__i" aria-hidden="true">▤</span><span>품목</span></a><a href="shops.html"><span class="tabbar__i" aria-hidden="true">⌕</span><span>찾기</span></a><a href="ads.html"><span class="tabbar__i" aria-hidden="true">▣</span><span>광고</span></a><a href="contact.html"><span class="tabbar__i" aria-hidden="true">✉</span><span>문의</span></a>
 </nav>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=20261224split" defer></script>
 <script src="assets/js/nav-new.js?v=20261221b" defer></script>
 </body>
 </html>
