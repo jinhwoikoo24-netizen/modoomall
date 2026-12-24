@@ -78,14 +78,22 @@
     if (!list.length) { el.innerHTML = ''; return false; }
     var html = '<div class="stgrid">';
     list.forEach(function (s) {
-      html += '<button class="stcell" type="button" data-name="' + esc(s.name) + '" data-no="' + esc(s.no) +
-        '" data-cat="' + esc(s.cat) + '" data-exit="' + esc(s.exit || '') + '">' +
-        '<b>' + esc(s.no) + '</b><i>' + esc(s.name) + '</i></button>';
+      var cellHref = s.anchor ? ('index.html#' + s.anchor) : '';
+      html += '<button class="stcell" type="button" data-name="' + esc(s.name) + '" data-no="' + esc(s.no || '') +
+        '" data-cat="' + esc(s.cat || '') + '" data-exit="' + esc(s.exit || '') + '"' +
+        (cellHref ? ' data-href="' + esc(cellHref) + '"' : '') + '>' +
+        '<b>' + esc(s.no || s.name) + '</b><i>' + esc(s.name) + '</i></button>';
     });
     html += '</div>';
     el.innerHTML = html;
     return true;
   }
+
+  /* 호수 지도 칸을 누르면 첫 화면의 그 가게 카드(#hp-...)로 간다 */
+  document.addEventListener('click', function (ev) {
+    var c = ev.target.closest ? ev.target.closest('.stcell[data-href]') : null;
+    if (c) location.href = c.getAttribute('data-href');
+  });
 
   /* 검색·필터 (점포 찾기 페이지) */
   var shopsBox = document.getElementById('shopResults');
@@ -100,7 +108,7 @@
       var countEl = document.getElementById('shopCount');
       var noteEl = document.getElementById('shopDataNote');
       if (noteEl && data && data.updated) {
-        noteEl.textContent = '자료 기준일 ' + data.updated + ' · 점포 ' + all.length + '곳';
+        noteEl.textContent = '· 자료 기준일 ' + data.updated + ' · 점포 ' + all.length + '곳';
       }
       function run() {
         if (!all.length) {
@@ -119,19 +127,33 @@
           if (!q) return true;
           return (s.name || '').toLowerCase().indexOf(q) > -1 ||
                  (s.no || '').toLowerCase().indexOf(q) > -1 ||
-                 (s.cat || '').toLowerCase().indexOf(q) > -1;
+                 (s.cat || '').toLowerCase().indexOf(q) > -1 ||
+                 (s.where || '').toLowerCase().indexOf(q) > -1 ||
+                 (s.desc || '').toLowerCase().indexOf(q) > -1;
         });
-        if (countEl) countEl.textContent = hit.length + '곳';
+        if (countEl) countEl.textContent = (q ? '「' + state.q.trim() + '」 ' : '') + hit.length + '곳';
         if (!hit.length) {
-          shopsBox.innerHTML = '<div class="empty"><h3>찾으시는 점포가 없습니다</h3><p>다른 이름이나 업종으로 찾아보시거나, 권역을 바꿔 보세요.</p></div>';
+          shopsBox.innerHTML = '<div class="empty"><h3>찾으시는 점포가 없습니다</h3>' +
+            '<p>다른 이름이나 업종으로 찾아보시거나, 권역을 바꿔 보세요. 찾으시는 가게 이름이나 호수를 알려 주시면 지소(<a href="tel:+821084486201" style="text-decoration:underline">010-8448-6201</a>)에서 찾아 드립니다.</p></div>';
           return;
         }
         var html = '<div class="stlist">';
         hit.forEach(function (s) {
-          html += '<article class="strow"><div class="strow__no">' + esc(s.no) + '</div>' +
-            '<div class="strow__body"><h3>' + esc(s.name) + '</h3>' +
-            '<p>' + esc(s.cat) + ' · ' + esc(ZONE_NAMES[s.zone] || s.zone) +
-            (s.exit ? ' · ' + esc(s.exit) + '번 출구' : '') + '</p></div></article>';
+          var href = s.anchor ? ('index.html#' + s.anchor) : 'index.html#hpsec';
+          var zoneName = ZONE_NAMES[s.zone] || s.zone || '';
+          var meta = [s.cat, zoneName, s.where].filter(Boolean).join(' · ');
+          var tags = (s.sponsor ? '<span class="strow__tag strow__tag--sponsor">협찬</span>' : '') +
+            (s.video ? '<span class="strow__tag strow__tag--video">▶ 소개 영상</span>' : '');
+          var sub = [];
+          if (s.hours) sub.push('영업·휴무 ' + s.hours);
+          if (s.tel) sub.push('전화 ' + s.tel + (s.tel2 ? ' · ' + s.tel2 : ''));
+          html += '<a class="strow" href="' + esc(href) + '">' +
+            '<div class="strow__no">' + esc(s.no || '안내') + (s.floor ? '<small>' + esc(s.floor) + '</small>' : '') + '</div>' +
+            '<div class="strow__body"><h3>' + esc(s.name) + tags + '</h3>' +
+            '<p class="strow__meta">' + esc(meta) + (s.exit ? ' · ' + esc(s.exit) + '번 출구 가까움' : '') + '</p>' +
+            (s.desc ? '<p class="strow__desc">' + esc(s.desc) + '</p>' : '') +
+            (sub.length ? '<p class="strow__sub">' + esc(sub.join(' · ')) + '</p>' : '') +
+            '</div><span class="strow__go">가게 소개 보기</span></a>';
         });
         html += '</div>';
         shopsBox.innerHTML = html;
@@ -470,6 +492,71 @@
     paintZoneStatus();
     setInterval(paintZoneStatus, 60000);
   }
+
+  /* ---------- 첫 화면 상단 '오늘 영업/휴무' 배지 (2026-12-24 개편 2차) ----------
+     위 권역 공통 영업시간(10:00~22:00)·격주 화요일 휴무 계산을 그대로 씁니다.
+       · 화요일이 아니면: 지금 시각에 따라 '오늘 전 권역 영업 중' / '10:00에 엽니다' / '오늘 영업 종료'
+       · 1·3주 화요일: 부평역·신부평 휴무 / 2·4주 화요일: 부평중앙·부평대아·민자역사 휴무
+       · 5번째 화요일: 공개 자료에 규칙이 없어 '확인 필요'
+  ---------------------------------------------------------------------------- */
+  function todaySummary(d) {
+    var keys = ['minja', 'daeah', 'jungang', 'bupyeongyeok', 'sinbupyeong'];
+    var infos = keys.map(function (k) { return ZONE_BY_KEY[k]; });
+    var day = d.getDay();
+    var nth = day === 2 ? Math.ceil(d.getDate() / 7) : 0;
+    var mins = d.getHours() * 60 + d.getMinutes();
+    var openNow = mins >= OPEN_H * 60 && mins < CLOSE_H * 60;
+    if (day === 2 && nth >= 5) {
+      return { cls: 'unknown', text: '오늘은 5번째 화요일 · 영업 여부 확인 필요', txt: '방문 전 관리사무실에 확인하세요',
+        line: '쉬는 날 규칙이 1·3주·2·4주 화요일뿐이라 5번째 화요일 영업 여부는 공개 자료에 없습니다. 권역 관리사무실에 확인해 주세요.' };
+    }
+    var closedZones = [], openZones = [];
+    infos.forEach(function (info) {
+      var closed = false;
+      if (day === 2) closed = info.odd ? (nth % 2 === 1) : (nth % 2 === 0);
+      (closed ? closedZones : openZones).push(info);
+    });
+    if (closedZones.length) {
+      var cn = closedZones.map(function (i) { return i.name; }).join('·');
+      var on = openZones.map(function (i) { return i.name; }).join('·');
+      var tail = openNow ? (on + ' 지금 영업 중(10:00~22:00)') : (on + ' 10:00~22:00 영업');
+      return { cls: 'closed', text: '오늘 휴무 권역: ' + cn, txt: tail,
+        line: closedZones.map(function (i) { return i.name + ' 매월 ' + (i.odd ? '1·3' : '2·4') + '주 화요일 휴무'; }).join(' · ') + ' · 권역 공통 기준이며 점포마다 다를 수 있습니다.' };
+    }
+    if (openNow) {
+      return { cls: 'open', text: '오늘 전 권역 영업 중', txt: '10:00~22:00',
+        line: '다섯 권역 공통 영업시간 10:00~22:00 · 오늘은 휴무 권역이 없습니다. 점포마다 영업시간이 다를 수 있습니다.' };
+    }
+    if (mins < OPEN_H * 60) {
+      return { cls: 'wait', text: '오늘 전 권역 영업 · 10:00에 엽니다', txt: '10:00~22:00',
+        line: '다섯 권역 공통 영업시간 10:00~22:00 기준입니다. 점포마다 다를 수 있습니다.' };
+    }
+    return { cls: 'wait', text: '오늘 영업 종료 · 내일 10:00에 엽니다', txt: '10:00~22:00',
+      line: '다섯 권역 공통 영업시간 10:00~22:00 기준입니다. 점포마다 다를 수 있습니다.' };
+  }
+  function paintTodaySummary() {
+    var box = document.querySelector('[data-today-status]');
+    if (!box) return;
+    var st = todaySummary(kstNow());
+    box.innerHTML = '<span class="nowbadge nowbadge--' + st.cls + '" title="' + esc(st.line) + '">' + esc(st.text) + '</span>' +
+      '<span class="todayline__txt">' + esc(st.txt) + '</span>';
+  }
+  if (document.querySelector('[data-today-status]')) {
+    paintTodaySummary();
+    setInterval(paintTodaySummary, 60000);
+  }
+
+  /* ---------- 상단 메뉴 '더보기' 접기: 바깥을 누르거나 Esc ---------- */
+  document.addEventListener('click', function (ev) {
+    document.querySelectorAll('details.navmore[open]').forEach(function (d) {
+      if (!d.contains(ev.target)) d.open = false;
+    });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') {
+      document.querySelectorAll('details.navmore[open]').forEach(function (d) { d.open = false; });
+    }
+  });
 
   /* ---------- 「여기 가 보세요」 업종 거르기 · 접기/펼치기 (첫 화면) ----------
      2026-12-24 형제님 지시 — 처음에는 가게 카드 목록(#hpPanel)을 접어 둔다.
