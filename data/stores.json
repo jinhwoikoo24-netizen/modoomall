@@ -1,7 +1,7 @@
 {
-  "_note": "점포 호수 지도·검색 자료. 부평역 지소에서 점포 현황(호수·상호·업종·출입구)을 받으면 아래 stores 배열을 채우면 사이트의 호수 지도와 검색이 자동으로 켜집니다. 자료가 없으면 점포 찾기 화면에 안내도·5권역 안내로 찾는 길을 안내합니다(2026-12-24). 개인 성명·휴대전화는 넣지 마세요(상호·업종·호수·출입구만).",
-  "updated": "",
-  "source": "",
+  "_note": "모두몰 첫 화면(index.html) 「여기 가 보세요」 가게 카드에 적힌 사실만 옮겨 적었습니다(2026-12-24). 권역(zone)이 비어 있는 곳은 카드에 권역 이름이 없어 권역 거르기에는 '전체 권역'으로만 나옵니다. 개인 휴대전화는 가게 카드에 적힌 경우에만 실었습니다.",
+  "updated": "2026-12-24",
+  "source": "모두몰 첫 화면 「여기 가 보세요」 가게 카드 (index.html #hpPanel)",
   "zones": {
     "bupyeongyeok": "부평역지하도상가",
     "sinbupyeong": "신부평지하도상가",
@@ -9,5 +9,285 @@
     "daeah": "부평대아지하도상가",
     "minja": "민자역사 상점가"
   },
-  "stores": []
+  "stores": [
+    {
+      "name": "디지털해피스치과의원",
+      "cat": "협찬",
+      "where": "부평역 도보 3분 · 광장로 28, SR노빌리안 4층",
+      "tel": "032-362-2896",
+      "hours": "월·수·금 10:00~18:30 · 화·목 10:00~20:30 · 토 10:00~14:00 · 일 휴무(점심 13:00~14:00)",
+      "desc": "부평역에서 광장로 방면 도보 3분, 광장로 28 SR노빌리안 4층. 의식하진정법(수면마취) 치과치료 안내 영상이 있습니다.",
+      "sponsor": true,
+      "video": true,
+      "anchor": "hp-happy-dental",
+      "url": "http://place.map.kakao.com/18535999"
+    },
+    {
+      "no": "나-83",
+      "name": "OK 컨설팅 (OK 부동산)",
+      "cat": "협찬",
+      "where": "부평 지하도상가 · 나-83",
+      "tel": "032-524-0204",
+      "tel2": "010-3393-5254",
+      "desc": "부평 지하도상가 나-83의 상담 사무실. 지하상가 창업 컨설팅·인테리어 상담·세무·관리·세무법률 무료상담.",
+      "sponsor": true,
+      "video": true,
+      "anchor": "hp-ok-consulting",
+      "url": "https://blog.naver.com/qwerty5254"
+    },
+    {
+      "name": "OK 인테리어",
+      "cat": "협찬",
+      "where": "지하도 상가 인테리어 전문 · 40년 경력 · 부개동",
+      "tel": "010-5250-5664",
+      "desc": "부평 지하도 상가에서 40년 넘게 일해 온 인테리어 업체. 좁고 천장이 낮은 지하 상가 구조에 맞춰 시공합니다.",
+      "sponsor": true,
+      "video": true,
+      "anchor": "hp-ok-interior",
+      "address": "인천광역시 부평구 경인로 1013번길 6 (부개동)"
+    },
+    {
+      "zone": "minja",
+      "no": "94·95",
+      "floor": "지하 1층",
+      "name": "산민들레",
+      "cat": "식당·먹거리",
+      "where": "민자역사 · 지하 1층 · 94·95호",
+      "hours": "매월 2·4째 화요일 휴무",
+      "desc": "전주비빔밥·즉석솥밥을 내는 한식전문점. 음식 백화점 안 94·95호, 유니클로 지하 1층 매장 안쪽 벽 라인.",
+      "video": true,
+      "anchor": "hp-sanmindeulle"
+    },
+    {
+      "zone": "daeah",
+      "no": "194",
+      "name": "덕스크림",
+      "cat": "식당·먹거리",
+      "where": "대아 194호",
+      "desc": "직원 없이 이용하는 무인 아이스크림 매장. 아이스크림·소프트크림, 무인 주문기(키오스크).",
+      "video": true,
+      "anchor": "hp-deok-cream"
+    },
+    {
+      "zone": "daeah",
+      "no": "157·158",
+      "name": "스낵하우스 (세계과자할인점)",
+      "cat": "식당·먹거리",
+      "where": "대아지하상가 · 157, 158호",
+      "hours": "매월 4주차 화요일 휴무",
+      "desc": "세계과자·스낵·수입 감자칩·젤리·사탕·초콜릿·음료를 파는 세계과자할인점.",
+      "video": true,
+      "anchor": "hp-snackhouse"
+    },
+    {
+      "zone": "minja",
+      "no": "198",
+      "name": "네일인 (Nail in)",
+      "cat": "뷰티·화장품",
+      "where": "민자역사 · 198호",
+      "desc": "네일·페디큐어 공간. 손케어+영양제 10,000원 · 손케어+젤네일 25,000원 · 발케어+젤기본 35,000원.",
+      "video": true,
+      "anchor": "hp-nail-in"
+    },
+    {
+      "zone": "minja",
+      "no": "25-1",
+      "name": "벨라루나 (Bella Luna)",
+      "cat": "뷰티·화장품",
+      "where": "민자역사 · 25-1",
+      "tel": "010-6472-0498",
+      "desc": "프리미엄 반영구화장 전문점. 눈썹문신(반영구)·아이라인·입술 시술, 원장 장아현.",
+      "video": false,
+      "anchor": "hp-bella-luna",
+      "url": "https://youtu.be/crecAFDK50s?t=213"
+    },
+    {
+      "zone": "minja",
+      "floor": "지하 1층",
+      "name": "붙임머리 N",
+      "cat": "뷰티·화장품",
+      "where": "민자역사 지하 1층 · 조에 트레이딩 공유 사무실 내",
+      "tel": "010-6667-1147",
+      "desc": "30년 경력의 붙임머리 전문. 1:1 맞춤 시술, 예약 우선. 음식 백화점 안 더북스 서점 앞.",
+      "video": true,
+      "anchor": "hp-buteumi-n"
+    },
+    {
+      "zone": "bupyeongyeok",
+      "no": "가동 41·42",
+      "exit": "12",
+      "name": "blink",
+      "cat": "여성복",
+      "where": "가동 · 41·42호",
+      "hours": "10:30~21:30 · 넷째 화요일 정기휴무",
+      "desc": "12번 출입구 가까운 쪽의 큰 여성의류 매장. 아우터·니트·원피스 등 신상품이 많습니다.",
+      "video": true,
+      "anchor": "hp-blink"
+    },
+    {
+      "zone": "minja",
+      "no": "78·79·189·190",
+      "name": "큰언니야",
+      "cat": "여성복",
+      "where": "민자역사 78 · 79 · 189 · 190호",
+      "desc": "큰 사이즈 여성의류 매장. 코트·자켓·니트·스커트.",
+      "video": true,
+      "anchor": "hp-keun-eonniya"
+    },
+    {
+      "zone": "minja",
+      "no": "62·63·64·65",
+      "name": "모아예쁨",
+      "cat": "여성복",
+      "where": "민자역사 · 62·63·64·65호",
+      "hours": "둘째·넷째 화요일 휴무",
+      "desc": "니트·가디건·셔츠·바지·스커트를 갖춘 여성의류 매장.",
+      "video": true,
+      "anchor": "hp-moa-yeppeum"
+    },
+    {
+      "zone": "daeah",
+      "no": "87",
+      "name": "순수",
+      "cat": "여성복",
+      "where": "대아 · 87호",
+      "hours": "매주 화요일 휴무",
+      "desc": "액세서리·가방과 예쁜 여성의류, 코트·재킷을 갖춘 매장.",
+      "video": true,
+      "anchor": "hp-soonsoo"
+    },
+    {
+      "zone": "sinbupyeong",
+      "no": "10·11",
+      "exit": "26·27",
+      "name": "원스톱 (ONE STOP)",
+      "cat": "여성복",
+      "where": "신부평 · 10호·11호",
+      "hours": "11:00~19:00",
+      "desc": "겨울 패딩·퍼자켓·니트·조끼·후드집업·바지·가방을 갖춘 여성의류 매장. 26·27번 출구 가까움.",
+      "video": true,
+      "anchor": "hp-onestop"
+    },
+    {
+      "zone": "bupyeongyeok",
+      "no": "E동 61",
+      "name": "코코 (COCO)",
+      "cat": "여성복",
+      "where": "부평역지하도상가 · E동 61호",
+      "desc": "겨울 외투·니트·바지·가방을 진열한 여성 의류 매장. 매장 앞 SALE 상자.",
+      "video": false,
+      "anchor": "hp-coco"
+    },
+    {
+      "zone": "bupyeongyeok",
+      "no": "E동 62",
+      "name": "일로 (illo)",
+      "cat": "여성복",
+      "where": "부평역지하도상가 · E동 62호",
+      "desc": "겨울 롱패딩·숏패딩·퍼·무스탕 아우터·누빔 조끼와 재킷·가디건·스커트·데님·가방. E동 61호 코코 바로 옆.",
+      "video": true,
+      "anchor": "hp-illo"
+    },
+    {
+      "zone": "daeah",
+      "no": "18·19",
+      "name": "에레또",
+      "cat": "여성복",
+      "where": "대아지하도상가 · 18·19호",
+      "desc": "무스탕·자켓·스커트·슬랙스·데님·팬츠·니트를 코디한 여성의류 매장. 아치형 출입구.",
+      "video": true,
+      "anchor": "hp-eretto"
+    },
+    {
+      "zone": "minja",
+      "no": "158·111·102·160·161·170",
+      "floor": "지하 2층",
+      "name": "노니키즈 (noni)",
+      "cat": "주니어·키즈",
+      "where": "민자역사 · 지하 2층 · 여섯 개 지점",
+      "hours": "매일 10:00~20:00 · 매장 휴무는 방문 전 확인",
+      "desc": "유아·아동복 매장. 1호점 158호부터 6호점 170호까지 여섯 개 지점(158·111·102·160·161·170호).",
+      "video": true,
+      "anchor": "hp-nonikids"
+    },
+    {
+      "zone": "minja",
+      "no": "80~83",
+      "name": "여기가로또래",
+      "cat": "액세서리·잡화·선물",
+      "where": "부평민자역사 · 80~83호",
+      "hours": "둘째·넷째 화요일 휴무",
+      "desc": "액세서리·머리끈·휴대폰 케이스·인형 등 생활잡화를 파는 매장. 올리브영 골목 신발가게 옆.",
+      "video": false,
+      "anchor": "hp-yeogiga-lotto"
+    },
+    {
+      "no": "D동 17",
+      "exit": "25",
+      "name": "포토라이브 (PHOTO LIVE)",
+      "cat": "액세서리·잡화·선물",
+      "where": "지하상가 D동 17호 · 25번 출구",
+      "tel": "010-9292-7876",
+      "desc": "스마트폰 사진으로 메탈액자·머그컵·티셔츠를 주문제작. 사진만 보내면 10분 만에 즉석 제작.",
+      "video": false,
+      "anchor": "hp-photolive"
+    },
+    {
+      "zone": "minja",
+      "no": "31·32",
+      "name": "다모아",
+      "cat": "액세서리·잡화·선물",
+      "where": "민자역사 · 31, 32호",
+      "hours": "휴무 없음",
+      "desc": "모자·스카프·잡화 매장. 비니·버킷햇·볼캡·머플러·스카프·가방.",
+      "video": true,
+      "anchor": "hp-damoa"
+    },
+    {
+      "zone": "sinbupyeong",
+      "no": "119",
+      "name": "죠세핀 (이불·침구)",
+      "cat": "생활·반려동물",
+      "where": "신부평지하도상가 · 119호",
+      "desc": "이불·패드·베개 등 침구류 매장. 매장 안 「온돌세일」 현수막.",
+      "video": true,
+      "anchor": "hp-josepin"
+    },
+    {
+      "zone": "sinbupyeong",
+      "no": "72·40",
+      "exit": "26·27",
+      "name": "공간애견샵",
+      "cat": "생활·반려동물",
+      "where": "신부평 · 72호·40호",
+      "desc": "강아지 옷·간식·용품을 파는 애견샵. 26·27번 출구 가까움.",
+      "video": true,
+      "anchor": "hp-gonggan"
+    },
+    {
+      "zone": "minja",
+      "no": "7층",
+      "name": "롯데시네마 부평역사점",
+      "cat": "문화·시설",
+      "where": "민자역사 · 7층",
+      "tel": "1544-8855",
+      "desc": "민자역사 7층 영화관. 예매·상영시간은 롯데시네마 홈페이지나 앱에서 확인.",
+      "video": false,
+      "anchor": "hp-lotte-cinema",
+      "url": "https://www.lottecinema.co.kr/NLCMW/Cinema/Detail?divisionCode=1&detailDivisionCode=0002&cinemaID=3008"
+    },
+    {
+      "zone": "minja",
+      "no": "6층",
+      "name": "MBC아카데미컴퓨터교육센터 인천부평역",
+      "cat": "교육",
+      "where": "민자역사 · 6층",
+      "tel": "032-721-6224",
+      "hours": "평일 09:00~22:00 · 토 09:00~16:00 · 일 휴무",
+      "desc": "국민내일배움카드 등 국비지원으로 컴퓨터·AI·웹 개발·디자인·게임을 배우는 교육기관.",
+      "video": false,
+      "anchor": "hp-mbc-academy",
+      "url": "https://ic.mbccomputer.co.kr/front/home"
+    }
+  ]
 }
