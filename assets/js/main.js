@@ -471,12 +471,19 @@
     setInterval(paintZoneStatus, 60000);
   }
 
-  /* ---------- 「여기 가 보세요」 업종 거르기 (첫 화면) ----------
-     업종 한 줄 띠 배너와 거르기 탭을 누르면 그 업종 카드만 보인다. '전체 보기'로 되돌린다.
-     묶음 제목(h4.hpgroup)과 그 뒤에 오는 가게 카드(article.hp)를 짝지어 숨기고 보인다. */
+  /* ---------- 「여기 가 보세요」 업종 거르기 · 접기/펼치기 (첫 화면) ----------
+     2026-12-24 형제님 지시 — 처음에는 가게 카드 목록(#hpPanel)을 접어 둔다.
+       · 업종 한 줄 띠 배너(a.hpstrip)를 누르면 그 업종 카드만 펼쳐 보인다.
+       · 「전체 보기」 탭은 모두 펼치고, 「접기(홈으로)」는 다시 접고 홈 맨 위로.
+       · #vteaser 타일이나 #hp-... 해시로 들어오면 그 가게 업종을 펼쳐 그 카드로 스크롤.
+     묶음 제목(h4.hpgroup)과 그 뒤에 오는 가게 카드(article.hp)를 짝지어 숨기고 보인다.
+     카드 HTML은 그대로 두고 hidden 속성만 바꾼다(검색·해시 링크 유지). */
   var hpGrid = document.querySelector('.hpgrid');
   var hpFilter = document.getElementById('hpFilter');
-  if (hpGrid && hpFilter) {
+  var hpSec = document.getElementById('hpsec');
+  var hpPanel = document.getElementById('hpPanel');
+  var hpClosed = document.getElementById('hpsecClosed');
+  if (hpGrid && hpFilter && hpPanel) {
     var hpGroups = {};
     var hpOrder = [];
     (function () {
@@ -496,7 +503,16 @@
     })();
     var hpButtons = hpFilter.querySelectorAll('[data-hpfilter]');
     var hpNote = document.getElementById('hpFilterNote');
-    function applyHpFilter(key, doScroll) {
+    var hpAllBtn = hpSec ? hpSec.querySelector('[data-hpaction="open-all"]') : null;
+    var hpIsOpen = false;
+    var hpKey = '';
+
+    function hpGroupOf(el) {
+      var k = el && el.getAttribute ? el.getAttribute('data-hpcat') : '';
+      return (k && hpGroups[k]) ? k : '';
+    }
+
+    function hpPaint(key) {
       Object.keys(hpGroups).forEach(function (k) {
         var show = !key || key === k;
         hpGroups[k].head.hidden = !show;
@@ -510,36 +526,110 @@
       });
       if (hpNote) {
         if (key && hpGroups[key]) {
-          hpNote.textContent = '「' + hpGroups[key].label + '」 가게 ' + hpGroups[key].cards.length + '곳만 보고 있습니다. 「전체 보기」를 누르면 모두 보입니다.';
+          hpNote.textContent = '「' + hpGroups[key].label + '」 가게 ' + hpGroups[key].cards.length + '곳만 보고 있습니다. 「전체 보기」로 모두 보거나 「접기(홈으로)」로 접을 수 있습니다.';
         } else {
-          hpNote.textContent = '업종을 고르면 그 업종 가게만 모아 보여 드립니다.';
+          hpNote.textContent = '전체 가게를 보고 있습니다. 업종 탭을 누르면 그 업종만 모아 봅니다. 「접기(홈으로)」를 누르면 처음 화면으로 돌아갑니다.';
         }
       }
-      if (doScroll) {
-        var sec = document.getElementById('hpsec');
-        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function hpOpen(key, opts) {
+      opts = opts || {};
+      hpIsOpen = true;
+      hpKey = key || '';
+      hpPanel.hidden = false;
+      if (hpClosed) hpClosed.hidden = true;
+      if (hpSec) hpSec.classList.add('hpsec--open');
+      hpPaint(hpKey);
+      if (opts.card && opts.card.scrollIntoView) {
+        opts.card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (opts.toSection && hpSec && hpSec.scrollIntoView) {
+        hpSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
+
+    function hpClose() {
+      hpIsOpen = false;
+      hpKey = '';
+      hpPanel.hidden = true;
+      if (hpClosed) hpClosed.hidden = false;
+      if (hpSec) hpSec.classList.remove('hpsec--open');
+      hpPaint('');
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+
+    function hpSetHash(h) {
+      try { history.replaceState(null, '', h); } catch (e) {}
+    }
+
+    /* 해시(#cat-업종 · #hp-가게 · #hpsec)에 맞춰 펼친다. 펼칠 것이 없으면 false */
+    function hpFromHash(doScroll) {
+      var h = '';
+      try { h = (location.hash || '').replace(/^#/, ''); } catch (e) {}
+      if (!h) return false;
+      if (h === 'hpsec') {
+        hpOpen('', { toSection: !!doScroll });
+        return true;
+      }
+      if (h.indexOf('cat-') === 0 && hpGroups[h.slice(4)]) {
+        hpOpen(h.slice(4), { toSection: !!doScroll });
+        return true;
+      }
+      var el = document.getElementById(h);
+      if (el && el.classList && el.classList.contains('hp') && hpGrid.contains(el)) {
+        var k = hpGroupOf(el);
+        if (k) {
+          hpOpen(k, { card: el });
+          return true;
+        }
+      }
+      return false;
+    }
+
     hpButtons.forEach(function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-hpfilter');
         var key = k === 'all' ? '' : k;
-        applyHpFilter(key, false);
-        try { history.replaceState(null, '', key ? '#cat-' + key : '#hpsec'); } catch (e) {}
+        hpOpen(key, {});
+        hpSetHash(key ? '#cat-' + key : '#hpsec');
       });
     });
     document.querySelectorAll('a.hpstrip[data-hpfilter]').forEach(function (a) {
       a.addEventListener('click', function (ev) {
         var key = a.getAttribute('data-hpfilter');
         ev.preventDefault();
-        applyHpFilter(key, true);
-        try { history.replaceState(null, '', '#cat-' + key); } catch (e) {}
+        hpOpen(key, { toSection: true });
+        hpSetHash('#cat-' + key);
       });
     });
-    var h = '';
-    try { h = (location.hash || '').replace(/^#/, ''); } catch (e) {}
-    if (h.indexOf('cat-') === 0 && hpGroups[h.slice(4)]) applyHpFilter(h.slice(4), false);
-    else applyHpFilter('', false);
+    var hpCloseBtn = hpFilter.querySelector('[data-hpaction="close"]');
+    if (hpCloseBtn) hpCloseBtn.addEventListener('click', hpClose);
+    if (hpAllBtn) hpAllBtn.addEventListener('click', function () {
+      hpOpen('', { toSection: true });
+      hpSetHash('#hpsec');
+    });
+    /* #vteaser 타일 등 #hp-... 해시 링크 — 기본 점프 대신 업종을 펼치고 그 카드로 */
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[href^="#hp-"]') : null;
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (!el || !hpGrid.contains(el)) return;
+      var k = hpGroupOf(el);
+      if (!k) return;
+      ev.preventDefault();
+      hpOpen(k, { card: el });
+      hpSetHash('#' + id);
+    });
+    window.addEventListener('hashchange', function () { hpFromHash(true); });
+
+    /* 처음 화면: 해시가 있으면 그 업종/가게를 펼치고, 없으면 접힌 채 둔다 */
+    if (!hpFromHash(true)) {
+      hpPanel.hidden = true;
+      if (hpClosed) hpClosed.hidden = false;
+      hpPaint('');
+    }
   }
 
 })();

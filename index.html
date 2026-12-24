@@ -62,8 +62,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261224split">
-<link rel="stylesheet" href="assets/css/vivid.css?v=20261224split">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224eretto">
+<link rel="stylesheet" href="assets/css/vivid.css?v=20261224eretto">
 </head>
 <body class="vivid-home">
 <a href="#main" class="sr-only">본문 바로가기</a>
@@ -216,7 +216,7 @@
 <section class="hpstrips-sec" id="hpstrips" aria-labelledby="hpstrips-h">
   <div class="wrap">
     <h2 id="hpstrips-h" class="sr-only">업종별 가게 바로 찾기</h2>
-    <p class="hpstrips__lead"><b>업종별로 바로 보기</b> — 한 줄을 누르면 아래 「여기 가 보세요」에서 그 업종 가게만 모아 보여 드립니다.</p>
+    <p class="hpstrips__lead"><b>업종별로 바로 보기</b> — 한 줄을 누르면 아래 「여기 가 보세요」가 펼쳐지며 그 업종 가게만 모아 보여 드립니다. (처음에는 가게 목록이 접혀 있습니다.)</p>
     <div class="hpstrips">
       <a class="hpstrip" href="#cat-sponsor" data-hpfilter="sponsor" style="--sc:#a8500a" aria-pressed="false"><span class="hpstrip__t">협찬</span><span class="hpstrip__n">3곳 보기 <i aria-hidden="true">→</i></span></a>
       <a class="hpstrip" href="#cat-food" data-hpfilter="food" style="--sc:#c22a3a" aria-pressed="false"><span class="hpstrip__t">식당·먹거리</span><span class="hpstrip__n">4곳 보기 <i aria-hidden="true">→</i></span></a>
@@ -227,6 +227,28 @@
       <a class="hpstrip" href="#cat-living" data-hpfilter="living" style="--sc:#1b7a3a" aria-pressed="false"><span class="hpstrip__t">생활·반려동물</span><span class="hpstrip__n">2곳 보기 <i aria-hidden="true">→</i></span></a>
       <a class="hpstrip" href="#cat-culture" data-hpfilter="culture" style="--sc:#0f5ea8" aria-pressed="false"><span class="hpstrip__t">문화·시설</span><span class="hpstrip__n">3곳 보기 <i aria-hidden="true">→</i></span></a>
       <a class="hpstrip" href="#cat-edu" data-hpfilter="edu" style="--sc:#44546a" aria-pressed="false"><span class="hpstrip__t">교육</span><span class="hpstrip__n">1곳 보기 <i aria-hidden="true">→</i></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 2026-12-24 형제님 지시 — 홈 화면에 (주)조에트레이딩 공유 사무실 광고 한 칸.
+     한 줄 띠 배너(#hpstrips) 바로 아래에 두었다. 후기 칸 옆의 같은 카드(#hp-share-office)는
+     아래쪽에서 짧은 안내 한 칸으로 줄였다. 영상·포스터·링크는 기존 파일 그대로다. -->
+<section class="ownad" id="ownad" aria-labelledby="ownad-h">
+  <div class="wrap">
+    <div class="ownad__card">
+      <div class="ownad__media">
+        <video width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/video/joe-trading-share-office-poster.jpg" aria-label="(주)조에트레이딩 공유 사무실 소개 영상 (32초) — 온라인 사업자를 위한 공유 사무실, 지금 50여 업체가 함께 씁니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다. 전화 010-8448-6201"><source src="assets/video/joe-trading-share-office.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/joe-trading-share-office.mp4">영상 파일 내려받기</a></video>
+        <span class="ownad__k">광고</span>
+      </div>
+      <div class="ownad__body">
+        <p class="ownad__eyebrow">광고 · 부평에서 함께 쓰는 사무실</p>
+        <h2 id="ownad-h" class="ownad__h">(주)조에트레이딩 공유 사무실 · 부평</h2>
+        <p class="ownad__lead">온라인 사업자를 위한 공유 사무실 · <b>50여 업체 입주</b></p>
+        <p class="ownad__d">전자상거래·온라인 판매하는 분들이 주로 이용합니다. 상가와 같은 부평 생활권에서 장사와 사무를 한 동네에서 할 수 있습니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다.</p>
+        <p class="ownad__c">상담 10:00~22:00 · 전화 <a href="tel:+821084486201">010-8448-6201</a> · <a href="mailto:jinkoo6200@naver.com">jinkoo6200@naver.com</a></p>
+        <p class="ownad__btns"><a class="btn btn--primary" href="about.html#share">공유 사무실 소개 보기 <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href="tel:+821084486201">전화 걸기</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -301,6 +323,9 @@
       <li class="vteaser__li"><a class="vteaser__tile" href="#hp-onestop" aria-label="원스톱 (ONE STOP) — 가게 카드로 내려가 보기">
         <span class="vteaser__img"><img src="assets/video/onestop-intro-2026-12-19-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="vteaser__badge" aria-hidden="true"><i aria-hidden="true">▶</i> 소개 영상</span></span>
         <span class="vteaser__name">원스톱 (ONE STOP)</span></a></li>
+      <li class="vteaser__li"><a class="vteaser__tile" href="#hp-eretto" aria-label="에레또 (여성의류) — 가게 카드로 내려가 보기">
+        <span class="vteaser__img"><img src="assets/video/eretto-intro-2026-12-24-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="vteaser__badge" aria-hidden="true"><i aria-hidden="true">▶</i> 소개 영상</span></span>
+        <span class="vteaser__name">에레또</span></a></li>
     </ul>
   </div>
 </section>
@@ -468,6 +493,8 @@
       <h2 id="hpsec-h">여기 가 보세요</h2>
       <p>안내도와 현장에서 확인된 곳만 적었습니다. 나머지 자리는 상인 추천을 받아 채웁니다.</p>
     </div>
+    <p class="hpsec__closed" id="hpsecClosed"><span class="hpsec__closedico" aria-hidden="true">▾</span><span>가게 카드는 접어 두었습니다. 위 <b>업종별 한 줄</b>을 누르면 그 업종 가게만 여기서 펼쳐 보여 드립니다.</span><button type="button" class="hpsec__openall" data-hpaction="open-all">전체 가게 보기 <span aria-hidden="true">→</span></button></p>
+    <div class="hpsec__panel" id="hpPanel" hidden>
     <p class="hpsec__legend"><span class="hpsec__legendplay" aria-hidden="true">▶</span><span>밝게 빛나는 카드에는 <b>가게 소개 영상</b>이 붙어 있습니다. 카드 안 재생 단추를 누르면 그 자리에서 재생됩니다.</span></p>
     <div class="hpfilter" id="hpFilter" role="group" aria-label="업종 골라 보기">
       <button type="button" class="hpfilter__b hpfilter__all" data-hpfilter="all" aria-pressed="true">전체 보기</button>
@@ -480,6 +507,7 @@
       <button type="button" class="hpfilter__b" data-hpfilter="living" aria-pressed="false">생활·반려동물 <small>2</small></button>
       <button type="button" class="hpfilter__b" data-hpfilter="culture" aria-pressed="false">문화·시설 <small>3</small></button>
       <button type="button" class="hpfilter__b" data-hpfilter="edu" aria-pressed="false">교육 <small>1</small></button>
+      <button type="button" class="hpfilter__b hpfilter__close" data-hpaction="close" aria-label="가게 목록을 접고 홈 화면 맨 위로">접기(홈으로)</button>
     </div>
     <p class="hpfilter__note" id="hpFilterNote" aria-live="polite">업종을 고르면 그 업종 가게만 모아 보여 드립니다. 「전체 보기」를 누르면 모두 보입니다.</p>
     <div class="hpgrid">
@@ -513,7 +541,7 @@
       <article class="hp hp--video" id="hp-onestop" data-onestop><div class="hp__body"><h3 class="hp__name">원스톱 (ONE STOP)</h3><img src="assets/img/onestop-sinbupyeong.jpg" alt="원스톱(ONE STOP) 매장 전경 — 신부평지하도상가 10호·11호, 간판 ONE STOP 아래 겨울 패딩·퍼자켓·점퍼·니트·조끼·가방 등 여성의류를 진열한 매장" width="1340" height="665" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:2px 0 10px"><div class="hp__ph hp__ph--photo hp__video"><video width="1280" height="720" controls playsinline preload="none" poster="assets/video/onestop-intro-2026-12-19-poster.jpg" aria-label="원스톱 여성의류 가게 소개 영상 (약 20초) — 신부평지하도상가 10호·11호, 26·27번 출구 가까움, 겨울 패딩·퍼자켓·니트·조끼·가방, 영업 11:00~19:00"><source src="assets/video/onestop-intro-2026-12-19.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/onestop-intro-2026-12-19.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><p class="hp__video-note">▶ 원스톱 소개 영상 (약 20초)</p><p class="hp__where">신부평 · 10호·11호</p><p class="hp__desc">신부평지하도상가 10호·11호에 있는 여성의류 매장입니다. 간판에 ONE STOP이라고 적혀 있고, 겨울 패딩과 퍼자켓, 점퍼, 조끼, 니트, 후드집업, 바지, 가방 등을 매장 가득 진열해 두었습니다. 26·27번 출구와 가깝습니다.</p><p class="hp__desc hp__desc--contact"><strong>위치</strong> 신부평지하도상가 10호·11호 (26·27번 출구 가까움)<br><strong>업종</strong> 여성의류<br><strong>취급 품목</strong> 겨울 아우터 · 패딩 · 퍼자켓 · 점퍼 · 니트 · 조끼 · 후드집업 · 바지 · 가방<br><strong>영업시간</strong> 11:00 ~ 19:00</p><a class="hp__more" href="zone-sinbupyeong.html">위치 보기 <i aria-hidden="true">→</i></a></div></article>
       <article class="hp" data-coco><div class="hp__body"><h3 class="hp__name">코코 (COCO)</h3><img src="assets/img/coco-e61.jpg" alt="코코(COCO) 매장 정면 — 간판 코코, 부평역지하도상가 E동 61호, 겨울 외투와 니트·바지·가방을 행거에 진열한 여성 의류 매장" width="1350" height="858" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:2px 0 10px"><p class="hp__where">부평역지하도상가 · E동 61호</p><p class="hp__desc">부평역지하도상가 E동 61호에 있는 여성 의류 매장입니다. 겨울 외투와 니트, 바지, 가방 등을 행거에 진열해 두었고, 매장 앞에 SALE 상자가 놓여 있습니다.</p><p class="hp__desc hp__desc--contact"><strong>위치</strong> 부평역지하도상가 E동 61호<br><strong>취급 품목</strong> 여성 의류 · 겨울 외투 · 니트 · 바지 · 가방</p><a class="hp__more" href="zone-bupyeongyeok.html">위치 보기 <i aria-hidden="true">→</i></a></div></article>
       <article class="hp hp--video" id="hp-illo" data-illo><div class="hp__body"><h3 class="hp__name">일로 (illo)</h3><img src="assets/img/illo-e62.jpg" alt="일로(illo) 매장 정면 — 부평역지하도상가 E동 62호, 위쪽 노란 몰딩에 E 62 표기와 안쪽·돌출 간판에 illo 표기(맨 위 간판에는 예지 병기), 겨울 롱패딩·숏패딩과 퍼·무스탕 스타일 아우터, 플라워 패턴 누빔 조끼·재킷, 가디건, 스커트, 니트, 가방을 마네킹과 행거에 진열한 여성 의류 매장" width="1350" height="1036" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:2px 0 10px"><div class="hp__ph hp__ph--photo hp__video"><video width="1280" height="720" controls playsinline preload="metadata" poster="assets/video/illo-intro-2026-12-20-poster.jpg" aria-label="일로(illo) 여성 의류 매장 소개 영상 (약 20초) — 부평역지하도상가 E동 62호, 겨울 롱패딩과 숏패딩, 퍼·무스탕 스타일 아우터, 화사한 누빔 조끼와 재킷, 가디건과 스커트 코디, 화이트 숏패딩, 니트·데님·가방, E동 61호 코코 바로 옆. 실제 매장 사진 1장으로 만든 영상"><source src="assets/video/illo-intro-2026-12-20.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/illo-intro-2026-12-20.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><p class="hp__video-note">▶ 일로 (illo) 소개 영상 (약 20초 · 실제 매장 사진)</p><p class="hp__where">부평역지하도상가 · E동 62호</p><p class="hp__desc">부평역지하도상가 E동 62호에 있는 여성 의류 매장입니다. 겨울 롱패딩과 숏패딩, 퍼·무스탕 스타일 아우터, 플라워 패턴 누빔 조끼와 재킷, 가디건·니트, 스커트, 데님·팬츠, 가방 등을 마네킹과 행거에 진열해 두었습니다. E동 61호 코코 바로 옆에 있습니다.</p><p class="hp__desc hp__desc--contact"><strong>위치</strong> 부평역지하도상가 E동 62호 (E동 61호 코코 바로 옆)<br><strong>취급 품목</strong> 여성 의류 · 겨울 롱패딩·숏패딩 · 퍼·무스탕 스타일 아우터 · 누빔 조끼·재킷 · 가디건·니트 · 스커트 · 데님·팬츠 · 가방</p><a class="hp__more" href="zone-bupyeongyeok.html">위치 보기 <i aria-hidden="true">→</i></a></div></article>
-      <article class="hp" id="hp-eretto" data-eretto><div class="hp__body"><h3 class="hp__name">에레또</h3><img src="assets/img/eretto-daeah-18-19.jpg" alt="에레또 여성의류 매장 사진 2컷 — 부평 대아지하도상가 18·19호, 왼쪽은 퍼 트리밍 무스탕·자켓과 체크 스커트, 블랙 자켓과 그레이 슬랙스를 코디한 마네킹 2체와 데님·니트 행거, 오른쪽은 아치형 출입구가 보이는 매장 앞의 스커트·니트·핑크 팬츠 진열대" width="1350" height="641" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:2px 0 10px"><p class="hp__where">대아지하도상가 · 18·19호</p><p class="hp__desc">부평 대아지하도상가 18·19호에 있는 여성의류 매장입니다. 마네킹에 무스탕·자켓과 스커트, 자켓과 슬랙스를 코디해 두었고, 매장 안과 앞 행거에는 데님·팬츠와 니트, 스커트를 진열해 두었습니다. 아치형 출입구가 보이는 매장입니다.</p><p class="hp__desc hp__desc--contact"><strong>위치</strong> 부평 대아지하도상가 18·19호<br><strong>취급 품목</strong> 여성의류 · 무스탕·자켓 · 니트 · 데님·팬츠 · 스커트</p><a class="hp__more" href="zone-daeah.html">위치 보기 <i aria-hidden="true">→</i></a></div></article>
+      <article class="hp hp--video" id="hp-eretto" data-eretto><div class="hp__body"><h3 class="hp__name">에레또</h3><img src="assets/img/eretto-daeah-18-19.jpg" alt="에레또 여성의류 매장 사진 2컷 — 부평 대아지하도상가 18·19호, 왼쪽은 퍼 트리밍 무스탕·자켓과 체크 스커트, 블랙 자켓과 그레이 슬랙스를 코디한 마네킹 2체와 데님·니트 행거, 오른쪽은 아치형 출입구가 보이는 매장 앞의 스커트·니트·핑크 팬츠 진열대" width="1350" height="641" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:2px 0 10px"><div class="hp__ph hp__ph--photo hp__video"><video width="1280" height="720" controls playsinline preload="metadata" poster="assets/video/eretto-intro-2026-12-24-poster.jpg" aria-label="에레또 여성의류 가게 소개 영상 (약 20초) — 부평 대아지하도상가 18·19호, 무스탕·자켓과 체크 스커트, 블랙 자켓·그레이 슬랙스·데님 팬츠, 아치 안쪽 니트·스커트 행거, 아치형 출입구가 보이는 매장 앞 스커트·니트·핑크 팬츠 진열. 실제 매장 사진 2컷"><source src="assets/video/eretto-intro-2026-12-24.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/eretto-intro-2026-12-24.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><p class="hp__video-note">▶ 에레또 소개 영상 (약 20초 · 실제 매장 사진)</p><p class="hp__where">대아지하도상가 · 18·19호</p><p class="hp__desc">부평 대아지하도상가 18·19호에 있는 여성의류 매장입니다. 마네킹에 무스탕·자켓과 스커트, 자켓과 슬랙스를 코디해 두었고, 매장 안과 앞 행거에는 데님·팬츠와 니트, 스커트를 진열해 두었습니다. 아치형 출입구가 보이는 매장입니다.</p><p class="hp__desc hp__desc--contact"><strong>위치</strong> 부평 대아지하도상가 18·19호<br><strong>취급 품목</strong> 여성의류 · 무스탕·자켓 · 니트 · 데님·팬츠 · 스커트</p><a class="hp__more" href="zone-daeah.html">위치 보기 <i aria-hidden="true">→</i></a></div></article>
       <h4 class="hpgroup" id="cat-men" data-hpcat="men">남성복</h4>
       <article class="hp hp--empty"><div class="hp__ph hp__ph--empty" aria-hidden="true"><span>＋</span></div><div class="hp__body"><h3 class="hp__name">남성복 매장 자리</h3><p class="hp__where">신부평 · 민자역사 남성복</p><p class="hp__desc">상인 추천 받아 이 자리에 채웁니다.</p><span class="hp__more hp__more--off">상인 추천 받는 중</span></div></article>
       <h4 class="hpgroup" id="cat-kids" data-hpcat="kids">주니어·키즈</h4>
@@ -534,7 +562,9 @@
       <h4 class="hpgroup" id="cat-pick" data-hpcat="pick">상인 추천 자리</h4>
       <article class="hp hp--empty"><div class="hp__ph hp__ph--empty" aria-hidden="true"><span>＋</span></div><div class="hp__body"><h3 class="hp__name">추천 매장 자리</h3><p class="hp__where">권역 · 층</p><p class="hp__desc">상인 추천을 받아 이 자리에 채웁니다.</p><span class="hp__more hp__more--off">상인 추천 받는 중</span></div></article>
       <article class="hp hp--empty"><div class="hp__ph hp__ph--empty" aria-hidden="true"><span>＋</span></div><div class="hp__body"><h3 class="hp__name">추천 매장 자리</h3><p class="hp__where">권역 · 층</p><p class="hp__desc">상인 추천을 받아 이 자리에 채웁니다.</p><span class="hp__more hp__more--off">상인 추천 받는 중</span></div></article>
-    </div>    <div class="mt-24"><a class="btn btn--ghost btn--sm" href="zones.html">5권역 안내 보기</a></div>
+    </div>
+    </div><!-- /hpsec__panel -->
+    <div class="mt-24"><a class="btn btn--ghost btn--sm" href="zones.html">5권역 안내 보기</a></div>
   </div>
 </section>
 
@@ -1048,8 +1078,12 @@
           <div id="guestlist" class="rvmore__list" aria-live="polite"><p class="small" style="color:var(--muted); margin:14px 0 0">후기를 불러오는 중입니다…</p></div>
         </details>
       </div>
-      <aside class="rvside" aria-label="공유 사무실 소개와 오늘의 글, 오늘의 시 한 자락">
-        <article class="hp hp--video" id="hp-share-office" data-share-office><div class="hp__ph hp__ph--photo"><video width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/video/joe-trading-share-office-poster.jpg" aria-label="(주)조에트레이딩 공유 사무실 소개 영상 (32초) — 온라인 사업자를 위한 공유 사무실, 지금 50여 업체가 함께 씁니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다. 전화 010-8448-6201"><source src="assets/video/joe-trading-share-office.mp4" type="video/mp4">이 브라우저에서는 영상을 바로 재생할 수 없습니다. <a href="assets/video/joe-trading-share-office.mp4">영상 파일 내려받기</a></video><span class="hp__phlabel">소개 영상</span></div><div class="hp__body"><h3 class="hp__name">(주)조에트레이딩 공유 사무실 · 부평</h3><p class="hp__where">온라인 사업자를 위한 공유 사무실 · 50여 업체</p><p class="hp__desc">전자상거래·온라인 판매하는 분들이 주로 이용합니다. 상가와 같은 부평 생활권에서 장사와 사무를 한 동네에서 할 수 있습니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다.</p><p class="hp__desc hp__desc--contact">상담 10:00~22:00 · 전화 010-8448-6201 · jinkoo6200@naver.com</p><a class="hp__more" href="about.html#share">소개 보기 <i aria-hidden="true">→</i></a></div></article>
+      <aside class="rvside" aria-label="오늘의 글, 오늘의 시 한 자락과 공유 사무실 안내">
+        <aside class="rvshare" id="hp-share-office" data-share-office aria-label="(주)조에트레이딩 공유 사무실 안내">
+          <p class="rvshare__k"><span class="adlab">광고</span> (주)조에트레이딩 공유 사무실 · 부평</p>
+          <p class="rvshare__d">온라인 사업자를 위한 공유 사무실 · 50여 업체 입주 · 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞</p>
+          <p class="rvshare__l"><a href="about.html#share">소개 보기 →</a><a href="tel:+821084486201">010-8448-6201</a></p>
+        </aside>
         <div class="todaywrap" id="todaywrap">
         <!-- 2026-12-20 — 「오늘의 글」: 날짜(KST) 기준 하루 한 편. data/essays.json에서 읽고,
              지난 글은 단추를 누를 때만 최근 10편 목록을 펼친다. 날짜가 바뀌면 새 편이 자동으로 보인다. -->
@@ -1654,7 +1688,7 @@
 </nav>
 <script src="assets/js/hp-zoom.js" defer></script>
 <script src="assets/js/visitor-counter.js?v=20261221f" defer></script>
-<script src="assets/js/main.js?v=20261224split" defer></script>
+<script src="assets/js/main.js?v=20261224eretto" defer></script>
 <script src="assets/js/vivid.js?v=20261220a" defer></script>
 <script src="assets/js/nav-new.js?v=20261221b" defer></script>
 </body>
