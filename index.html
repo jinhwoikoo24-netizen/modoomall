@@ -63,7 +63,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css?v=20261224eretto">
-<link rel="stylesheet" href="assets/css/vivid.css?v=20261224eretto">
+<link rel="stylesheet" href="assets/css/vivid.css?v=20261224spcards">
 </head>
 <body class="vivid-home">
 <a href="#main" class="sr-only">본문 바로가기</a>
@@ -218,7 +218,6 @@
     <h2 id="hpstrips-h" class="sr-only">업종별 가게 바로 찾기</h2>
     <p class="hpstrips__lead"><b>업종별로 바로 보기</b> — 한 줄을 누르면 아래 「여기 가 보세요」가 펼쳐지며 그 업종 가게만 모아 보여 드립니다. (처음에는 가게 목록이 접혀 있습니다.)</p>
     <div class="hpstrips">
-      <a class="hpstrip" href="#cat-sponsor" data-hpfilter="sponsor" style="--sc:#a8500a" aria-pressed="false"><span class="hpstrip__t">협찬</span><span class="hpstrip__n">3곳 보기 <i aria-hidden="true">→</i></span></a>
       <a class="hpstrip" href="#cat-food" data-hpfilter="food" style="--sc:#c22a3a" aria-pressed="false"><span class="hpstrip__t">식당·먹거리</span><span class="hpstrip__n">4곳 보기 <i aria-hidden="true">→</i></span></a>
       <a class="hpstrip" href="#cat-beauty" data-hpfilter="beauty" style="--sc:#86198f" aria-pressed="false"><span class="hpstrip__t">뷰티·화장품</span><span class="hpstrip__n">5곳 보기 <i aria-hidden="true">→</i></span></a>
       <a class="hpstrip" href="#cat-women" data-hpfilter="women" style="--sc:#c2185b" aria-pressed="false"><span class="hpstrip__t">여성복</span><span class="hpstrip__n">8곳 보기 <i aria-hidden="true">→</i></span></a>
@@ -248,6 +247,36 @@
         <p class="ownad__d">전자상거래·온라인 판매하는 분들이 주로 이용합니다. 상가와 같은 부평 생활권에서 장사와 사무를 한 동네에서 할 수 있습니다. 위치는 부평 민자역사 지하 1층, 음식 백화점 안, 더북스 서점 앞입니다.</p>
         <p class="ownad__c">상담 10:00~22:00 · 전화 <a href="tel:+821084486201">010-8448-6201</a> · <a href="mailto:jinkoo6200@naver.com">jinkoo6200@naver.com</a></p>
         <p class="ownad__btns"><a class="btn btn--primary" href="about.html#share">공유 사무실 소개 보기 <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href="tel:+821084486201">전화 걸기</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2026-12-24 형제님 지시 — 한 줄 배너에서 「협찬」 줄을 빼고, 조에트레이딩 광고 바로 아래에 협찬 업체 카드 4칸.
+     지금 3곳(디지털해피스치과의원 · OK 컨설팅 · OK 인테리어)은 사진을 누르면 「여기 가 보세요」의 그 가게 카드가 열리고,
+     네 번째 칸은 다음 협찬 업체 자리로 빌려 둔다. (넣을 업체가 생기면 이 4번째 칸을 지우고 차자.) -->
+<section class="spcards" id="spcards" aria-labelledby="spcards-h">
+  <div class="wrap">
+    <div class="spcards__head">
+      <span class="eyebrow eyebrow--coral">협찬 업체 · 광고</span>
+      <h2 id="spcards-h">함께하는 협찬 업체</h2>
+      <p>사진을 누르면 가게 소개와 소개 영상으로 바로 들어갑니다.</p>
+    </div>
+    <div class="spcards__grid">
+      <a class="spcard" href="#hp-happy-dental">
+        <span class="spcard__ph"><img src="assets/video/happy-dental-treatment-poster.jpg" alt="디지털해피스치과의원 진료 모습 — 의식하진정법(수면마취) 치과치료" width="1280" height="720" loading="lazy" decoding="async"><span class="spcard__k">광고</span></span>
+        <span class="spcard__b"><span class="spcard__n">디지털해피스치과의원</span><span class="spcard__w">협찬 · 부평역 도보 3분 · SR노빌리안 4층</span><span class="spcard__more">소개 보기 <i aria-hidden="true">→</i></span></span>
+      </a>
+      <a class="spcard" href="#hp-ok-consulting">
+        <span class="spcard__ph"><img src="assets/img/ok-consulting-na83.jpg" alt="OK 컨설팅(OK 부동산) 매장 정면 — 부평 지하도상가 나-83" width="1600" height="1200" loading="lazy" decoding="async"><span class="spcard__k">광고</span></span>
+        <span class="spcard__b"><span class="spcard__n">OK 컨설팅 (OK 부동산)</span><span class="spcard__w">부평 지하도상가 나-83 · 창업·세무·법률 무료상담</span><span class="spcard__more">소개 보기 <i aria-hidden="true">→</i></span></span>
+      </a>
+      <a class="spcard" href="#hp-ok-interior">
+        <span class="spcard__ph"><img src="assets/img/ok-interior-workshop.jpg" alt="OK 인테리어 작업장 건물 외관 — OK 인테리어 · 맞춤가구 제작전문" width="1747" height="1313" loading="lazy" decoding="async"><span class="spcard__k">광고</span></span>
+        <span class="spcard__b"><span class="spcard__n">OK 인테리어</span><span class="spcard__w">지하도 상가 인테리어 전문 · 40년 경력</span><span class="spcard__more">소개 보기 <i aria-hidden="true">→</i></span></span>
+      </a>
+      <div class="spcard spcard--empty">
+        <span class="spcard__empty">새 협찬 업체 자리<small>다음 업체를 기다립니다</small></span>
       </div>
     </div>
   </div>
