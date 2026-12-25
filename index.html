@@ -95,6 +95,7 @@
     <a class="brand" href="index.html" aria-label="모두몰 홈으로">
       <img class="brand__img" src="assets/logo-modo-mall-white.png" alt="modoomall · 부평 모두몰">
     </a>
+    <button type="button" class="rvopen" data-rvopen aria-haspopup="dialog" aria-controls="reviewDialog">후기 남기기</button>
     <nav class="nav" aria-label="주요 메뉴"><span class="nav__visit visitcounter" data-visitcounter aria-label="모두몰 방문자 수"><span class="visitcounter__icon" aria-hidden="true">👀</span><span class="visitcounter__text"><span class="visitcounter__fallback">방문자 수</span><span class="visitcounter__today"></span><span class="visitcounter__dot" aria-hidden="true">·</span><span class="visitcounter__all"></span></span></span><a href="shops.html">가게 찾기</a><a href="map.html">지도·편의</a><a href="contents.html">소식·영상<span class="nav-new" data-new="2026-12-25" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a><a href="support.html">상인 지원</a><a href="safety.html">이용안내</a><details class="navmore"><summary class="navmore__sum">더보기 <span class="navmore__car" aria-hidden="true">▾</span></summary><div class="navmore__panel"><div class="navmore__col"><h3>찾아보기</h3><ul><li><a href="items.html">품목 안내</a></li><li><a href="zones.html">5권역 안내</a></li><li><a href="around.html">부평역 주변</a></li><li><a href="directions.html">오시는 길</a></li><li><a href="bupyeong-timetable.html">전철 시간표</a></li><li><a href="here.html">분수대 광장 안내</a></li></ul></div><div class="navmore__col"><h3>보고 듣기</h3><ul><li><a href="videos.html">영상으로 보기<span class="nav-new" data-new="2026-12-25" hidden>NEW<span class="sr-only"> (오늘 새 글)</span></span></a></li><li><a href="music.html">노래 듣기</a></li><li><a href="qr.html">QR·알리기</a></li><li><a href="visit-stats.html">방문 기록</a></li><li><a href="about.html">모두몰 소개</a></li><li><a href="news.html">소식·공지</a></li></ul></div><div class="navmore__col"><h3>상인 · 안내</h3><ul><li><a href="office.html">지소 소개</a></li><li><a href="ads.html">광고·입점</a></li><li><a href="contact.html">문의하기</a></li><li><a href="safety.html">안전·신고 안내</a></li></ul></div></div></details></nav>
     <form class="hsearch" action="shops.html" method="get" role="search">
       <label class="sr-only" for="hq">점포 검색</label>
@@ -410,6 +411,36 @@
 
 <style>
 /* 후기 남기기 — 검은 바탕에 맞춘 자체 제작 칸 (2026-12-19) */
+.rvopen{
+  flex:none; display:inline-flex; align-items:center; gap:5px;
+  padding:7px 13px; border-radius:999px; border:1px solid rgba(47,224,127,.55);
+  background:rgba(47,224,127,.14); color:#b9ffda; font-family:inherit;
+  font-size:.86rem; font-weight:800; line-height:1.2; white-space:nowrap; cursor:pointer;
+  transition:background .16s, border-color .16s, transform .16s;
+}
+.rvopen::before{content:"✎"; font-size:.9em}
+.rvopen:hover{background:rgba(47,224,127,.26); border-color:var(--green); color:#fff}
+.rvopen:focus-visible{outline:3px solid var(--green); outline-offset:2px}
+.rvbox--entry .rvbox__lead{margin:0 0 16px; color:var(--ink-2); font-size:.98rem; line-height:1.65}
+.rvbox--entry .rvbox__foot{justify-content:flex-start}
+@media (max-width:680px){
+  .rvopen{padding:6px 10px; font-size:.78rem}
+}
+@media (max-width:1080px){
+  .rvopen{margin-left:4px; margin-right:auto}
+}
+.rvdlg{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(3,7,12,.78); backdrop-filter:blur(6px)}
+.rvdlg[hidden]{display:none}
+.rvdlg__panel{position:relative; width:100%; max-width:620px; max-height:88vh; overflow-y:auto; background:var(--card); border:1px solid var(--line-2); border-radius:18px; padding:22px 22px 24px; box-shadow:0 24px 64px rgba(0,0,0,.65)}
+.rvdlg__head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+.rvdlg__h{margin:0; font-size:1.2rem; font-weight:900; color:var(--ink); letter-spacing:-.02em}
+.rvdlg__close{flex:none; width:38px; height:38px; border:1px solid var(--line-2); border-radius:50%; background:var(--card-2); color:var(--ink); font-size:1.3rem; line-height:1; cursor:pointer; display:grid; place-items:center}
+.rvdlg__close:hover{background:var(--card-3)}
+.rvdlg__close:focus-visible{outline:3px solid var(--green); outline-offset:2px}
+.rvdlg .rvbox{padding:16px 16px 18px; box-shadow:none}
+.rvdlg .rvbox__ta{min-height:96px}
+.rvdlg .rvmore{margin-top:16px}
+body.rvdlg-open{overflow:hidden}
 .rvbox{max-width:720px; border:1px solid var(--line-2); border-radius:var(--radius-sm); background:var(--card); padding:22px 24px 24px; box-shadow:var(--shadow)}
 .rvbox__h{display:block; margin:0 0 14px; font-size:1.15rem; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.3}
 .rvbox__ta{display:block; width:100%; min-height:132px; resize:vertical; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft); color:var(--ink); font-family:inherit; font-size:1rem; line-height:1.7; outline:none; transition:border-color .18s, box-shadow .18s}
@@ -1135,17 +1166,11 @@
   <div class="wrap">
     <div class="rvwrap">
       <div class="rvcol">
-        <form class="rvbox" id="reviewform" novalidate>
+        <div class="rvbox rvbox--entry">
           <h2 class="rvbox__h">후기 남기기</h2>
-          <label class="sr-only" for="reviewtext">후기</label>
-          <textarea id="reviewtext" name="review" class="rvbox__ta" rows="4" maxlength="1000" required aria-label="후기"></textarea>
-          <div class="rvbox__foot"><button type="submit" class="btn btn--primary" id="reviewbtn">남기기</button></div>
-          <p class="rvbox__msg" id="reviewmsg" role="status" aria-live="polite"></p>
-        </form>
-        <details class="rvmore" id="guestmore">
-          <summary class="rvmore__sum"><span class="rvmore__t">남겨 주신 후기</span><span class="rvmore__cnt" id="guestcount">(불러오는 중)</span></summary>
-          <div id="guestlist" class="rvmore__list" aria-live="polite"><p class="small" style="color:var(--muted); margin:14px 0 0">후기를 불러오는 중입니다…</p></div>
-        </details>
+          <p class="rvbox__lead">다녀오신 이야기를 한 줄 남겨 주세요. 위쪽 「후기 남기기」를 누르면 이 자리에서 바로 쓰고, 남겨 주신 다른 분들의 후기도 쭉 볼 수 있습니다.</p>
+          <div class="rvbox__foot"><button type="button" class="btn btn--primary" data-rvopen aria-haspopup="dialog" aria-controls="reviewDialog">후기 남기기 · 남긴 글 보기</button></div>
+        </div>
       </div>
       <aside class="rvside" aria-label="오늘의 글, 오늘의 시 한 자락과 공유 사무실 안내">
         <aside class="rvshare" id="hp-share-office" data-share-office aria-label="(주)조에트레이딩 공유 사무실 안내">
@@ -1208,6 +1233,51 @@
     </div>
   </div>
 </section>
+<div class="rvdlg" id="reviewDialog" role="dialog" aria-modal="true" aria-labelledby="rvdlg-h" hidden>
+  <div class="rvdlg__panel" role="document">
+    <div class="rvdlg__head">
+      <h2 class="rvdlg__h" id="rvdlg-h">후기 남기기 · 남긴 글 보기</h2>
+      <button type="button" class="rvdlg__close" data-rvclose aria-label="창 닫기">×</button>
+    </div>
+    <form class="rvbox" id="reviewform" novalidate>
+      <label class="sr-only" for="reviewtext">후기</label>
+      <textarea id="reviewtext" name="review" class="rvbox__ta" rows="3" maxlength="1000" required placeholder="다녀오신 한 줄 이야기를 남겨 주세요." aria-label="후기"></textarea>
+      <div class="rvbox__foot"><button type="submit" class="btn btn--primary" id="reviewbtn">남기기</button></div>
+      <p class="rvbox__msg" id="reviewmsg" role="status" aria-live="polite"></p>
+    </form>
+    <details class="rvmore" id="guestmore" open>
+      <summary class="rvmore__sum"><span class="rvmore__t">남겨 주신 후기</span><span class="rvmore__cnt" id="guestcount">(불러오는 중)</span></summary>
+      <div id="guestlist" class="rvmore__list" aria-live="polite"><p class="small" style="color:var(--muted); margin:14px 0 0">후기를 불러오는 중입니다…</p></div>
+    </details>
+  </div>
+</div>
+<script>
+/* 머리글 「후기 남기기」 창 열기·닫기 (2026-12-25) */
+(function(){
+  var dlg=document.getElementById('reviewDialog'); if(!dlg) return;
+  var ta=document.getElementById('reviewtext');
+  var last=null;
+  function openDlg(btn){
+    last=btn||document.activeElement;
+    dlg.hidden=false;
+    document.body.classList.add('rvdlg-open');
+    if(window.modoomallReviews && window.modoomallReviews.refresh) window.modoomallReviews.refresh();
+    setTimeout(function(){ if(ta) try{ ta.focus(); }catch(e){} }, 30);
+  }
+  function closeDlg(){
+    dlg.hidden=true;
+    document.body.classList.remove('rvdlg-open');
+    if(last && last.focus) try{ last.focus(); }catch(e){}
+  }
+  var opens=document.querySelectorAll('[data-rvopen]');
+  for(var i=0;i<opens.length;i++) opens[i].addEventListener('click', function(){ openDlg(this); });
+  var closes=dlg.querySelectorAll('[data-rvclose]');
+  for(var j=0;j<closes.length;j++) closes[j].addEventListener('click', closeDlg);
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) closeDlg(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !dlg.hidden) closeDlg(); });
+  if(location.hash==='#review') openDlg(null);
+})();
+</script>
 <script>
 /* 손님 후기 + 모두몰 운영자 한마디 — 구글 시트(응답)와 data/notes.json을 한 목록으로 보여 준다.
    2026-12-19: 방금 쓴 글은 누르는 즉시 그 자리(목록 맨 위)에 보이게 하고(대기 저장으로 새로 고침에도 유지),
