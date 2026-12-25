@@ -1690,3 +1690,34 @@ a.strow:focus-visible{outline:3px solid var(--green); outline-offset:2px}
   .strow__no{min-width:56px; font-size:.82rem; padding:5px 6px}
   .strow__go{display:none}
 }
+
+/* ---------- 가게 등록·수정 간편 신청서 (구글 폼) — 2026-12-26 ---------- */
+.shopform{display:flex; flex-direction:column; gap:5px; padding:16px 18px; border-radius:14px; border:2px solid var(--green); background:linear-gradient(180deg, rgba(47,224,127,.17), rgba(47,224,127,.07)); color:var(--ink); text-decoration:none; box-shadow:0 8px 22px rgba(0,0,0,.28); transition:background .16s, border-color .16s, transform .16s}
+.shopform:hover{background:linear-gradient(180deg, rgba(47,224,127,.26), rgba(47,224,127,.11)); transform:translateY(-1px); color:var(--ink)}
+.shopform:focus-visible{outline:3px solid var(--green); outline-offset:3px}
+.shopform__k{align-self:flex-start; padding:2px 11px; border-radius:999px; background:var(--green); color:var(--ink-on-accent); font-size:.82rem; font-weight:900; line-height:1.7}
+.shopform__t{display:block; font-size:1.12rem; font-weight:900; line-height:1.45; letter-spacing:-.01em; color:var(--ink); text-decoration:underline; text-decoration-color:rgba(47,224,127,.55); text-underline-offset:4px}
+.shopform:hover .shopform__t{text-decoration-color:var(--green)}
+.shopform__t i{font-style:normal; color:var(--green-ink); margin-left:2px; text-decoration:none; display:inline-block}
+.shopform__d{display:block; font-size:.9rem; font-weight:600; line-height:1.65; color:var(--ink-2)}
+.shopform__d b{color:var(--ink); font-weight:800; white-space:nowrap}
+.shopformwrap{margin:8px 0 26px}
+.shopform--compact{padding:14px 16px; margin-top:16px}
+.shopform--compact .shopform__t{font-size:1.04rem}
+.shopformsec{padding-top:28px}
+.shopformsec__box{max-width:880px; margin:0 auto; padding:24px 26px; border-radius:var(--radius); border:1px solid var(--line-hot); background:var(--card); box-shadow:var(--shadow)}
+.shopformsec__box .eyebrow{margin-bottom:10px}
+.shopformsec__box h2{margin:8px 0 8px; font-size:1.55rem; letter-spacing:-.02em; line-height:1.35}
+.shopformsec__box > p{margin:0 0 16px; color:var(--ink-2); line-height:1.8}
+.shopformsec__note{margin:14px 0 0 !important; font-size:.9rem !important; color:var(--muted) !important; line-height:1.7 !important}
+.shopformsec__note a{color:var(--green-ink); font-weight:800; text-decoration:underline}
+.ownernav a.ownernav__form{border-color:var(--green); background:var(--green); color:var(--ink-on-accent); font-weight:900}
+.ownernav a.ownernav__form:hover{background:#57f3a1; border-color:var(--green); color:var(--ink-on-accent)}
+@media (max-width:600px){
+  .shopform{padding:14px 14px}
+  .shopform__t{font-size:1.04rem}
+  .shopform__d{font-size:.88rem}
+  .shopformsec{padding-top:20px}
+  .shopformsec__box{padding:18px 16px}
+  .shopformsec__box h2{font-size:1.3rem}
+}
