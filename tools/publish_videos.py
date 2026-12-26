@@ -30,7 +30,7 @@ DATA = os.path.join(ROOT, "data", "videos.json")
 BASE_PAGE = os.path.join(ROOT, "news.html")          # 머리·꼬리 견본(같은 사이트 양식)
 SITE_BASE = "https://modoomall.kr/"
 PAGE_URL = SITE_BASE + "videos.html"
-TODAY = "2026-12-25"
+TODAY = "2026-12-26"
 
 PAGE_TITLE = "영상으로 보는 부평 지하상가 | 부평 지하 상가 모두몰"
 PAGE_DESC = ("부평역 지하상가를 다룬 방송·유튜브 영상과 읽을거리를 한곳에 모았습니다. "
