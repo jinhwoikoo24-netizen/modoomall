@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네이버 블로그 링크 위젯 코드 복사</title>
+<meta name="robots" content="noindex">
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; background:#f6f7f4; margin:0; padding:24px; }
+  .box { max-width: 720px; margin: 0 auto; background:#fff; border:1px solid #ddd; border-radius:12px; padding:24px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { font-size: 16px; color:#333; line-height:1.6; }
+  textarea { width:100%; height:140px; font-size: 15px; padding:12px; box-sizing:border-box; border:2px solid #0e7a5a; border-radius:8px; }
+  button { margin-top:16px; width:100%; padding:18px; font-size:22px; font-weight:bold; color:#fff; background:#0e7a5a; border:0; border-radius:10px; cursor:pointer; }
+  #ok { margin-top:12px; font-size:18px; color:#0e7a5a; font-weight:bold; min-height:24px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>네이버 블로그 링크 위젯 코드</h1>
+  <p>아래 초록 버튼을 누르면 코드가 복사됩니다. 그다음 블로그 위젯 코드 칸에서 Ctrl+A → Delete 한 뒤 Ctrl+V 하세요.</p>
+  <textarea id="code" readonly>&lt;div style="text-align:center;padding:4px 0"&gt;
+&lt;a href="https://modoomall.kr" target="_blank" style="display:block;padding:12px 8px;background:#0e7a5a;color:#ffffff;font-weight:bold;font-size:15px;border-radius:8px;text-decoration:none"&gt;부평 지하상가 모두몰 바로가기&lt;/a&gt;
+&lt;/div&gt;</textarea>
+  <button id="copy" type="button">코드 복사하기</button>
+  <div id="ok"></div>
+</div>
+<script>
+document.getElementById('copy').addEventListener('click', function(){
+  var t = document.getElementById('code');
+  t.focus(); t.select();
+  var done = false;
+  try { done = document.execCommand('copy'); } catch (e) {}
+  if (navigator.clipboard && !done) {
+    navigator.clipboard.writeText(t.value).then(function(){ document.getElementById('ok').textContent = '복사됐어요!'; });
+  }
+  document.getElementById('ok').textContent = done ? '복사됐어요! 이제 블로그 코드 칸에 붙여넣으세요.' : (document.getElementById('ok').textContent || '');
+});
+</script>
+</body>
+</html>
