@@ -728,7 +728,7 @@
   if (document.getElementById('season-winter-js')) return;
   var s = document.createElement('script');
   s.id = 'season-winter-js';
-  s.src = 'assets/js/season-winter.js?v=20261227a';
+  s.src = 'assets/js/season-winter.js?v=20261227b';
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();

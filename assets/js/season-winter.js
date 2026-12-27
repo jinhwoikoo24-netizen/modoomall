@@ -9,7 +9,7 @@
       · 🎵 연말 음악 — 저작권 걱정 없는 연주곡(assets/audio/winter-carol-2026.mp3)을
         누를 때만 재생/정지 (브라우저 자동 재생 정책상 자동으로 켜지 않습니다)
       · ❄ 눈 — 눈 효과 켜기/끄기 (고른 상태는 이 브라우저에 저장)
-      메인 「모두몰 부평」 영상 소리와 겹쳐 울리지 않게 서로 끊어 줍니다.
+      메인 소개 영상 배경음악(#topfilmA, 2026-12-27 새 곡) 소리와 겹쳐 울리지 않게 서로 끊어 줍니다.
    3) 자동 종료 — 한국 날짜로 SEASON_END 까지만 보이고, 다음 날 0시부터 저절로 꺼집니다.
 
    끄는 법 (언제든, 한 줄)
@@ -81,7 +81,7 @@
       + '.sw__btn[aria-pressed="true"]{border-color:var(--green,#2fe07f); color:#d8ffe9; background:rgba(9,26,20,.9)}'
       + '.sw__btn--music[aria-pressed="true"]{border-color:var(--green,#2fe07f)}'
       /* 폰에서는 오른쪽 아래로 옮기고, 인사 띠는 접는다 —
-         왼쪽 아래의 「모두몰 부평」 소리 켜기 버튼을 가리지 않게.
+         왼쪽 아래의 메인 소개 영상 「소리 켜기」 버튼을 가리지 않게.
          첫 화면에 고정 방문자 배지(#visitcounter)가 있으면 그 위로 50px 더 올린다. */
       + '@media (max-width:820px){'
       + '  #sw-root{left:auto; right:8px; bottom:calc(72px + 10px + env(safe-area-inset-bottom)); gap:5px}'
@@ -203,8 +203,17 @@
   }
 
   /* ---------- 소리 ---------- */
+  /* 소리가 켜져 있는 미디어인지 — 영상은 muted 가 아닐 때, 메인 소개 영상 배경음악(#topfilmA, 2026-12-27 추가)은
+     재생 중일 때 소리가 나는 것으로 본다. */
+  function isLoud(m) {
+    if (!m || m === audio || m.paused) return false;
+    if (m.id === 'topfilmA') return true;
+    if (m.tagName === 'VIDEO') return !m.muted;
+    return false;
+  }
+
   function hushOthers() {
-    /* 연말 음악을 켜면 다른 소리(메인 영상·노래 페이지 등)는 조용히 시킨다 */
+    /* 연말 음악을 켜면 다른 소리(메인 소개 영상 배경음악·노래 페이지 등)는 조용히 시킨다 */
     var media = document.querySelectorAll('video, audio');
     for (var i = 0; i < media.length; i++) {
       var m = media[i];
@@ -219,9 +228,10 @@
   }
 
   function otherSoundStarted(ev) {
+    /* 메인 소개 영상 배경음악(#topfilmA)이나 다른 영상에 소리가 켜지면 연말 음악은 멈춘다 */
     var m = ev.target;
-    if (!m || m === audio || m.tagName !== 'VIDEO') return;
-    if (!m.muted && !m.paused && audio && !audio.paused) {
+    if (!isLoud(m)) return;
+    if (audio && !audio.paused) {
       try { audio.pause(); } catch (e) {}
     }
   }
@@ -286,7 +296,7 @@
       else { store(KEY_MUSIC, '0'); pauseMusic(); }
     });
 
-    /* 다른 영상에 소리가 켜지면(메인 「모두몰 부평」 소리 켜기 등) 연말 음악은 멈춘다 */
+    /* 다른 소리에 소리가 켜지면(메인 소개 영상 「소리 켜기」 등) 연말 음악은 멈춘다 */
     document.addEventListener('volumechange', otherSoundStarted, true);
     document.addEventListener('play', otherSoundStarted, true);
 
