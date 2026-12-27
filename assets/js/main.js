@@ -720,3 +720,15 @@
   }
 
 })();
+
+/* 2026-12-27 — 연말·겨울 시즌 효과(눈 내리는 효과 · 연말 BGM 버튼 · 연말 인사)를 모든 페이지에 붙인다.
+   효과 본체는 assets/js/season-winter.js 에 있고, 그 파일 맨 위의 SEASON_ENABLED(false) /
+   SEASON_END(자동 종료일) 만 바꾸면 켜고 끌 수 있다. 아래 로더를 지우면 모든 페이지에서 빠진다. */
+(function () {
+  if (document.getElementById('season-winter-js')) return;
+  var s = document.createElement('script');
+  s.id = 'season-winter-js';
+  s.src = 'assets/js/season-winter.js?v=20261227a';
+  s.async = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
