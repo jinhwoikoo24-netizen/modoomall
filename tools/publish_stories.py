@@ -253,7 +253,7 @@ def render_contents(ledger):
 {deco_div([("신문.svg", "l", 65, 150)])}  <div class="wrap">
     <div class="crumb"><a href="index.html">홈</a><span>/</span>모두몰 이야기</div>
     <h1>모두몰 이야기</h1>
-    <p class="pagehead__lead">부평 지하상가를 처음 오셔도 헤매지 않도록, 쓸모 있는 안내를 하나씩 쌓고 있습니다. 하루 다섯 편씩 올립니다.</p>
+    <p class="pagehead__lead">부평 지하상가를 처음 오셔도 헤매지 않도록, 쓸모 있는 안내를 하나씩 쌓고 있습니다. 하루 세 편씩 올립니다.</p>
   </div>
 </section>
 {gapse_block(["신문.svg", "계단.svg"])}
